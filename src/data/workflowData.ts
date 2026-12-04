@@ -79,8 +79,8 @@ export const TONE_STYLES: Record<AccentTone, ToneStyle> = {
 export type ArchNodeId =
   | 'operator'
   | 'chief'
-  | 'strategist'
-  | 'skill-router'
+  | 'ui-strategist'
+  | 'systems-strategist'
   | 'ui-builder'
   | 'systems-builder'
   | 'runners'
@@ -88,20 +88,32 @@ export type ArchNodeId =
   | 'archivist'
   | 'fallback';
 
+export type ArchScenarioId = 'all' | 'ui' | 'systems' | 'gate' | 'vault';
+
+export interface ArchScenario {
+  id: ArchScenarioId;
+  label: string;
+  summary: string;
+  activeNodes: ArchNodeId[];
+  activeEdges: string[];
+  highlightVerdict?: Array<'pass' | 'fail'>;
+}
+
 export interface ArchNode {
   id: ArchNodeId;
-  layer: 1 | 2 | 3 | 4;
+  stage: 'command' | 'plan' | 'build' | 'gate' | 'rail';
   role: string;
   shortTag: string;
   model: string;
   harness: string;
   access: string;
+  subBadge?: string;
   tone: AccentTone;
   icon:
     | 'user'
     | 'crown'
     | 'compass'
-    | 'sparkles'
+    | 'server'
     | 'palette'
     | 'cpu'
     | 'zap'
@@ -109,128 +121,236 @@ export interface ArchNode {
     | 'book'
     | 'life-buoy';
   oneLiner: string;
+  handoffFrom: string[];
+  handoffTo: string[];
 }
 
 export const ARCHITECTURE_NODES: ArchNode[] = [
   {
     id: 'operator',
-    layer: 1,
+    stage: 'command',
     role: 'You (Operator)',
-    shortTag: 'Decision Maker',
-    model: 'Human-in-the-loop',
+    shortTag: 'Human-in-the-loop',
+    model: 'Decision Maker',
     harness: 'Direct',
     access: 'Approves scope & specs',
     tone: 'slate',
     icon: 'user',
-    oneLiner: 'Sets direction, signs off on specs, and owns final ship calls.',
+    oneLiner: 'Sets direction, signs off on specs, and owns every ship call.',
+    handoffFrom: ['Goals & prompts'],
+    handoffTo: ['Chief'],
   },
   {
     id: 'chief',
-    layer: 1,
+    stage: 'command',
     role: 'Chief',
-    shortTag: 'Orchestrator',
+    shortTag: 'Dispatch Hub',
     model: 'gemini-4-neon',
     harness: 'antigravity',
     access: 'full-access · Codex never Chief',
+    subBadge: 'Dispatch Hub',
     tone: 'cobalt',
     icon: 'crown',
     oneLiner: 'Reads Vault at start, dispatches every tier, and synthesizes results.',
+    handoffFrom: ['You (Operator)', '~/Vault on start'],
+    handoffTo: ['UI Strategist', 'Systems Strategist', 'Runners'],
   },
   {
-    id: 'strategist',
-    layer: 2,
-    role: 'Strategist',
-    shortTag: 'Plan & Spec',
-    model: 'gemini-4-neon high / gpt-6.2-astra xhigh',
-    harness: 'antigravity / codex',
+    id: 'ui-strategist',
+    stage: 'plan',
+    role: 'UI / Motion Strategist',
+    shortTag: 'Design & Motion Spec',
+    model: 'gemini-4-neon high',
+    harness: 'antigravity',
     access: 'full-access · Never gemini-4-carbon',
+    subBadge: 'Owns Max 2 Skills Router',
     tone: 'cyan',
     icon: 'compass',
-    oneLiner: 'Shapes UI/motion/video or systems architecture before a line is written.',
+    oneLiner: 'Shapes UI, motion, and video architecture and picks at most 2 matching skills.',
+    handoffFrom: ['Chief'],
+    handoffTo: ['UI Builder'],
   },
   {
-    id: 'skill-router',
-    layer: 2,
-    role: 'Max 2 Skills Router',
-    shortTag: '38 Skills Catalog',
-    model: 'Owned by Strategist',
-    harness: '~/.gemini/config/skills',
-    access: 'Max 2 skills per task',
-    tone: 'violet',
-    icon: 'sparkles',
-    oneLiner: 'Selects at most two matching skills so rules stay sharp and conflict-free.',
+    id: 'systems-strategist',
+    stage: 'plan',
+    role: 'Systems Strategist',
+    shortTag: 'Backend & Invariants',
+    model: 'gpt-6.2-astra / sol xhigh',
+    harness: 'codex',
+    access: 'full-access · xhigh reasoning',
+    tone: 'cobalt',
+    icon: 'server',
+    oneLiner: 'Designs backend architecture, API contracts, and concurrency invariants.',
+    handoffFrom: ['Chief'],
+    handoffTo: ['Systems Builder'],
   },
   {
     id: 'ui-builder',
-    layer: 3,
+    stage: 'build',
     role: 'UI Builder',
     shortTag: 'Frontend & Motion',
     model: 'gemini-4-hydrogen',
     harness: 'antigravity',
-    access: 'full-access · UI always Antigravity',
+    access: 'access: full-access · UI always Antigravity',
     tone: 'violet',
     icon: 'palette',
-    oneLiner: 'Builds React, Tailwind, and choreographed UI strictly on Antigravity.',
+    oneLiner: 'Builds React, Tailwind, and choreographed interfaces strictly on Antigravity.',
+    handoffFrom: ['UI / Motion Strategist', 'Gate FAIL Fix'],
+    handoffTo: ['Release Gatekeeper'],
   },
   {
     id: 'systems-builder',
-    layer: 3,
+    stage: 'build',
     role: 'Systems Builder',
     shortTag: 'Backend & Rust',
     model: 'gpt-6.2-sol high',
     harness: 'codex',
-    access: 'full-access · workspace-write',
+    access: 'access: full-access · workspace-write',
     tone: 'cobalt',
     icon: 'cpu',
-    oneLiner: 'Implements APIs, compilers, Rust services, and data pipelines.',
+    oneLiner: 'Implements APIs, Rust crates, compilers, and typed test suites.',
+    handoffFrom: ['Systems Strategist', 'Gate FAIL Fix'],
+    handoffTo: ['Release Gatekeeper'],
   },
   {
     id: 'runners',
-    layer: 3,
+    stage: 'build',
     role: 'Runners',
-    shortTag: 'Fast Sweeps',
+    shortTag: 'Parallel Sweeps',
     model: 'gemini-3.8-flash / gpt-6-luna',
     harness: 'antigravity / codex',
-    access: 'full-access · parallel bursts',
+    access: 'access: full-access · parallel bursts',
     tone: 'amber',
     icon: 'zap',
-    oneLiner: 'Execute rapid repo sweeps, batch checks, and verification scripts.',
+    oneLiner: 'Run fast repo sweeps, verification commands, and parallel read checks.',
+    handoffFrom: ['Chief'],
+    handoffTo: ['Release Gatekeeper'],
   },
   {
     id: 'gatekeeper',
-    layer: 4,
+    stage: 'gate',
     role: 'Release Gatekeeper',
     shortTag: 'Independent Audit',
     model: 'gpt-6.2-sol high',
     harness: 'codex',
     access: 'full-access · sandbox: read-only',
+    subBadge: 'Auth escalation: gpt-6.2-astra',
     tone: 'emerald',
     icon: 'shield',
-    oneLiner: 'Read-only findings check before any public push, deploy, or release.',
+    oneLiner: 'Read-only findings audit: PASS ships and logs Vault; FAIL loops back to Builders.',
+    handoffFrom: ['UI Builder', 'Systems Builder', 'Runners'],
+    handoffTo: ['PASS → Ship + Archivist', 'FAIL ↺ Builders'],
   },
   {
     id: 'archivist',
-    layer: 4,
-    role: 'Archivist',
-    shortTag: '~/Vault Async',
+    stage: 'rail',
+    role: 'Dedicated Archivist',
+    shortTag: '~/Vault Async Loop',
     model: 'gemini-3.8-flash high / gpt-6.2-sol med',
     harness: 'antigravity / codex',
     access: 'full-access · async background',
+    subBadge: 'Two-Way Obsidian Sync',
     tone: 'cyan',
     icon: 'book',
-    oneLiner: 'Logs decisions, lessons, and session notes to Obsidian in the background.',
+    oneLiner: 'Chief reads Overview + Decisions on start; Archivist writes Lessons + Log async on Ship.',
+    handoffFrom: ['PASS → Ship (async write)'],
+    handoffTo: ['Chief (read on start)'],
   },
   {
     id: 'fallback',
-    layer: 4,
+    stage: 'rail',
     role: 'Fallback Standby',
-    shortTag: 'Continuity',
-    model: 'claude-opus-5-5 medium',
+    shortTag: 'Quota / Outage Rail',
+    model: 'claude-opus-5-5 med',
     harness: 'cursor',
-    access: 'Fast off · standby',
+    access: 'Fast off · standby only',
+    subBadge: 'Quota / outage backup only',
     tone: 'amber',
     icon: 'life-buoy',
-    oneLiner: 'Ready standby harness if primary model quotas or routes degrade.',
+    oneLiner: 'Dormant standby harness activated only if primary model quotas or routes degrade.',
+    handoffFrom: ['Chief (quota / outage)'],
+    handoffTo: ['Standby Continuity'],
+  },
+];
+
+export const ARCHITECTURE_SCENARIOS: ArchScenario[] = [
+  {
+    id: 'all',
+    label: 'All Flow',
+    summary: 'Complete prompt-to-ship pipeline, read-only gate verdict, async Vault loop, and standby rail.',
+    activeNodes: [
+      'operator',
+      'chief',
+      'ui-strategist',
+      'systems-strategist',
+      'ui-builder',
+      'systems-builder',
+      'runners',
+      'gatekeeper',
+      'archivist',
+      'fallback',
+    ],
+    activeEdges: [
+      'op-chief',
+      'chief-ui-strat',
+      'chief-sys-strat',
+      'chief-runners',
+      'ui-strat-builder',
+      'sys-strat-builder',
+      'ui-gate',
+      'sys-gate',
+      'runners-gate',
+      'fail-loop',
+      'pass-archivist',
+      'archivist-chief',
+    ],
+    highlightVerdict: ['pass', 'fail'],
+  },
+  {
+    id: 'ui',
+    label: 'UI Feature',
+    summary: 'Operator → Chief → UI Strategist (Max 2 Skills) → UI Builder (+ Runners) → Release Gatekeeper.',
+    activeNodes: ['operator', 'chief', 'ui-strategist', 'ui-builder', 'runners', 'gatekeeper'],
+    activeEdges: [
+      'op-chief',
+      'chief-ui-strat',
+      'chief-runners',
+      'ui-strat-builder',
+      'ui-gate',
+      'runners-gate',
+    ],
+    highlightVerdict: ['pass'],
+  },
+  {
+    id: 'systems',
+    label: 'Systems / Rust',
+    summary: 'Operator → Chief → Systems Strategist (xhigh) → Systems Builder (+ Runners) → Release Gatekeeper.',
+    activeNodes: ['operator', 'chief', 'systems-strategist', 'systems-builder', 'runners', 'gatekeeper'],
+    activeEdges: [
+      'op-chief',
+      'chief-sys-strat',
+      'chief-runners',
+      'sys-strat-builder',
+      'sys-gate',
+      'runners-gate',
+    ],
+    highlightVerdict: ['pass'],
+  },
+  {
+    id: 'gate',
+    label: 'Release Gate',
+    summary: 'Read-only Gatekeeper verifies Builders & Runners: PASS triggers Ship + Archivist; FAIL loops back to Builders.',
+    activeNodes: ['ui-builder', 'systems-builder', 'runners', 'gatekeeper', 'archivist'],
+    activeEdges: ['ui-gate', 'sys-gate', 'runners-gate', 'fail-loop', 'pass-archivist'],
+    highlightVerdict: ['pass', 'fail'],
+  },
+  {
+    id: 'vault',
+    label: 'Vault Sync',
+    summary: 'Two-way Obsidian loop: PASS → Ship writes Lessons + Log asynchronously; Chief reads Overview + Decisions on start.',
+    activeNodes: ['chief', 'gatekeeper', 'archivist'],
+    activeEdges: ['pass-archivist', 'archivist-chief'],
+    highlightVerdict: ['pass'],
   },
 ];
 

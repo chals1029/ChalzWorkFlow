@@ -114,6 +114,16 @@ body {
   transform: scale(0.97);
 }
 
+/* Subtle Arctic Bloom architectural dot-grid blueprint canvas */
+.arctic-blueprint-grid {
+  background-color: rgba(247, 252, 255, 0.72);
+  background-image:
+    radial-gradient(circle at 12% 16%, rgba(126, 230, 255, 0.22), transparent 46%),
+    radial-gradient(circle at 88% 82%, rgba(201, 166, 255, 0.18), transparent 48%),
+    radial-gradient(rgba(40, 97, 255, 0.16) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 20px 20px;
+}
+
 /* Animated SVG flow beam for architecture connectors */
 @keyframes flowDash {
   from {
@@ -126,11 +136,15 @@ body {
 
 .flow-beam {
   stroke-dasharray: 6 12;
-  animation: flowDash 2.8s linear infinite;
+  animation: flowDash 2.6s linear infinite;
+}
+
+.flow-beam-slow {
+  stroke-dasharray: 5 13;
+  animation: flowDash 3.4s linear infinite;
 }
 
 .flow-beam-paused {
-  stroke-dasharray: 6 12;
   animation-play-state: paused;
 }
 
@@ -164,7 +178,8 @@ body {
   html {
     scroll-behavior: auto;
   }
-  .flow-beam {
+  .flow-beam,
+  .flow-beam-slow {
     animation: none;
     stroke-dasharray: none;
   }
