@@ -60,6 +60,7 @@ export function SkillDocModal({ skill, onClose }: SkillDocModalProps) {
   const docReqRef = useRef(0);
   const pathReqRef = useRef(0);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const dialogPanelRef = useRef<HTMLDivElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -93,6 +94,32 @@ export function SkillDocModal({ skill, onClose }: SkillDocModalProps) {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
         onClose();
+        return;
+      }
+      if (event.key === 'Tab') {
+        const panel = dialogPanelRef.current;
+        if (!panel) return;
+        const focusables = Array.from(
+          panel.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          ),
+        ).filter((el) => el.offsetParent !== null);
+        if (focusables.length === 0) {
+          event.preventDefault();
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const activeEl = document.activeElement as HTMLElement | null;
+        if (event.shiftKey) {
+          if (!activeEl || activeEl === first || !panel.contains(activeEl)) {
+            event.preventDefault();
+            last.focus();
+          }
+        } else if (!activeEl || activeEl === last || !panel.contains(activeEl)) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     }
 
@@ -167,11 +194,12 @@ export function SkillDocModal({ skill, onClose }: SkillDocModalProps) {
 
           {/* Mobile frosted bottom sheet (<sm) / Desktop centered frosted modal (sm+) */}
           <motion.div
+            ref={dialogPanelRef}
             initial={{ opacity: 0, scale: 0.97, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.98, y: 16 }}
             transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-            className="glass-sheet relative z-10 flex max-h-[90dvh] w-full max-w-4xl flex-col overflow-hidden rounded-t-[28px] sm:max-h-[88dvh] sm:rounded-[32px]"
+            className="glass-sheet backdrop-blur-2xl relative z-10 flex max-h-[90dvh] w-full max-w-4xl flex-col overflow-hidden rounded-t-[28px] sm:max-h-[88dvh] sm:rounded-[32px]"
           >
             {/* Top aurora hairline */}
             <div
