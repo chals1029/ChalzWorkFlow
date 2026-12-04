@@ -57,10 +57,14 @@ export function SkillDocModal({ skill, onClose }: SkillDocModalProps) {
   const [pathCopyStatus, setPathCopyStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
   const docTimerRef = useRef<number | null>(null);
   const pathTimerRef = useRef<number | null>(null);
+  const docReqRef = useRef(0);
+  const pathReqRef = useRef(0);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
+    docReqRef.current += 1;
+    pathReqRef.current += 1;
     if (docTimerRef.current !== null) window.clearTimeout(docTimerRef.current);
     if (pathTimerRef.current !== null) window.clearTimeout(pathTimerRef.current);
     docTimerRef.current = null;
@@ -68,6 +72,8 @@ export function SkillDocModal({ skill, onClose }: SkillDocModalProps) {
     setDocCopyStatus('idle');
     setPathCopyStatus('idle');
     return () => {
+      docReqRef.current += 1;
+      pathReqRef.current += 1;
       if (docTimerRef.current !== null) window.clearTimeout(docTimerRef.current);
       if (pathTimerRef.current !== null) window.clearTimeout(pathTimerRef.current);
     };
@@ -101,11 +107,14 @@ export function SkillDocModal({ skill, onClose }: SkillDocModalProps) {
 
   async function handleCopyMarkdown() {
     if (!skill) return;
+    const reqId = ++docReqRef.current;
     if (docTimerRef.current !== null) window.clearTimeout(docTimerRef.current);
     setDocCopyStatus('idle');
     const ok = await copyTextStrict(skill.markdown);
+    if (reqId !== docReqRef.current) return;
     setDocCopyStatus(ok ? 'copied' : 'failed');
     docTimerRef.current = window.setTimeout(() => {
+      if (reqId !== docReqRef.current) return;
       setDocCopyStatus('idle');
       docTimerRef.current = null;
     }, 2000);
@@ -113,11 +122,14 @@ export function SkillDocModal({ skill, onClose }: SkillDocModalProps) {
 
   async function handleCopyPath() {
     if (!skill) return;
+    const reqId = ++pathReqRef.current;
     if (pathTimerRef.current !== null) window.clearTimeout(pathTimerRef.current);
     setPathCopyStatus('idle');
     const ok = await copyTextStrict(skill.installPath);
+    if (reqId !== pathReqRef.current) return;
     setPathCopyStatus(ok ? 'copied' : 'failed');
     pathTimerRef.current = window.setTimeout(() => {
+      if (reqId !== pathReqRef.current) return;
       setPathCopyStatus('idle');
       pathTimerRef.current = null;
     }, 1800);

@@ -9,11 +9,13 @@ export function TemplatesSection() {
   const [activeTab, setActiveTab] = useState<TemplateKey>('gemini');
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
   const timerRef = useRef<number | null>(null);
+  const copyReqRef = useRef(0);
 
   const template = STARTER_TEMPLATES[activeTab];
 
   useEffect(() => {
     return () => {
+      copyReqRef.current += 1;
       if (timerRef.current !== null) window.clearTimeout(timerRef.current);
     };
   }, []);
@@ -26,17 +28,21 @@ export function TemplatesSection() {
   }
 
   function handleTabChange(next: TemplateKey) {
+    copyReqRef.current += 1;
     clearCopyTimer();
     setActiveTab(next);
     setCopyStatus('idle');
   }
 
   async function handleCopy() {
+    const reqId = ++copyReqRef.current;
     clearCopyTimer();
     setCopyStatus('idle');
     const ok = await copyTextStrict(template.content);
+    if (reqId !== copyReqRef.current) return;
     setCopyStatus(ok ? 'copied' : 'failed');
     timerRef.current = window.setTimeout(() => {
+      if (reqId !== copyReqRef.current) return;
       setCopyStatus('idle');
       timerRef.current = null;
     }, 2000);
