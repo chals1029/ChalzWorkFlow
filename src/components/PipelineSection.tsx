@@ -1,21 +1,47 @@
 import { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
-  CheckCircle2,
+  Blocks,
+  Check,
   ChevronLeft,
   ChevronRight,
-  Layers,
-  ShieldAlert,
+  Clock,
+  Compass,
+  FileCheck2,
+  Rocket,
+  ShieldCheck,
   SlidersHorizontal,
+  Sparkles,
 } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
-import { DELIVERY_GATES, SIZING_MODES } from '../data/workflowData';
+import {
+  DELIVERY_GATES,
+  SIZING_OPTIONS,
+  TONE_STYLES,
+  type DeliveryGate,
+  type SizingTier,
+} from '../data/workflowData';
 
-const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
+function GateIcon({ icon, className }: { icon: DeliveryGate['icon']; className?: string }) {
+  switch (icon) {
+    case 'compass':
+      return <Compass className={className} aria-hidden="true" />;
+    case 'sliders':
+      return <SlidersHorizontal className={className} aria-hidden="true" />;
+    case 'file-check':
+      return <FileCheck2 className={className} aria-hidden="true" />;
+    case 'blocks':
+      return <Blocks className={className} aria-hidden="true" />;
+    case 'shield-check':
+      return <ShieldCheck className={className} aria-hidden="true" />;
+    case 'rocket':
+      return <Rocket className={className} aria-hidden="true" />;
+  }
+}
 
-const GATE_VARIANTS = {
+const slideVariants = {
   enter: (direction: number) => ({
     opacity: 0,
-    x: direction > 0 ? 20 : -20,
+    x: direction >= 0 ? 24 : -24,
   }),
   center: {
     opacity: 1,
@@ -23,299 +49,246 @@ const GATE_VARIANTS = {
   },
   exit: (direction: number) => ({
     opacity: 0,
-    x: direction > 0 ? -20 : 20,
+    x: direction >= 0 ? -24 : 24,
   }),
 };
 
 export function PipelineSection() {
-  const [[gateIndex, direction], setGateState] = useState<[number, number]>([0, 1]);
-  const [sizingId, setSizingId] = useState<'lean' | 'standard' | 'thorough'>('standard');
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const [sizing, setSizing] = useState<SizingTier>('standard');
 
-  const activeGate = DELIVERY_GATES[gateIndex];
-  const activeSizing =
-    SIZING_MODES.find((mode) => mode.id === sizingId) ?? SIZING_MODES[1];
+  const currentGate = DELIVERY_GATES[activeIndex];
+  const currentTone = TONE_STYLES[currentGate.tone];
+  const activeSizing = SIZING_OPTIONS.find((s) => s.id === sizing) ?? SIZING_OPTIONS[1];
 
-  const selectGate = (nextIndex: number) => {
-    if (nextIndex === gateIndex) return;
-    const bounded = Math.max(0, Math.min(DELIVERY_GATES.length - 1, nextIndex));
-    setGateState([bounded, bounded > gateIndex ? 1 : -1]);
-  };
+  function selectGate(nextIndex: number) {
+    if (nextIndex === activeIndex) return;
+    setDirection(nextIndex > activeIndex ? 1 : -1);
+    setActiveIndex(nextIndex);
+  }
 
   return (
     <section
       id="pipeline"
-      aria-labelledby="pipeline-heading"
-      className="border-b border-[#0D7F7B]/25 py-16 sm:py-20 lg:py-24"
+      className="arctic-bloom-band border-t border-[#2861FF]/10 py-16 sm:py-20"
     >
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10">
-        <div className="max-w-2xl">
-          <div className="font-mono text-xs font-medium uppercase tracking-widest text-[#36D9C6]">
-            02 · Six-Gate Delivery Loop
-          </div>
-          <h2
-            id="pipeline-heading"
-            className="mt-2 font-display text-2xl font-bold tracking-tight text-[#D7F9EE] sm:text-3xl"
-          >
-            From Ambiguity to Verified Ship Without Skipped Checkpoints
-          </h2>
-          <p className="mt-3 text-base leading-relaxed text-[#B6DCD2]">
-            Step through each gate or switch the Sizing Simulator between Lean, Standard, and
-            Thorough to see which roles and verification checks activate.
-          </p>
-        </div>
-
-        {/* 6-Gate Stepper Rail with layoutId pill */}
-        <div
-          role="tablist"
-          aria-label="Six delivery gates"
-          className="mt-8 grid grid-cols-2 gap-2 rounded-2xl border border-[#0D7F7B]/40 bg-[#041B30]/90 p-2 sm:grid-cols-3 lg:grid-cols-6"
-        >
-          {DELIVERY_GATES.map((gate, idx) => {
-            const isSelected = idx === gateIndex;
-            return (
-              <button
-                key={gate.id}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => selectGate(idx)}
-                className={`relative flex min-h-[52px] flex-col items-start justify-center rounded-xl px-3.5 py-2 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#36D9C6] ${
-                  isSelected ? 'text-[#031526]' : 'text-[#B6DCD2] hover:text-[#D7F9EE]'
-                }`}
-              >
-                {isSelected && (
-                  <motion.span
-                    layoutId="gate-pill"
-                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                    className="absolute inset-0 rounded-xl bg-[#36D9C6]"
-                    aria-hidden="true"
-                  />
-                )}
-                <span
-                  className={`relative z-10 font-mono text-[11px] font-semibold ${
-                    isSelected ? 'text-[#031526]/80' : 'text-[#36D9C6]'
-                  }`}
-                >
-                  GATE {gate.step}
-                </span>
-                <span className="relative z-10 font-display text-sm font-bold leading-tight">
-                  {gate.title}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Side-by-side: Active Gate Inspector + Sizing Gate Simulator */}
-        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Left 7 cols: Active Gate Detail Card with directional crossfade */}
-          <div className="overflow-hidden rounded-2xl border border-[#0D7F7B]/45 bg-[#072E50] p-6 lg:col-span-7">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#0D7F7B]/35 pb-4">
-              <div className="flex items-center gap-2.5">
-                <span className="rounded-lg bg-[#0A3960] px-2.5 py-1 font-mono text-xs font-semibold text-[#36D9C6]">
-                  {activeGate.step} / 06
-                </span>
-                <span className="font-mono text-xs text-[#82B5B0]">
-                  Owner: <strong className="text-[#D7F9EE]">{activeGate.owner}</strong>
-                </span>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => selectGate(gateIndex - 1)}
-                  disabled={gateIndex === 0}
-                  aria-label="Previous delivery gate"
-                  className="tactile-btn inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-lg border border-[#0D7F7B]/50 bg-[#041B30] text-[#D7F9EE] hover:border-[#36D9C6] disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => selectGate(gateIndex + 1)}
-                  disabled={gateIndex === DELIVERY_GATES.length - 1}
-                  aria-label="Next delivery gate"
-                  className="tactile-btn inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-lg border border-[#0D7F7B]/50 bg-[#041B30] text-[#D7F9EE] hover:border-[#36D9C6] disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-
-            <div className="relative mt-5 min-h-[300px]">
-              <AnimatePresence mode="popLayout" custom={direction} initial={false}>
-                <motion.div
-                  key={activeGate.id}
-                  custom={direction}
-                  variants={GATE_VARIANTS}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
-                  transition={{ duration: 0.24, ease: EASE_OUT_EXPO }}
-                  className="space-y-5"
-                >
-                  <div>
-                    <div className="font-mono text-xs text-[#82B5B0]">
-                      Trigger: <span className="text-[#D7F9EE]">{activeGate.trigger}</span>
-                    </div>
-                    <h3 className="mt-1.5 font-display text-2xl font-bold text-[#D7F9EE]">
-                      {activeGate.step} · {activeGate.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#B6DCD2] sm:text-base">
-                      {activeGate.summary}
-                    </p>
-                  </div>
-
-                  <div className="space-y-2">
-                    <div className="font-mono text-[11px] uppercase tracking-wider text-[#82B5B0]">
-                      Required Gate Actions
-                    </div>
-                    {activeGate.checklist.map((item) => (
-                      <div
-                        key={item}
-                        className="flex items-start gap-2.5 rounded-xl border border-[#0D7F7B]/30 bg-[#041B30]/75 px-3.5 py-2.5 text-sm text-[#D7F9EE]"
-                      >
-                        <CheckCircle2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#36D9C6]"
-                          aria-hidden="true"
-                        />
-                        <span>{item}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <div className="rounded-xl border border-[#36D9C6]/35 bg-[#041B30]/80 p-3.5">
-                      <div className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#36D9C6]">
-                        <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Exit Artifact</span>
-                      </div>
-                      <p className="mt-1.5 text-xs font-medium leading-relaxed text-[#D7F9EE]">
-                        {activeGate.exitArtifact}
-                      </p>
-                    </div>
-
-                    <div className="rounded-xl border border-[#F4C97A]/35 bg-[#031526]/85 p-3.5">
-                      <div className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#F4C97A]">
-                        <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Failure / Recurring Rule</span>
-                      </div>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[#F4C97A]">
-                        {activeGate.failureRule}
-                      </p>
-                    </div>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Header + Sizing Gate Segmented Toggle */}
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#7EE6FF] bg-[#E6FBFF] px-3 py-1 font-mono text-xs font-semibold text-[#0369A1]">
+              <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>6-Gate Delivery Flow</span>
+            </span>
+            <h2 className="mt-2.5 font-display text-3xl font-bold tracking-tight text-[#0B132B] sm:text-4xl">
+              Explore to Verified Ship
+            </h2>
+            <p className="mt-1.5 text-sm font-medium text-[#475569] sm:text-base">
+              Pick a sizing tier to see which gates and proofs stay active.
+            </p>
           </div>
 
-          {/* Right 5 cols: Interactive Sizing Gate Simulator */}
-          <div className="flex flex-col justify-between rounded-2xl border border-[#0D7F7B]/45 bg-[#062A4A]/72 p-6 lg:col-span-5">
-            <div>
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <SlidersHorizontal
-                    className="h-4 w-4 text-[#36D9C6]"
-                    aria-hidden="true"
-                  />
-                  <h3 className="font-display text-lg font-bold text-[#D7F9EE]">
-                    Sizing Gate Simulator
-                  </h3>
-                </div>
-                <span className="rounded-md border border-[#36D9C6]/40 bg-[#36D9C6]/10 px-2 py-0.5 font-mono text-[11px] text-[#36D9C6]">
-                  Default: standard
-                </span>
-              </div>
+          <div className="glass-card flex flex-wrap items-center gap-2 rounded-2xl p-1.5">
+            {SIZING_OPTIONS.map((option) => {
+              const selected = sizing === option.id;
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  onClick={() => setSizing(option.id)}
+                  aria-pressed={selected}
+                  className={[
+                    'min-h-[40px] rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors duration-150',
+                    selected
+                      ? 'bg-[#2861FF] text-white shadow-xs'
+                      : 'text-[#334155] hover:bg-[#E6FBFF]/75 hover:text-[#0B132B]',
+                  ].join(' ')}
+                >
+                  <span>{option.label}</span>
+                  <span
+                    className={`ml-1.5 font-mono text-[10px] ${
+                      selected ? 'text-[#E6FBFF]' : 'text-[#64748B]'
+                    }`}
+                  >
+                    {option.eta}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
-              <div
-                role="radiogroup"
-                aria-label="Select sizing gate mode"
-                className="mt-4 grid grid-cols-3 gap-2"
+        {/* Active Sizing Strip */}
+        <div className="mt-5 flex flex-wrap items-center gap-2 rounded-2xl border border-[#2861FF]/14 bg-white/80 px-4 py-3 backdrop-blur-md">
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#2861FF]">
+            <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>
+              {activeSizing.label} ({activeSizing.eta})
+            </span>
+          </span>
+          <span className="hidden h-4 w-px bg-[#2861FF]/15 sm:inline-block" aria-hidden="true" />
+          <div className="flex flex-wrap gap-1.5">
+            {activeSizing.checks.map((check) => (
+              <span
+                key={check}
+                className="inline-flex items-center gap-1 rounded-full border border-[#10B981]/25 bg-[#ECFDF5] px-2.5 py-0.5 text-xs font-semibold text-[#047857]"
               >
-                {SIZING_MODES.map((mode) => {
-                  const selected = mode.id === sizingId;
-                  return (
-                    <button
-                      key={mode.id}
-                      type="button"
-                      role="radio"
-                      aria-checked={selected}
-                      onClick={() => setSizingId(mode.id)}
-                      className={`tactile-btn min-h-[42px] rounded-xl border px-3 py-2 font-display text-sm font-semibold ${
-                        selected
-                          ? 'border-[#36D9C6] bg-[#36D9C6] text-[#031526]'
-                          : 'border-[#0D7F7B]/45 bg-[#041B30] text-[#B6DCD2] hover:border-[#36D9C6]/60 hover:text-[#D7F9EE]'
-                      }`}
+                <Check className="h-3 w-3" aria-hidden="true" />
+                <span>{check}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* Horizontal 6-Gate Stepper */}
+        <div className="relative mt-7">
+          <div
+            className="pointer-events-none absolute top-9 right-10 left-10 hidden h-0.5 bg-gradient-to-r from-[#7EE6FF] via-[#2861FF]/45 to-[#C9A6FF] lg:block"
+            aria-hidden="true"
+          />
+
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {DELIVERY_GATES.map((gate, idx) => {
+              const selected = idx === activeIndex;
+              const included = activeSizing.activeGates.includes(gate.step);
+              const tone = TONE_STYLES[gate.tone];
+
+              return (
+                <button
+                  key={gate.code}
+                  type="button"
+                  onClick={() => selectGate(idx)}
+                  aria-current={selected ? 'step' : undefined}
+                  className={[
+                    'card-interactive relative flex flex-col items-start rounded-2xl border p-3.5 text-left',
+                    selected
+                      ? 'border-[#2861FF] bg-white ring-2 ring-[#2861FF]/25 shadow-md shadow-[#2861FF]/12'
+                      : included
+                        ? 'border-[#2861FF]/14 bg-white/85 hover:bg-white'
+                        : 'border-slate-200/80 bg-white/45 opacity-60 hover:opacity-90',
+                  ].join(' ')}
+                >
+                  <div className="flex w-full items-center justify-between">
+                    <span
+                      className={`flex h-10 w-10 items-center justify-center rounded-xl border ${tone.tileBg} ${tone.tileBorder}`}
                     >
-                      {mode.label}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="mt-5 rounded-xl border border-[#0D7F7B]/35 bg-[#041B30]/85 p-4">
-                <div className="font-mono text-xs font-semibold text-[#36D9C6]">
-                  {activeSizing.badge}
-                </div>
-                <div className="mt-1 font-mono text-xs text-[#82B5B0]">
-                  {activeSizing.estimate}
-                </div>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#B6DCD2]">
-                  {activeSizing.summary}
-                </p>
-              </div>
-
-              <div className="mt-4 space-y-3">
-                <div>
-                  <div className="font-mono text-[11px] uppercase tracking-wider text-[#82B5B0]">
-                    Active Roles
+                      <GateIcon icon={gate.icon} className={`h-5 w-5 ${tone.tileIcon}`} />
+                    </span>
+                    <span className="font-mono text-xs font-bold text-[#64748B]">
+                      {gate.code}
+                    </span>
                   </div>
-                  <div className="mt-1.5 flex flex-wrap gap-1.5">
-                    {activeSizing.activeRoles.map((role) => (
-                      <span
-                        key={role}
-                        className="rounded-md border border-[#0D7F7B]/45 bg-[#072E50] px-2.5 py-1 font-mono text-[11px] text-[#D7F9EE]"
-                      >
-                        {role}
-                      </span>
-                    ))}
-                  </div>
-                </div>
 
-                <div>
-                  <div className="font-mono text-[11px] uppercase tracking-wider text-[#82B5B0]">
-                    Mandatory Gates
-                  </div>
-                  <div className="mt-1.5 flex flex-wrap gap-1.5">
-                    {activeSizing.requiredGates.map((gate) => (
-                      <span
-                        key={gate}
-                        className="rounded-md border border-[#36D9C6]/35 bg-[#031526] px-2.5 py-1 font-mono text-[11px] text-[#36D9C6]"
-                      >
-                        {gate}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-5 space-y-2 border-t border-[#0D7F7B]/30 pt-4 text-xs">
-              <div className="flex flex-col gap-0.5">
-                <span className="font-mono text-[10px] uppercase tracking-wider text-[#82B5B0]">
-                  Verification Depth
-                </span>
-                <span className="text-[#D7F9EE]">{activeSizing.verificationDepth}</span>
-              </div>
-              <div className="flex flex-col gap-0.5">
-                <span className="font-mono text-[10px] uppercase tracking-wider text-[#82B5B0]">
-                  Best Fit
-                </span>
-                <span className="text-[#B6DCD2]">{activeSizing.bestFor}</span>
-              </div>
-            </div>
+                  <span className="mt-3 font-display text-base font-bold text-[#0B132B]">
+                    {gate.title}
+                  </span>
+                  <span className="mt-0.5 truncate text-xs font-medium text-[#64748B]">
+                    {included ? gate.owner : 'Optional in Lean'}
+                  </span>
+                </button>
+              );
+            })}
           </div>
+        </div>
+
+        {/* Focused Gate Detail Card (Directional AnimatePresence popLayout) */}
+        <div className="glass-panel mt-6 overflow-hidden rounded-3xl p-5 sm:p-7">
+          <AnimatePresence mode="popLayout" custom={direction} initial={false}>
+            <motion.div
+              key={currentGate.code}
+              custom={direction}
+              variants={slideVariants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+              className="grid grid-cols-1 gap-6 lg:grid-cols-[1.1fr_1.6fr_1fr] lg:items-center"
+            >
+              {/* Gate Identity */}
+              <div className="flex items-center gap-4">
+                <span
+                  className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border ${currentTone.tileBg} ${currentTone.tileBorder}`}
+                >
+                  <GateIcon
+                    icon={currentGate.icon}
+                    className={`h-7 w-7 ${currentTone.tileIcon}`}
+                  />
+                </span>
+                <div>
+                  <span className="font-mono text-xs font-bold tracking-wider text-[#2861FF] uppercase">
+                    Gate {currentGate.code} of 06
+                  </span>
+                  <h3 className="font-display text-2xl font-bold text-[#0B132B]">
+                    {currentGate.title}
+                  </h3>
+                  <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                    <span className="rounded-lg bg-[#EEF3FF] px-2 py-0.5 text-xs font-semibold text-[#1E4ED8]">
+                      {currentGate.owner}
+                    </span>
+                    <span className="rounded-lg bg-[#F1F5F9] px-2 py-0.5 font-mono text-xs font-medium text-[#334155]">
+                      {currentGate.model}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Compact Visual Checkpoints */}
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                {currentGate.checkpoints.map((point) => (
+                  <div
+                    key={point}
+                    className="flex items-center gap-2 rounded-xl border border-[#2861FF]/12 bg-[#F7FCFF] px-3 py-2.5"
+                  >
+                    <Sparkles
+                      className="h-4 w-4 shrink-0 text-[#2861FF]"
+                      aria-hidden="true"
+                    />
+                    <span className="text-xs font-semibold leading-snug text-[#0B132B]">
+                      {point}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Exit Proof & Step Navigation */}
+              <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center lg:flex-col lg:items-end">
+                <div className="rounded-xl border border-[#10B981]/25 bg-[#ECFDF5] px-3.5 py-2 text-left lg:text-right">
+                  <span className="block font-mono text-[10px] font-semibold tracking-wider text-[#059669] uppercase">
+                    Exit Proof
+                  </span>
+                  <span className="text-xs font-bold text-[#065F46]">
+                    {currentGate.exitProof}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      selectGate(
+                        activeIndex === 0 ? DELIVERY_GATES.length - 1 : activeIndex - 1,
+                      )
+                    }
+                    aria-label="Previous gate"
+                    className="btn-tactile inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#2861FF]/18 bg-white text-[#0B132B] hover:border-[#2861FF]/40"
+                  >
+                    <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      selectGate((activeIndex + 1) % DELIVERY_GATES.length)
+                    }
+                    aria-label="Next gate"
+                    className="btn-tactile inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#2861FF] text-white shadow-xs hover:bg-[#1E52E6]"
+                  >
+                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </section>

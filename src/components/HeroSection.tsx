@@ -1,106 +1,109 @@
-import { ArrowRight, Copy, Compass } from 'lucide-react';
 import { motion } from 'motion/react';
-import { HeroCommandGraph } from './AgentCommandGraph';
+import {
+  ArrowRight,
+  BookMarked,
+  CheckCircle2,
+  Cpu,
+  FileCode2,
+  Sparkles,
+} from 'lucide-react';
+import { FULL_SKILLS } from '../data/realSkillsRaw';
+import { ArchitectureDiagram } from './ArchitectureDiagram';
 
-const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const HERO_STATS = [
+  { icon: Cpu, label: '7 Agent Tiers', tone: 'text-[#2861FF] bg-[#EEF3FF] border-[#2861FF]/20' },
+  {
+    icon: Sparkles,
+    label: `${FULL_SKILLS.length} Real Skills`,
+    tone: 'text-[#7C3AED] bg-[#F5F0FF] border-[#C9A6FF]/75',
+  },
+  {
+    icon: CheckCircle2,
+    label: '6 Delivery Gates',
+    tone: 'text-[#059669] bg-[#ECFDF5] border-[#10B981]/25',
+  },
+  {
+    icon: BookMarked,
+    label: 'Async Vault',
+    tone: 'text-[#0284C7] bg-[#E6FBFF] border-[#7EE6FF]',
+  },
+];
 
 export function HeroSection() {
   return (
     <section
-      id="top"
-      className="relative flex min-h-[calc(100svh-64px)] items-center border-b border-[#0D7F7B]/25 py-12 sm:py-16 lg:py-20"
+      id="architecture"
+      className="arctic-bloom-hero relative flex min-h-[calc(100svh-4rem)] items-center py-10 sm:py-14"
     >
-      <div className="mx-auto grid w-full max-w-[1200px] grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:px-10">
-        {/* Left 5 cols: Editorial Thesis + CTAs + Telemetry */}
-        <div className="lg:col-span-5">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Compact Lead Header */}
+        <div className="mx-auto max-w-3xl text-center">
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0, ease: EASE_OUT_EXPO }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.38, ease: [0.23, 1, 0.32, 1] }}
+            className="mb-4 flex flex-wrap items-center justify-center gap-2"
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#0D7F7B]/50 bg-[#072E50]/90 px-3.5 py-1.5 font-mono text-xs font-medium text-[#36D9C6]">
-              <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Zeron Multi-Agent Operating System</span>
-            </div>
-
-            <h1 className="mt-5 font-display text-3xl font-bold tracking-tight text-[#D7F9EE] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
-              One Chief. Seven Specialized Tiers. Zero Ungated Ships.
-            </h1>
+            {HERO_STATS.map(({ icon: Icon, label, tone }) => (
+              <span
+                key={label}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${tone}`}
+              >
+                <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{label}</span>
+              </span>
+            ))}
           </motion.div>
 
-          <motion.p
+          <motion.h1
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.09, ease: EASE_OUT_EXPO }}
-            className="mt-4 text-base leading-relaxed text-[#B6DCD2] sm:text-[17px]"
+            transition={{ duration: 0.52, ease: [0.23, 1, 0.32, 1] }}
+            className="font-display text-4xl font-bold tracking-tight text-[#0B132B] sm:text-5xl lg:text-6xl"
           >
-            ChalzWorkFlow replaces ad-hoc prompting with a deterministic six-gate delivery loop:
-            Chief routes strategy, Builders ship UI and Rust/Systems in parallel, Archivist syncs{' '}
-            <code className="rounded bg-[#0A3960] px-1.5 py-0.5 font-mono text-xs text-[#36D9C6]">
-              ~/Vault
-            </code>{' '}
-            async, and a read-only Gatekeeper blocks unsafe releases.
+            Chalz<span className="text-[#2861FF]">WorkFlow</span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.46, delay: 0.07, ease: [0.23, 1, 0.32, 1] }}
+            className="mx-auto mt-3 max-w-2xl text-base font-medium text-[#334155] sm:text-lg"
+          >
+            How one operator runs 7 specialized AI agents and {FULL_SKILLS.length} curated skills.
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.155, ease: EASE_OUT_EXPO }}
-            className="mt-7"
+            transition={{ duration: 0.46, delay: 0.11, ease: [0.23, 1, 0.32, 1] }}
+            className="mt-5 flex flex-wrap items-center justify-center gap-3"
           >
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href="#pipeline"
-                className="tactile-btn inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#36D9C6] px-5 py-2.5 text-sm font-semibold text-[#031526] shadow-[0_0_28px_-6px_rgba(54,217,198,0.55)] hover:bg-[#5ce5d5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7F9EE]"
-              >
-                <span>Explore Pipeline</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-
-              <a
-                href="#templates"
-                className="tactile-btn inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#0D7F7B]/65 bg-[#072E50]/75 px-5 py-2.5 text-sm font-semibold text-[#D7F9EE] hover:border-[#36D9C6] hover:bg-[#0A3960] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#36D9C6]"
-              >
-                <Copy className="h-4 w-4 text-[#36D9C6]" aria-hidden="true" />
-                <span>Copy Starter Rules</span>
-              </a>
-            </div>
-
-            <div className="mt-7 grid grid-cols-1 gap-2.5 border-t border-[#0D7F7B]/35 pt-5 sm:grid-cols-3">
-              <div className="rounded-lg border border-[#0D7F7B]/30 bg-[#041B30]/75 px-3 py-2.5">
-                <div className="font-mono text-sm font-semibold text-[#36D9C6]">7 Agent Roles</div>
-                <div className="mt-0.5 font-mono text-[11px] text-[#82B5B0]">
-                  Chief to Standby
-                </div>
-              </div>
-              <div className="rounded-lg border border-[#0D7F7B]/30 bg-[#041B30]/75 px-3 py-2.5">
-                <div className="font-mono text-sm font-semibold text-[#36D9C6]">
-                  Max 2 Skills / Task
-                </div>
-                <div className="mt-0.5 font-mono text-[11px] text-[#82B5B0]">
-                  38 Routed Catalog
-                </div>
-              </div>
-              <div className="rounded-lg border border-[#0D7F7B]/30 bg-[#041B30]/75 px-3 py-2.5">
-                <div className="font-mono text-sm font-semibold text-[#36D9C6]">
-                  Read-Only Gatekeeper
-                </div>
-                <div className="mt-0.5 font-mono text-[11px] text-[#82B5B0]">
-                  Findings Before Push
-                </div>
-              </div>
-            </div>
+            <a
+              href="#skills"
+              className="btn-tactile inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#2861FF] px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-[#2861FF]/25 hover:bg-[#1E52E6]"
+            >
+              <span>Browse {FULL_SKILLS.length} Skills</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a
+              href="#templates"
+              className="btn-tactile inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#2861FF]/20 bg-white/85 px-5 py-2.5 text-sm font-semibold text-[#0B132B] backdrop-blur-md hover:border-[#2861FF]/40 hover:bg-white"
+            >
+              <FileCode2 className="h-4 w-4 text-[#2861FF]" aria-hidden="true" />
+              <span>Copy Starter Rules</span>
+            </a>
           </motion.div>
         </div>
 
-        {/* Right 7 cols: Interactive Agent Command Graph */}
+        {/* Visual Interactive Architecture Diagram */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.205, ease: EASE_OUT_EXPO }}
-          className="lg:col-span-7"
+          transition={{ duration: 0.52, delay: 0.14, ease: [0.23, 1, 0.32, 1] }}
+          className="mt-8 sm:mt-10"
         >
-          <HeroCommandGraph />
+          <ArchitectureDiagram />
         </motion.div>
       </div>
     </section>

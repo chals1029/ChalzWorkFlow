@@ -1,0 +1,289 @@
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import {
+  Bug,
+  Check,
+  Code2,
+  Copy,
+  Download,
+  Film,
+  FlaskConical,
+  FolderOpen,
+  Layers,
+  Palette,
+  Smartphone,
+  Sparkles,
+  X,
+} from 'lucide-react';
+import type { FullSkillRecord } from '../data/realSkillsRaw';
+import { SKILL_CATEGORIES, TONE_STYLES } from '../data/workflowData';
+import { copyTextStrict, downloadTextFile } from '../utils/clipboard';
+import { MarkdownView } from './MarkdownView';
+
+function CategoryGlyph({
+  icon,
+  className,
+}: {
+  icon: (typeof SKILL_CATEGORIES)[number]['icon'];
+  className?: string;
+}) {
+  switch (icon) {
+    case 'layers':
+      return <Layers className={className} aria-hidden="true" />;
+    case 'palette':
+      return <Palette className={className} aria-hidden="true" />;
+    case 'sparkles':
+      return <Sparkles className={className} aria-hidden="true" />;
+    case 'bug':
+      return <Bug className={className} aria-hidden="true" />;
+    case 'flask':
+      return <FlaskConical className={className} aria-hidden="true" />;
+    case 'code':
+      return <Code2 className={className} aria-hidden="true" />;
+    case 'smartphone':
+      return <Smartphone className={className} aria-hidden="true" />;
+    case 'film':
+      return <Film className={className} aria-hidden="true" />;
+  }
+}
+
+interface SkillDocModalProps {
+  skill: FullSkillRecord | null;
+  onClose: () => void;
+}
+
+export function SkillDocModal({ skill, onClose }: SkillDocModalProps) {
+  const [docCopyStatus, setDocCopyStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const [pathCopyStatus, setPathCopyStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const docTimerRef = useRef<number | null>(null);
+  const pathTimerRef = useRef<number | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (docTimerRef.current !== null) window.clearTimeout(docTimerRef.current);
+    if (pathTimerRef.current !== null) window.clearTimeout(pathTimerRef.current);
+    docTimerRef.current = null;
+    pathTimerRef.current = null;
+    setDocCopyStatus('idle');
+    setPathCopyStatus('idle');
+    return () => {
+      if (docTimerRef.current !== null) window.clearTimeout(docTimerRef.current);
+      if (pathTimerRef.current !== null) window.clearTimeout(pathTimerRef.current);
+    };
+  }, [skill?.slug]);
+
+  useEffect(() => {
+    if (!skill) return;
+
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const focusTimer = window.setTimeout(() => {
+      closeButtonRef.current?.focus();
+    }, 30);
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        onClose();
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.clearTimeout(focusTimer);
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = prevOverflow;
+      previousFocusRef.current?.focus?.();
+    };
+  }, [skill, onClose]);
+
+  async function handleCopyMarkdown() {
+    if (!skill) return;
+    if (docTimerRef.current !== null) window.clearTimeout(docTimerRef.current);
+    setDocCopyStatus('idle');
+    const ok = await copyTextStrict(skill.markdown);
+    setDocCopyStatus(ok ? 'copied' : 'failed');
+    docTimerRef.current = window.setTimeout(() => {
+      setDocCopyStatus('idle');
+      docTimerRef.current = null;
+    }, 2000);
+  }
+
+  async function handleCopyPath() {
+    if (!skill) return;
+    if (pathTimerRef.current !== null) window.clearTimeout(pathTimerRef.current);
+    setPathCopyStatus('idle');
+    const ok = await copyTextStrict(skill.installPath);
+    setPathCopyStatus(ok ? 'copied' : 'failed');
+    pathTimerRef.current = window.setTimeout(() => {
+      setPathCopyStatus('idle');
+      pathTimerRef.current = null;
+    }, 1800);
+  }
+
+  function handleDownload() {
+    if (!skill) return;
+    downloadTextFile(`${skill.slug}-SKILL.md`, skill.markdown);
+  }
+
+  const categoryMeta = skill
+    ? SKILL_CATEGORIES.find((cat) => cat.id === skill.category) ?? SKILL_CATEGORIES[0]
+    : SKILL_CATEGORIES[0];
+  const tone = TONE_STYLES[categoryMeta.tone];
+
+  return (
+    <AnimatePresence>
+      {skill ? (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="skill-modal-title"
+        >
+          {/* Frosted backdrop */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+            onClick={onClose}
+            className="fixed inset-0 bg-[#0B132B]/35 backdrop-blur-sm"
+            aria-hidden="true"
+          />
+
+          {/* Modal container */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: 8 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.97, y: 6 }}
+            transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+            className="glass-panel relative z-10 flex max-h-[88svh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl bg-white/95"
+          >
+            {/* Top aurora hairline */}
+            <div
+              className="h-1 w-full bg-gradient-to-r from-[#7EE6FF] via-[#2861FF] to-[#C9A6FF]"
+              aria-hidden="true"
+            />
+
+            {/* Header */}
+            <div className="border-b border-[#2861FF]/12 bg-gradient-to-r from-[#E6FBFF]/65 via-white to-[#F5F0FF]/60 px-4 py-4 sm:px-6">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <span
+                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${tone.tileBg} ${tone.tileBorder}`}
+                  >
+                    <CategoryGlyph icon={categoryMeta.icon} className={`h-5 w-5 ${tone.tileIcon}`} />
+                  </span>
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h2
+                        id="skill-modal-title"
+                        className="font-mono text-lg font-bold text-[#0B132B] sm:text-xl"
+                      >
+                        {skill.slug}
+                      </h2>
+                      <span
+                        className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${tone.pillBg} ${tone.pillBorder} ${tone.pillText}`}
+                      >
+                        {categoryMeta.label}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 text-xs font-medium text-[#475569]">
+                      Full sanitized SKILL.md instruction file
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  ref={closeButtonRef}
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Close skill viewer"
+                  className="btn-tactile inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#2861FF]/16 bg-white text-[#0B132B] hover:border-[#2861FF]/40"
+                >
+                  <X className="h-5 w-5" aria-hidden="true" />
+                </button>
+              </div>
+
+              {/* Install Path + Primary Actions */}
+              <div className="mt-3.5 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex min-w-0 items-center gap-2 rounded-xl border border-[#2861FF]/14 bg-white/90 px-3 py-2">
+                  <FolderOpen
+                    className="h-4 w-4 shrink-0 text-[#2861FF]"
+                    aria-hidden="true"
+                  />
+                  <code className="truncate font-mono text-xs font-medium text-[#0B132B]">
+                    {skill.installPath}
+                  </code>
+                  <button
+                    type="button"
+                    onClick={handleCopyPath}
+                    className="ml-auto inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#EEF3FF] px-2 py-1 text-[11px] font-semibold text-[#2861FF] hover:bg-[#DCE7FF]"
+                  >
+                    {pathCopyStatus === 'copied' ? (
+                      <>
+                        <Check className="h-3 w-3 text-[#059669]" aria-hidden="true" />
+                        <span className="text-[#059669]">Copied</span>
+                      </>
+                    ) : pathCopyStatus === 'failed' ? (
+                      <>
+                        <Copy className="h-3 w-3 text-[#B91C1C]" aria-hidden="true" />
+                        <span className="text-[#B91C1C]">Unavailable</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3 w-3" aria-hidden="true" />
+                        <span>Copy Path</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                <div className="flex shrink-0 items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleCopyMarkdown}
+                    className="btn-tactile inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#2861FF] px-3.5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[#1E52E6]"
+                  >
+                    {docCopyStatus === 'copied' ? (
+                      <>
+                        <Check className="h-4 w-4" aria-hidden="true" />
+                        <span>Copied SKILL.md</span>
+                      </>
+                    ) : docCopyStatus === 'failed' ? (
+                      <>
+                        <Copy className="h-4 w-4" aria-hidden="true" />
+                        <span>Copy unavailable</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-4 w-4" aria-hidden="true" />
+                        <span>Copy Full SKILL.md</span>
+                      </>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleDownload}
+                    className="btn-tactile inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#2861FF]/20 bg-white px-3.5 py-2 text-xs font-semibold text-[#0B132B] hover:border-[#2861FF]/40"
+                  >
+                    <Download className="h-4 w-4 text-[#2861FF]" aria-hidden="true" />
+                    <span>Download</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Rendered Markdown Body */}
+            <div className="arctic-scroll flex-1 overflow-y-auto px-4 py-5 sm:px-6">
+              <MarkdownView markdown={skill.markdown} />
+            </div>
+          </motion.div>
+        </div>
+      ) : null}
+    </AnimatePresence>
+  );
+}

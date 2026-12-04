@@ -1,293 +1,353 @@
 import { useMemo, useState } from 'react';
-import { Filter, GitBranch, Search, ShieldCheck, X } from 'lucide-react';
 import {
-  ROUTING_MATRIX,
-  SKILLS_CATALOG,
-  type SkillCategory,
+  Activity,
+  ArrowRight,
+  Boxes,
+  Bug,
+  Code2,
+  FileText,
+  Film,
+  FlaskConical,
+  FolderOpen,
+  Layers,
+  LayoutTemplate,
+  Palette,
+  Search,
+  ShieldCheck,
+  Smartphone,
+  Sparkles,
+  Wand2,
+  X,
+} from 'lucide-react';
+import {
+  FULL_SKILLS,
+  type FullSkillRecord,
+  type SkillCategoryId,
+} from '../data/realSkillsRaw';
+import {
+  SKILL_CATEGORIES,
+  SKILL_ROUTING_RULES,
+  TONE_STYLES,
+  type SkillCategoryMeta,
+  type SkillRouteRule,
 } from '../data/workflowData';
+import { SkillDocModal } from './SkillDocModal';
 
-type CategoryFilter = 'all' | SkillCategory;
+function CategoryIcon({
+  icon,
+  className,
+}: {
+  icon: SkillCategoryMeta['icon'];
+  className?: string;
+}) {
+  switch (icon) {
+    case 'layers':
+      return <Layers className={className} aria-hidden="true" />;
+    case 'palette':
+      return <Palette className={className} aria-hidden="true" />;
+    case 'sparkles':
+      return <Sparkles className={className} aria-hidden="true" />;
+    case 'bug':
+      return <Bug className={className} aria-hidden="true" />;
+    case 'flask':
+      return <FlaskConical className={className} aria-hidden="true" />;
+    case 'code':
+      return <Code2 className={className} aria-hidden="true" />;
+    case 'smartphone':
+      return <Smartphone className={className} aria-hidden="true" />;
+    case 'film':
+      return <Film className={className} aria-hidden="true" />;
+  }
+}
 
-const CATEGORY_TABS: { id: CategoryFilter; label: string }[] = [
-  { id: 'all', label: 'All (38)' },
-  { id: 'design', label: 'Design & Taste (9)' },
-  { id: 'motion', label: 'Motion & Gestures (9)' },
-  { id: 'engineering', label: 'Engineering & Audit (10)' },
-  { id: 'mobile', label: 'Mobile & Swift (4)' },
-  { id: 'video', label: 'HyperFrames Video (6)' },
-];
-
-const CATEGORY_BADGE: Record<SkillCategory, { label: string; classes: string }> = {
-  design: {
-    label: 'Design',
-    classes: 'border-[#36D9C6]/45 bg-[#36D9C6]/10 text-[#36D9C6]',
-  },
-  motion: {
-    label: 'Motion',
-    classes: 'border-[#7DD3FC]/45 bg-[#7DD3FC]/10 text-[#7DD3FC]',
-  },
-  engineering: {
-    label: 'Engineering',
-    classes: 'border-[#0D7F7B] bg-[#0A3960] text-[#D7F9EE]',
-  },
-  mobile: {
-    label: 'Mobile / Swift',
-    classes: 'border-[#F4C97A]/40 bg-[#F4C97A]/10 text-[#F4C97A]',
-  },
-  video: {
-    label: 'HyperFrames',
-    classes: 'border-[#36D9C6]/35 bg-[#041B30] text-[#B6DCD2]',
-  },
-};
+function RouteIcon({
+  icon,
+  className,
+}: {
+  icon: SkillRouteRule['icon'];
+  className?: string;
+}) {
+  switch (icon) {
+    case 'layout':
+      return <LayoutTemplate className={className} aria-hidden="true" />;
+    case 'boxes':
+      return <Boxes className={className} aria-hidden="true" />;
+    case 'wand':
+      return <Wand2 className={className} aria-hidden="true" />;
+    case 'activity':
+      return <Activity className={className} aria-hidden="true" />;
+    case 'shield':
+      return <ShieldCheck className={className} aria-hidden="true" />;
+    case 'smartphone':
+      return <Smartphone className={className} aria-hidden="true" />;
+    case 'film':
+      return <Film className={className} aria-hidden="true" />;
+  }
+}
 
 export function SkillsSection() {
-  const [category, setCategory] = useState<CategoryFilter>('all');
+  const [selectedCategory, setSelectedCategory] = useState<'all' | SkillCategoryId>('all');
   const [query, setQuery] = useState('');
+  const [activeSkill, setActiveSkill] = useState<FullSkillRecord | null>(null);
+
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = { all: FULL_SKILLS.length };
+    for (const skill of FULL_SKILLS) {
+      counts[skill.category] = (counts[skill.category] ?? 0) + 1;
+    }
+    return counts;
+  }, []);
+
+  const skillMap = useMemo(() => {
+    const map = new Map<string, FullSkillRecord>();
+    for (const skill of FULL_SKILLS) {
+      map.set(skill.slug, skill);
+    }
+    return map;
+  }, []);
 
   const filteredSkills = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return SKILLS_CATALOG.filter((skill) => {
-      const matchesCategory = category === 'all' || skill.category === category;
-      if (!matchesCategory) return false;
+    return FULL_SKILLS.filter((skill) => {
+      if (selectedCategory !== 'all' && skill.category !== selectedCategory) {
+        return false;
+      }
       if (!q) return true;
       return (
         skill.slug.toLowerCase().includes(q) ||
-        skill.description.toLowerCase().includes(q) ||
-        skill.path.toLowerCase().includes(q)
+        skill.summary.toLowerCase().includes(q) ||
+        skill.category.toLowerCase().includes(q) ||
+        skill.installPath.toLowerCase().includes(q)
       );
     });
-  }, [category, query]);
+  }, [selectedCategory, query]);
 
-  const resetFilters = () => {
-    setCategory('all');
-    setQuery('');
-  };
+  function openSkillBySlug(slug: string) {
+    const found = skillMap.get(slug);
+    if (found) {
+      setActiveSkill(found);
+    }
+  }
 
   return (
     <section
       id="skills"
-      aria-labelledby="skills-heading"
-      className="border-b border-[#0D7F7B]/25 py-16 sm:py-20 lg:py-24"
+      className="arctic-bloom-band-alt border-t border-[#2861FF]/10 py-16 sm:py-20"
     >
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10">
-        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <div className="font-mono text-xs font-medium uppercase tracking-widest text-[#36D9C6]">
-              03 · Strategist Skill Routing
-            </div>
-            <h2
-              id="skills-heading"
-              className="mt-2 font-display text-2xl font-bold tracking-tight text-[#D7F9EE] sm:text-3xl"
-            >
-              38 Routed Skills Governed by One Strict Priority Ladder
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Header + Search */}
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C9A6FF]/85 bg-[#F5F0FF] px-3 py-1 font-mono text-xs font-semibold text-[#6D28D9]">
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Real SKILL.md Library</span>
+            </span>
+            <h2 className="mt-2.5 font-display text-3xl font-bold tracking-tight text-[#0B132B] sm:text-4xl">
+              {FULL_SKILLS.length} Curated Skills
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#B6DCD2]">
-              Before UI, motion, audit, or video work starts, Strategist selects the narrowest
-              matching skills from{' '}
-              <code className="rounded bg-[#0A3960] px-1.5 py-0.5 font-mono text-xs text-[#36D9C6]">
-                ~/.gemini/config/skills
-              </code>{' '}
-              and{' '}
-              <code className="rounded bg-[#0A3960] px-1.5 py-0.5 font-mono text-xs text-[#36D9C6]">
-                ~/.gemini/skills
-              </code>
-              .
+            <p className="mt-1.5 text-sm font-medium text-[#475569] sm:text-base">
+              Click any card to read, copy, or download the full sanitized SKILL.md.
             </p>
           </div>
 
-          <div className="inline-flex shrink-0 items-center gap-2 self-start rounded-xl border border-[#36D9C6]/50 bg-[#36D9C6]/12 px-4 py-2.5 font-mono text-xs font-semibold text-[#36D9C6]">
-            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-            <span>Max 2 Skills Per Task · Never Stack Broad Taste Skills</span>
-          </div>
-        </div>
-
-        {/* Priority Hierarchy Bar */}
-        <div className="mt-8 rounded-2xl border border-[#0D7F7B]/45 bg-[#041B30]/90 p-4 sm:p-5">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#82B5B0]">
-              <GitBranch className="h-4 w-4 text-[#36D9C6]" aria-hidden="true" />
-              <span>Conflict Resolution Priority</span>
-            </div>
-            <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-              <span className="rounded-lg border border-[#36D9C6]/60 bg-[#0A3960] px-3 py-1.5 font-semibold text-[#D7F9EE]">
-                1. AGENTS.md / DESIGN.md
-              </span>
-              <span className="text-[#36D9C6]" aria-hidden="true">
-                &gt;
-              </span>
-              <span className="rounded-lg border border-[#0D7F7B]/50 bg-[#072E50] px-3 py-1.5 text-[#D7F9EE]">
-                2. Narrow Specialist Skill
-              </span>
-              <span className="text-[#36D9C6]" aria-hidden="true">
-                &gt;
-              </span>
-              <span className="rounded-lg border border-[#0D7F7B]/40 bg-[#062A4A] px-3 py-1.5 text-[#B6DCD2]">
-                3. Broad Design Skill
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* 7-Row Routing Matrix */}
-        <div className="mt-6 overflow-hidden rounded-2xl border border-[#0D7F7B]/40 bg-[#072E50]">
-          <div className="border-b border-[#0D7F7B]/35 bg-[#041B30]/75 px-5 py-3">
-            <h3 className="font-display text-base font-bold text-[#D7F9EE]">
-              7-Rule Task Routing Matrix
-            </h3>
-          </div>
-          <div className="divide-y divide-[#0D7F7B]/25">
-            {ROUTING_MATRIX.map((row) => (
-              <div
-                key={row.taskType}
-                className="grid grid-cols-1 gap-2 px-5 py-3.5 md:grid-cols-12 md:items-center md:gap-4"
-              >
-                <div className="font-medium text-sm text-[#D7F9EE] md:col-span-4">
-                  {row.taskType}
-                </div>
-                <div className="flex flex-wrap gap-1.5 md:col-span-4">
-                  {row.primarySkills.map((slug) => (
-                    <code
-                      key={slug}
-                      className="rounded-md border border-[#0D7F7B]/50 bg-[#041B30] px-2 py-0.5 font-mono text-xs text-[#36D9C6]"
-                    >
-                      {slug}
-                    </code>
-                  ))}
-                </div>
-                <div className="text-xs leading-relaxed text-[#B6DCD2] md:col-span-4">
-                  <span className="font-mono text-[#82B5B0]">[{row.owner}] </span>
-                  {row.rule}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Search + Category Filter Controls */}
-        <div className="mt-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div
-            role="tablist"
-            aria-label="Filter 38 skills by category"
-            className="flex flex-wrap gap-2"
-          >
-            {CATEGORY_TABS.map((tab) => {
-              const selected = category === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  onClick={() => setCategory(tab.id)}
-                  className={`tactile-btn min-h-[38px] rounded-xl border px-3 py-1.5 text-xs font-semibold ${
-                    selected
-                      ? 'border-[#36D9C6] bg-[#36D9C6] text-[#031526]'
-                      : 'border-[#0D7F7B]/45 bg-[#072E50] text-[#B6DCD2] hover:border-[#36D9C6]/60 hover:text-[#D7F9EE]'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="relative w-full lg:w-72">
-            <label htmlFor="skills-search" className="sr-only">
-              Search 38 routed skills
-            </label>
+          <div className="relative w-full lg:w-80">
             <Search
-              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#82B5B0]"
+              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#64748B]"
               aria-hidden="true"
             />
             <input
-              id="skills-search"
               type="search"
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Filter skills (e.g. choreograph, swift)..."
-              className="min-h-[42px] w-full rounded-xl border border-[#0D7F7B]/50 bg-[#041B30] py-2 pr-9 pl-10 text-sm text-[#D7F9EE] placeholder:text-[#82B5B0] focus:border-[#36D9C6] focus:outline-none"
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Filter skills (e.g. animate, swift)..."
+              aria-label="Filter skills"
+              className="h-11 w-full rounded-xl border border-[#2861FF]/18 bg-white/90 pr-10 pl-10 text-sm text-[#0B132B] placeholder:text-[#64748B] focus:border-[#2861FF] focus:outline-none"
             />
-            {query && (
+            {query ? (
               <button
                 type="button"
                 onClick={() => setQuery('')}
-                aria-label="Clear skill search"
-                className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-md p-1 text-[#82B5B0] hover:text-[#D7F9EE]"
+                aria-label="Clear search"
+                className="absolute top-1/2 right-2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-[#64748B] hover:bg-[#EEF3FF] hover:text-[#0B132B]"
               >
-                <X className="h-4 w-4" aria-hidden="true" />
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
-            )}
+            ) : null}
           </div>
         </div>
 
-        {/* Results Count */}
-        <div className="mt-4 flex items-center justify-between font-mono text-xs text-[#82B5B0]">
-          <span className="inline-flex items-center gap-1.5">
-            <Filter className="h-3.5 w-3.5 text-[#36D9C6]" aria-hidden="true" />
-            Showing <strong className="text-[#D7F9EE]">{filteredSkills.length}</strong> of{' '}
-            {SKILLS_CATALOG.length} routed skills
-          </span>
-          {(category !== 'all' || query !== '') && (
+        {/* Max 2 Skills Routing Strip */}
+        <div className="glass-card mt-6 rounded-2xl p-4">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="rounded-lg bg-[#2861FF] px-2 py-0.5 font-mono text-[11px] font-bold text-white">
+                MAX 2 / TASK
+              </span>
+              <span className="font-display text-sm font-bold text-[#0B132B]">
+                Strategist Skill Router
+              </span>
+            </div>
+            <span className="text-xs font-medium text-[#64748B]">
+              Tap any routed skill pill to inspect its SKILL.md
+            </span>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {SKILL_ROUTING_RULES.map((rule) => {
+              const tone = TONE_STYLES[rule.tone];
+              return (
+                <div
+                  key={rule.task}
+                  className="inline-flex flex-wrap items-center gap-1.5 rounded-xl border border-[#2861FF]/12 bg-[#F7FCFF] px-2.5 py-1.5"
+                >
+                  <RouteIcon icon={rule.icon} className={`h-3.5 w-3.5 ${tone.tileIcon}`} />
+                  <span className="text-xs font-semibold text-[#0B132B]">{rule.task}</span>
+                  <ArrowRight className="h-3 w-3 text-[#64748B]" aria-hidden="true" />
+                  {rule.skills.map((slug) => (
+                    <button
+                      key={slug}
+                      type="button"
+                      onClick={() => openSkillBySlug(slug)}
+                      className={`rounded-lg border px-2 py-0.5 font-mono text-[11px] font-semibold transition-colors duration-150 hover:border-[#2861FF] hover:bg-white ${tone.pillBg} ${tone.pillBorder} ${tone.pillText}`}
+                    >
+                      {slug}
+                    </button>
+                  ))}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Category Filter Tabs */}
+        <div
+          className="mt-6 flex flex-wrap gap-2"
+          role="tablist"
+          aria-label="Filter skills by category"
+        >
+          {SKILL_CATEGORIES.map((category) => {
+            const active = selectedCategory === category.id;
+            const tone = TONE_STYLES[category.tone];
+            const count = categoryCounts[category.id] ?? 0;
+
+            return (
+              <button
+                key={category.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setSelectedCategory(category.id)}
+                className={[
+                  'inline-flex min-h-[40px] items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors duration-150',
+                  active
+                    ? 'border-[#2861FF] bg-[#2861FF] text-white shadow-sm shadow-[#2861FF]/20'
+                    : 'border-[#2861FF]/14 bg-white/85 text-[#334155] hover:border-[#2861FF]/35 hover:bg-white',
+                ].join(' ')}
+              >
+                <CategoryIcon
+                  icon={category.icon}
+                  className={`h-3.5 w-3.5 ${active ? 'text-white' : tone.tileIcon}`}
+                />
+                <span>{category.label}</span>
+                <span
+                  className={[
+                    'rounded-full px-1.5 py-0.5 font-mono text-[10px] font-bold',
+                    active ? 'bg-white/20 text-white' : 'bg-[#EEF3FF] text-[#2861FF]',
+                  ].join(' ')}
+                >
+                  {count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Skills Grid */}
+        {filteredSkills.length === 0 ? (
+          <div className="glass-card mt-8 rounded-2xl p-10 text-center">
+            <p className="font-display text-base font-bold text-[#0B132B]">
+              No skills match "{query}"
+            </p>
             <button
               type="button"
-              onClick={resetFilters}
-              className="font-mono text-xs text-[#36D9C6] underline-offset-4 hover:underline"
+              onClick={() => {
+                setQuery('');
+                setSelectedCategory('all');
+              }}
+              className="btn-tactile mt-3 inline-flex min-h-[40px] items-center rounded-xl bg-[#2861FF] px-4 py-2 text-xs font-semibold text-white"
             >
               Reset filters
             </button>
-          )}
-        </div>
-
-        {/* 38-Skill Catalog Grid — immediate updates, zero stagger */}
-        {filteredSkills.length > 0 ? (
-          <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+          </div>
+        ) : (
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {filteredSkills.map((skill) => {
-              const badge = CATEGORY_BADGE[skill.category];
+              const catMeta =
+                SKILL_CATEGORIES.find((c) => c.id === skill.category) ?? SKILL_CATEGORIES[0];
+              const tone = TONE_STYLES[catMeta.tone];
+
               return (
                 <article
                   key={skill.slug}
-                  className="surface-card flex flex-col justify-between rounded-xl p-4"
+                  className="glass-card card-interactive flex flex-col justify-between rounded-2xl p-4"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <code className="font-mono text-sm font-semibold text-[#D7F9EE]">
-                        {skill.slug}
-                      </code>
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex min-w-0 items-center gap-2.5">
+                        <span
+                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${tone.tileBg} ${tone.tileBorder}`}
+                        >
+                          <CategoryIcon
+                            icon={catMeta.icon}
+                            className={`h-4 w-4 ${tone.tileIcon}`}
+                          />
+                        </span>
+                        <h3 className="truncate font-mono text-sm font-bold text-[#0B132B]">
+                          {skill.slug}
+                        </h3>
+                      </div>
+
                       <span
-                        className={`shrink-0 rounded-md border px-2 py-0.5 font-mono text-[10px] font-medium ${badge.classes}`}
+                        className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${tone.pillBg} ${tone.pillBorder} ${tone.pillText}`}
                       >
-                        {badge.label}
+                        {catMeta.label}
                       </span>
                     </div>
-                    <p className="mt-2 text-xs leading-relaxed text-[#B6DCD2]">
-                      {skill.description}
+
+                    <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-[#475569]">
+                      {skill.summary}
                     </p>
                   </div>
-                  <div className="mt-3 truncate border-t border-[#0D7F7B]/25 pt-2 font-mono text-[11px] text-[#82B5B0]">
-                    {skill.path}
+
+                  <div className="mt-4 space-y-2.5 border-t border-[#2861FF]/10 pt-3">
+                    <div className="flex items-center gap-1.5 rounded-lg bg-[#F7FCFF] px-2.5 py-1.5 font-mono text-[11px] text-[#475569]">
+                      <FolderOpen
+                        className="h-3.5 w-3.5 shrink-0 text-[#2861FF]"
+                        aria-hidden="true"
+                      />
+                      <span className="truncate">{skill.installPath}</span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setActiveSkill(skill)}
+                      className="btn-tactile flex min-h-[40px] w-full items-center justify-between rounded-xl border border-[#2861FF]/20 bg-white px-3.5 py-2 text-xs font-semibold text-[#0B132B] hover:border-[#2861FF] hover:bg-[#EEF3FF]/60 hover:text-[#2861FF]"
+                    >
+                      <span className="inline-flex items-center gap-1.5">
+                        <FileText className="h-3.5 w-3.5 text-[#2861FF]" aria-hidden="true" />
+                        <span>Open SKILL.md</span>
+                      </span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
                   </div>
                 </article>
               );
             })}
           </div>
-        ) : (
-          <div className="mt-6 flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#0D7F7B]/50 bg-[#041B30]/60 px-6 py-12 text-center">
-            <p className="font-display text-lg font-semibold text-[#D7F9EE]">
-              No matching skills found
-            </p>
-            <p className="mt-1 text-sm text-[#82B5B0]">
-              No skill slug, description, or path matched &ldquo;{query}&rdquo;.
-            </p>
-            <button
-              type="button"
-              onClick={resetFilters}
-              className="tactile-btn mt-4 min-h-[40px] rounded-xl bg-[#36D9C6] px-4 py-2 text-sm font-semibold text-[#031526] hover:bg-[#5ce5d5]"
-            >
-              Reset Filters
-            </button>
-          </div>
         )}
       </div>
+
+      <SkillDocModal skill={activeSkill} onClose={() => setActiveSkill(null)} />
     </section>
   );
 }

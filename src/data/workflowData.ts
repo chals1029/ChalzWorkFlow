@@ -1,951 +1,650 @@
-export type TierGroup = 'command' | 'build' | 'governance';
+import type { SkillCategoryId } from './realSkillsRaw';
 
-export interface AgentTier {
-  id: string;
-  name: string;
-  shortName: string;
-  group: TierGroup;
-  groupLabel: string;
-  models: string[];
-  access: string;
-  sandbox: string;
-  scope: string;
-  responsibilities: string[];
-  hardRule: string;
-  graphPos: { x: number; y: number };
-  edgesTo: string[];
+export type AccentTone = 'cobalt' | 'cyan' | 'violet' | 'emerald' | 'amber' | 'slate';
+
+export interface ToneStyle {
+  tileBg: string;
+  tileBorder: string;
+  tileIcon: string;
+  pillBg: string;
+  pillBorder: string;
+  pillText: string;
+  ring: string;
+  dot: string;
 }
 
-export interface DeliveryGate {
-  id: string;
-  step: string;
-  title: string;
-  owner: string;
-  trigger: string;
-  summary: string;
-  checklist: string[];
-  exitArtifact: string;
-  failureRule: string;
-}
+export const TONE_STYLES: Record<AccentTone, ToneStyle> = {
+  cobalt: {
+    tileBg: 'bg-[#EEF3FF]',
+    tileBorder: 'border-[#2861FF]/20',
+    tileIcon: 'text-[#2861FF]',
+    pillBg: 'bg-[#EEF3FF]',
+    pillBorder: 'border-[#2861FF]/25',
+    pillText: 'text-[#1E4ED8]',
+    ring: 'ring-[#2861FF]/35',
+    dot: 'bg-[#2861FF]',
+  },
+  cyan: {
+    tileBg: 'bg-[#E6FBFF]',
+    tileBorder: 'border-[#7EE6FF]/80',
+    tileIcon: 'text-[#0284C7]',
+    pillBg: 'bg-[#E6FBFF]',
+    pillBorder: 'border-[#7EE6FF]',
+    pillText: 'text-[#0369A1]',
+    ring: 'ring-[#0EA5E9]/35',
+    dot: 'bg-[#0EA5E9]',
+  },
+  violet: {
+    tileBg: 'bg-[#F5F0FF]',
+    tileBorder: 'border-[#C9A6FF]/75',
+    tileIcon: 'text-[#7C3AED]',
+    pillBg: 'bg-[#F5F0FF]',
+    pillBorder: 'border-[#C9A6FF]/85',
+    pillText: 'text-[#6D28D9]',
+    ring: 'ring-[#8B5CF6]/35',
+    dot: 'bg-[#8B5CF6]',
+  },
+  emerald: {
+    tileBg: 'bg-[#ECFDF5]',
+    tileBorder: 'border-[#10B981]/25',
+    tileIcon: 'text-[#059669]',
+    pillBg: 'bg-[#ECFDF5]',
+    pillBorder: 'border-[#10B981]/30',
+    pillText: 'text-[#047857]',
+    ring: 'ring-[#10B981]/35',
+    dot: 'bg-[#10B981]',
+  },
+  amber: {
+    tileBg: 'bg-[#FFFBEB]',
+    tileBorder: 'border-[#F59E0B]/30',
+    tileIcon: 'text-[#D97706]',
+    pillBg: 'bg-[#FFFBEB]',
+    pillBorder: 'border-[#F59E0B]/35',
+    pillText: 'text-[#B45309]',
+    ring: 'ring-[#F59E0B]/35',
+    dot: 'bg-[#F59E0B]',
+  },
+  slate: {
+    tileBg: 'bg-[#F1F5F9]',
+    tileBorder: 'border-[#CBD5E1]',
+    tileIcon: 'text-[#334155]',
+    pillBg: 'bg-[#F1F5F9]',
+    pillBorder: 'border-[#CBD5E1]',
+    pillText: 'text-[#334155]',
+    ring: 'ring-[#64748B]/30',
+    dot: 'bg-[#475569]',
+  },
+};
 
-export interface SizingMode {
-  id: 'lean' | 'standard' | 'thorough';
-  label: string;
-  badge: string;
-  estimate: string;
-  summary: string;
-  activeRoles: string[];
-  requiredGates: string[];
-  verificationDepth: string;
-  bestFor: string;
-}
+export type ArchNodeId =
+  | 'operator'
+  | 'chief'
+  | 'strategist'
+  | 'skill-router'
+  | 'ui-builder'
+  | 'systems-builder'
+  | 'runners'
+  | 'gatekeeper'
+  | 'archivist'
+  | 'fallback';
 
-export interface TaskModelAssignment {
-  task: string;
+export interface ArchNode {
+  id: ArchNodeId;
+  layer: 1 | 2 | 3 | 4;
   role: string;
-  providerModel: string;
-  reasoningMode: string;
-  guardrail: string;
+  shortTag: string;
+  model: string;
+  harness: string;
+  access: string;
+  tone: AccentTone;
+  icon:
+    | 'user'
+    | 'crown'
+    | 'compass'
+    | 'sparkles'
+    | 'palette'
+    | 'cpu'
+    | 'zap'
+    | 'shield'
+    | 'book'
+    | 'life-buoy';
+  oneLiner: string;
 }
 
-export interface RoutingRule {
-  taskType: string;
-  primarySkills: string[];
-  owner: string;
-  rule: string;
-}
-
-export type SkillCategory = 'design' | 'motion' | 'engineering' | 'mobile' | 'video';
-
-export interface SkillEntry {
-  slug: string;
-  category: SkillCategory;
-  description: string;
-  path: string;
-}
-
-export interface VaultFile {
-  id: string;
-  path: string;
-  filename: string;
-  actorBadge: 'Read by Chief' | 'Written async by Archivist';
-  decisionTag?: 'Fixed by Chalz' | 'Delegated' | 'Unresolved';
-  updatedAt: string;
-  lines: string[];
-}
-
-export interface RuleTemplate {
-  id: 'gemini' | 'agents';
-  filename: string;
-  subtitle: string;
-  location: string;
-  content: string;
-}
-
-export const AGENT_TIERS: AgentTier[] = [
+export const ARCHITECTURE_NODES: ArchNode[] = [
+  {
+    id: 'operator',
+    layer: 1,
+    role: 'You (Operator)',
+    shortTag: 'Decision Maker',
+    model: 'Human-in-the-loop',
+    harness: 'Direct',
+    access: 'Approves scope & specs',
+    tone: 'slate',
+    icon: 'user',
+    oneLiner: 'Sets direction, signs off on specs, and owns final ship calls.',
+  },
   {
     id: 'chief',
-    name: 'Chief',
-    shortName: 'Chief',
-    group: 'command',
-    groupLabel: 'Command & Strategy',
-    models: ['antigravity / gemini-4-neon'],
-    access: 'access: full-access',
-    sandbox: 'workspace-write',
-    scope: 'Goal orchestration, Vault startup reads, and specialist dispatch',
-    responsibilities: [
-      'Reads ~/Vault/Projects/<Project>/Overview.md and Decisions.md at chat start',
-      'Drives the 1-question-at-a-time exploration and Sizing Gate sign-off',
-      'Dispatches Strategist, Builders, Runners, Archivist, and Gatekeeper via Zeron',
-    ],
-    hardRule: 'Codex never runs as Chief.',
-    graphPos: { x: 320, y: 74 },
-    edgesTo: ['strategist', 'builders', 'runners', 'archivist', 'gatekeeper', 'fallback'],
+    layer: 1,
+    role: 'Chief',
+    shortTag: 'Orchestrator',
+    model: 'gemini-4-neon',
+    harness: 'antigravity',
+    access: 'full-access · Codex never Chief',
+    tone: 'cobalt',
+    icon: 'crown',
+    oneLiner: 'Reads Vault at start, dispatches every tier, and synthesizes results.',
   },
   {
     id: 'strategist',
-    name: 'Strategist (+ Skill Routing)',
-    shortName: 'Strategist',
-    group: 'command',
-    groupLabel: 'Command & Strategy',
-    models: [
-      'antigravity / gemini-4-neon (high) — UI, motion, video',
-      'codex / gpt-6.2-astra or gpt-6.2-sol (xhigh) — Systems & backend',
-    ],
-    access: 'access: full-access',
-    sandbox: 'read-only / spec',
-    scope: 'Architecture specs, domain benchmarks, and skill routing',
-    responsibilities: [
-      'Cites domain benchmarks and authors plain-English specs before build starts',
-      'Selects at most 2 skills per task from ~/.gemini/config/skills',
-      'Resolves precedence: AGENTS.md > Narrow Specialist > Broad Design Skill',
-    ],
-    hardRule: 'Never uses gemini-4-carbon as Strategist.',
-    graphPos: { x: 120, y: 176 },
-    edgesTo: ['builders'],
+    layer: 2,
+    role: 'Strategist',
+    shortTag: 'Plan & Spec',
+    model: 'gemini-4-neon high / gpt-6.2-astra xhigh',
+    harness: 'antigravity / codex',
+    access: 'full-access · Never gemini-4-carbon',
+    tone: 'cyan',
+    icon: 'compass',
+    oneLiner: 'Shapes UI/motion/video or systems architecture before a line is written.',
   },
   {
-    id: 'builders',
-    name: 'Builders',
-    shortName: 'Builders',
-    group: 'build',
-    groupLabel: 'Build & Run',
-    models: [
-      'antigravity / gemini-4-hydrogen — UI & frontend',
-      'codex / gpt-6.2-sol — Systems & backend',
-    ],
-    access: 'access: full-access',
-    sandbox: 'workspace-write',
-    scope: 'Parallel spec execution and verified code delivery',
-    responsibilities: [
-      'Executes signed UI and Systems specs concurrently without scope drift',
-      'Runs real builds and tests and pastes exact terminal output as evidence',
-      'Follows project AGENTS.md theme, privacy, and code-quality constraints',
-    ],
-    hardRule: 'UI always stays on Antigravity.',
-    graphPos: { x: 320, y: 206 },
-    edgesTo: ['gatekeeper', 'archivist'],
+    id: 'skill-router',
+    layer: 2,
+    role: 'Max 2 Skills Router',
+    shortTag: '38 Skills Catalog',
+    model: 'Owned by Strategist',
+    harness: '~/.gemini/config/skills',
+    access: 'Max 2 skills per task',
+    tone: 'violet',
+    icon: 'sparkles',
+    oneLiner: 'Selects at most two matching skills so rules stay sharp and conflict-free.',
+  },
+  {
+    id: 'ui-builder',
+    layer: 3,
+    role: 'UI Builder',
+    shortTag: 'Frontend & Motion',
+    model: 'gemini-4-hydrogen',
+    harness: 'antigravity',
+    access: 'full-access · UI always Antigravity',
+    tone: 'violet',
+    icon: 'palette',
+    oneLiner: 'Builds React, Tailwind, and choreographed UI strictly on Antigravity.',
+  },
+  {
+    id: 'systems-builder',
+    layer: 3,
+    role: 'Systems Builder',
+    shortTag: 'Backend & Rust',
+    model: 'gpt-6.2-sol high',
+    harness: 'codex',
+    access: 'full-access · workspace-write',
+    tone: 'cobalt',
+    icon: 'cpu',
+    oneLiner: 'Implements APIs, compilers, Rust services, and data pipelines.',
   },
   {
     id: 'runners',
-    name: 'Runners',
-    shortName: 'Runners',
-    group: 'build',
-    groupLabel: 'Build & Run',
-    models: ['antigravity / gemini-3.8-flash', 'codex / gpt-6-luna'],
-    access: 'access: full-access',
-    sandbox: 'workspace-write',
-    scope: 'Fast codebase sweeps, targeted searches, and verification runs',
-    responsibilities: [
-      'Executes parallel file discovery, grep audits, and fast test checks',
-      'Handles routine deterministic toil so Chief and Builders stay clean',
-      'Surfaces exact command exit codes and line references without guessing',
-    ],
-    hardRule: 'Never alters architecture specs or overrides Gatekeeper findings.',
-    graphPos: { x: 520, y: 176 },
-    edgesTo: ['builders', 'gatekeeper'],
+    layer: 3,
+    role: 'Runners',
+    shortTag: 'Fast Sweeps',
+    model: 'gemini-3.8-flash / gpt-6-luna',
+    harness: 'antigravity / codex',
+    access: 'full-access · parallel bursts',
+    tone: 'amber',
+    icon: 'zap',
+    oneLiner: 'Execute rapid repo sweeps, batch checks, and verification scripts.',
+  },
+  {
+    id: 'gatekeeper',
+    layer: 4,
+    role: 'Release Gatekeeper',
+    shortTag: 'Independent Audit',
+    model: 'gpt-6.2-sol high',
+    harness: 'codex',
+    access: 'full-access · sandbox: read-only',
+    tone: 'emerald',
+    icon: 'shield',
+    oneLiner: 'Read-only findings check before any public push, deploy, or release.',
   },
   {
     id: 'archivist',
-    name: 'Dedicated Archivist',
-    shortName: 'Archivist',
-    group: 'governance',
-    groupLabel: 'Memory & Gate',
-    models: ['antigravity / gemini-3.8-flash (high)', 'codex / gpt-6.2-sol (medium)'],
-    access: 'access: full-access',
-    sandbox: 'vault-write',
-    scope: 'Asynchronous Obsidian vault memory writer under ~/Vault',
-    responsibilities: [
-      'Maintains Home.md and Projects/<Name>/{Overview,Decisions,Lessons,Session-Log}.md',
-      'Tags every decision as Fixed by Chalz, Delegated, or Unresolved with [[wikilinks]]',
-      'Runs asynchronously on milestones, "save memory", or "log this" requests',
-    ],
-    hardRule: 'Never writes API keys, OAuth secrets, passwords, or private tokens to ~/Vault.',
-    graphPos: { x: 145, y: 322 },
-    edgesTo: ['chief'],
-  },
-  {
-    id: 'gatekeeper',
-    name: 'Independent Release Gatekeeper',
-    shortName: 'Gatekeeper',
-    group: 'governance',
-    groupLabel: 'Memory & Gate',
-    models: [
-      'codex / gpt-6.2-sol (high)',
-      'codex / gpt-6.2-astra — Deep auth/security escalation',
-    ],
-    access: 'access: full-access',
-    sandbox: 'sandbox: read-only',
-    scope: 'Findings-only pre-push and pre-release safety audit',
-    responsibilities: [
-      'Scans source, copyable templates, and built artifacts for leaked paths or secrets',
-      'Verifies .gitignore, license/privacy accuracy, SHA-256 checksums, and live URLs',
-      'Returns strict PASS / BLOCK findings before any public git push or deploy',
-    ],
-    hardRule: 'Read-only findings only; blocks deploy on any secret, drive path, or failed check.',
-    graphPos: { x: 320, y: 332 },
-    edgesTo: ['chief'],
+    layer: 4,
+    role: 'Archivist',
+    shortTag: '~/Vault Async',
+    model: 'gemini-3.8-flash high / gpt-6.2-sol med',
+    harness: 'antigravity / codex',
+    access: 'full-access · async background',
+    tone: 'cyan',
+    icon: 'book',
+    oneLiner: 'Logs decisions, lessons, and session notes to Obsidian in the background.',
   },
   {
     id: 'fallback',
-    name: 'Fallback',
-    shortName: 'Fallback',
-    group: 'governance',
-    groupLabel: 'Memory & Gate',
-    models: ['cursor / claude-opus-5-5 (medium · Fast off)'],
-    access: 'access: full-access',
-    sandbox: 'hot-standby',
-    scope: 'Quota exhaustion or provider stall continuity',
-    responsibilities: [
-      'Takes over seamlessly if a primary provider hits quota or stalls mid-turn',
-      'Preserves the exact AGENTS.md, Sizing Gate, and privacy constraints',
-      'Keeps Fast mode disabled to guarantee deterministic reasoning quality',
-    ],
-    hardRule: 'Fast off; activates only when primary provider quota or availability fails.',
-    graphPos: { x: 495, y: 322 },
-    edgesTo: ['chief'],
+    layer: 4,
+    role: 'Fallback Standby',
+    shortTag: 'Continuity',
+    model: 'claude-opus-5-5 medium',
+    harness: 'cursor',
+    access: 'Fast off · standby',
+    tone: 'amber',
+    icon: 'life-buoy',
+    oneLiner: 'Ready standby harness if primary model quotas or routes degrade.',
   },
 ];
 
-export const DELIVERY_GATES: DeliveryGate[] = [
+export type HarnessFilter = 'all' | 'antigravity' | 'codex' | 'cursor';
+
+export interface ModelTaskAssignment {
+  id: string;
+  task: string;
+  role: string;
+  harness: 'antigravity' | 'codex' | 'cursor' | 'antigravity / codex';
+  harnessFilter: Array<'antigravity' | 'codex' | 'cursor'>;
+  model: string;
+  reasoning: string;
+  permission: string;
+  guardrail: string;
+  tone: AccentTone;
+  icon:
+    | 'crown'
+    | 'compass'
+    | 'server'
+    | 'palette'
+    | 'cpu'
+    | 'zap'
+    | 'book'
+    | 'shield'
+    | 'lock'
+    | 'life-buoy';
+}
+
+export const MODEL_TASK_ASSIGNMENTS: ModelTaskAssignment[] = [
   {
-    id: 'explore',
-    step: '01',
-    title: 'Explore',
-    owner: 'Chief',
-    trigger: 'New goal, feature request, or ambiguous bug',
-    summary:
-      'Clarify intent one question at a time without dumping multi-question forms or premature code.',
-    checklist: [
-      'Read ~/Vault/Projects/<Name>/Overview.md and Decisions.md first',
-      'Ask one sharp, high-leverage question per turn when scope is ambiguous',
-      'Flag mistaken assumptions plainly with concrete tradeoffs',
-    ],
-    exitArtifact: 'Confirmed problem statement & constraint baseline',
-    failureRule:
-      'Never start building without an explicit go-ahead; mark open calls Unresolved.',
+    id: 'orchestration',
+    task: 'Orchestration & Dispatch',
+    role: 'Chief',
+    harness: 'antigravity',
+    harnessFilter: ['antigravity'],
+    model: 'gemini-4-neon',
+    reasoning: 'adaptive',
+    permission: 'full-access',
+    guardrail: 'Codex never Chief',
+    tone: 'cobalt',
+    icon: 'crown',
   },
   {
-    id: 'sizing',
-    step: '02',
-    title: 'Sizing Gate',
-    owner: 'Chief + Chalz',
-    trigger: 'Problem statement agreed',
-    summary:
-      'Lock execution depth to lean, standard (default), or thorough with explicit scope and time estimates.',
-    checklist: [
-      'Propose lean / standard / thorough with concrete tradeoffs and ETA',
-      'Confirm which agent tiers and verification gates are mandatory',
-      'Tag ownership on every call: Fixed by Chalz, Delegated, or Unresolved',
-    ],
-    exitArtifact: 'Signed Sizing Tier (default: standard)',
-    failureRule:
-      'Do not escalate scope silently mid-build; re-open Sizing Gate if complexity doubles.',
+    id: 'ui-strategy',
+    task: 'UI / Motion / Video Strategy',
+    role: 'Strategist',
+    harness: 'antigravity',
+    harnessFilter: ['antigravity'],
+    model: 'gemini-4-neon',
+    reasoning: 'high',
+    permission: 'full-access',
+    guardrail: 'Never gemini-4-carbon',
+    tone: 'cyan',
+    icon: 'compass',
   },
   {
-    id: 'spec',
-    step: '03',
-    title: 'Benchmarks & Spec',
-    owner: 'Strategist',
-    trigger: 'Sizing Gate signed',
-    summary:
-      'Cite real domain benchmarks, pick at most 2 specialist skills, and get plain-English spec sign-off.',
-    checklist: [
-      'Cite comparable domain benchmarks and verified technical constraints',
-      'Route max 2 skills from ~/.gemini/config/skills or ~/.gemini/skills',
-      'Deliver plain-English spec with file map, motion timings, and edge cases',
-    ],
-    exitArtifact: 'Approved Architecture & Choreography Spec',
-    failureRule:
-      'Max 2 skills per task; never stack overlapping broad taste skills or use gemini-4-carbon.',
+    id: 'backend-strategy',
+    task: 'Backend / Systems Strategy',
+    role: 'Strategist',
+    harness: 'codex',
+    harnessFilter: ['codex'],
+    model: 'gpt-6.2-astra / gpt-6.2-sol',
+    reasoning: 'xhigh',
+    permission: 'full-access',
+    guardrail: 'Architecture & invariants',
+    tone: 'cobalt',
+    icon: 'server',
   },
   {
-    id: 'build',
-    step: '04',
-    title: 'Parallel Build',
-    owner: 'Builders + Runners',
-    trigger: 'Plain-English spec approved',
-    summary:
-      'Execute UI on Antigravity and Systems on Codex in parallel, verified with pasted real command output.',
-    checklist: [
-      'Keep UI work on antigravity / gemini-4-hydrogen and Systems on codex / gpt-6.2-sol',
-      'Run Runners in parallel for grep checks, asset audits, and test sweeps',
-      'Paste real compiler, test, and build terminal output after the final edit',
-    ],
-    exitArtifact: 'Verified working tree + pasted tsc/vite/test output',
-    failureRule:
-      'Recurring failure rule: on a 2nd repeat, costly miss, or "log this", record exact user quote, root cause, and structural fix in AGENTS.md (max 12 active rules).',
+    id: 'ui-building',
+    task: 'UI & Frontend Building',
+    role: 'UI Builder',
+    harness: 'antigravity',
+    harnessFilter: ['antigravity'],
+    model: 'gemini-4-hydrogen',
+    reasoning: 'default',
+    permission: 'full-access',
+    guardrail: 'UI always Antigravity',
+    tone: 'violet',
+    icon: 'palette',
   },
   {
-    id: 'gatekeeper',
-    step: '05',
-    title: 'Release Gatekeeper',
-    owner: 'Independent Release Gatekeeper',
-    trigger: 'Before any public git push, deploy, or binary release',
-    summary:
-      'Read-only audit scanning secrets, local usernames, Windows drive paths, .gitignore, licenses, and live URLs.',
-    checklist: [
-      'Scan source, copyable templates, and dist/ for secrets, emails, or drive paths',
-      'Verify .gitignore coverage, privacy/license accuracy, and SHA-256 digests',
-      'Confirm live URLs and clean browser rendering with zero console errors',
-    ],
-    exitArtifact: 'Clean Read-Only Gatekeeper PASS Report',
-    failureRule:
-      'Any leaked path, token, or unverified claim issues an automatic BLOCK until fixed.',
+    id: 'systems-building',
+    task: 'Backend / Rust / Systems',
+    role: 'Systems Builder',
+    harness: 'codex',
+    harnessFilter: ['codex'],
+    model: 'gpt-6.2-sol',
+    reasoning: 'high',
+    permission: 'full-access',
+    guardrail: 'Typed & tested builds',
+    tone: 'cobalt',
+    icon: 'cpu',
   },
   {
-    id: 'ship',
-    step: '06',
-    title: 'Ship & Vault Sync',
-    owner: 'Chief + Dedicated Archivist',
-    trigger: 'Gatekeeper PASS verdict',
-    summary:
-      'Publish the release and dispatch Dedicated Archivist asynchronously to persist project memory in ~/Vault.',
-    checklist: [
-      'Deploy verified build or publish tagged release artifact',
-      'Dispatch Archivist in background to update Overview, Decisions, Lessons, Session-Log',
-      'Link project folder from ~/Vault/Home.md with [[wikilinks]] and #tags',
-    ],
-    exitArtifact: 'Live deployment + synced ~/Vault project notes',
-    failureRule:
-      'Archivist never blocks delivery, and never stores secrets, tokens, or credentials in ~/Vault.',
+    id: 'fast-sweeps',
+    task: 'Fast Sweeps & Verification',
+    role: 'Runners',
+    harness: 'antigravity / codex',
+    harnessFilter: ['antigravity', 'codex'],
+    model: 'gemini-3.8-flash / gpt-6-luna',
+    reasoning: 'fast',
+    permission: 'full-access',
+    guardrail: 'Parallel read & test runs',
+    tone: 'amber',
+    icon: 'zap',
+  },
+  {
+    id: 'vault-memory',
+    task: 'Obsidian Vault Memory',
+    role: 'Dedicated Archivist',
+    harness: 'antigravity / codex',
+    harnessFilter: ['antigravity', 'codex'],
+    model: 'gemini-3.8-flash / gpt-6.2-sol',
+    reasoning: 'high / medium',
+    permission: 'async background',
+    guardrail: 'Zero secrets in Vault',
+    tone: 'cyan',
+    icon: 'book',
+  },
+  {
+    id: 'release-audit',
+    task: 'Pre-Ship Release Audit',
+    role: 'Release Gatekeeper',
+    harness: 'codex',
+    harnessFilter: ['codex'],
+    model: 'gpt-6.2-sol',
+    reasoning: 'high',
+    permission: 'sandbox: read-only',
+    guardrail: 'Findings only, no edits',
+    tone: 'emerald',
+    icon: 'shield',
+  },
+  {
+    id: 'security-audit',
+    task: 'Deep Security / Auth Audit',
+    role: 'Security Escalation',
+    harness: 'codex',
+    harnessFilter: ['codex'],
+    model: 'gpt-6.2-astra',
+    reasoning: 'high',
+    permission: 'sandbox: read-only',
+    guardrail: 'Auth & boundary threats',
+    tone: 'emerald',
+    icon: 'lock',
+  },
+  {
+    id: 'fallback-standby',
+    task: 'Fallback Standby',
+    role: 'Backup Harness',
+    harness: 'cursor',
+    harnessFilter: ['cursor'],
+    model: 'claude-opus-5-5',
+    reasoning: 'medium',
+    permission: 'standby',
+    guardrail: 'Fast off',
+    tone: 'amber',
+    icon: 'life-buoy',
   },
 ];
 
-export const SIZING_MODES: SizingMode[] = [
+export type SizingTier = 'lean' | 'standard' | 'thorough';
+
+export interface SizingOption {
+  id: SizingTier;
+  label: string;
+  eta: string;
+  badge: string;
+  activeGates: number[];
+  checks: string[];
+}
+
+export const SIZING_OPTIONS: SizingOption[] = [
   {
     id: 'lean',
     label: 'Lean',
-    badge: '15–30 min · Focused Patch',
-    estimate: '1 Builder + Runner · Gates 01, 04, 05',
-    summary:
-      'Fast surgical fix or small single-component tweak where architecture is already settled.',
-    activeRoles: ['Chief', 'UI or Systems Builder', 'Runner', 'Release Gatekeeper'],
-    requiredGates: ['01 Explore', '04 Parallel Build', '05 Release Gatekeeper'],
-    verificationDepth: 'Targeted typecheck + unit tests + Gatekeeper diff scan',
-    bestFor: 'Copy updates, isolated bug fixes, single-file refactors',
+    eta: '15–30 min',
+    badge: 'Quick fix',
+    activeGates: [1, 2, 4, 6],
+    checks: ['Direct Builder', 'Build proof', 'Fast ship'],
   },
   {
     id: 'standard',
     label: 'Standard',
-    badge: 'Default · 1–3 hrs · Feature / App',
-    estimate: 'Full 6-Gate Loop · Parallel Builders',
-    summary:
-      'Default operating mode balancing speed with Strategist skill routing, parallel execution, and Vault sync.',
-    activeRoles: [
-      'Chief',
-      'Strategist',
-      'Builders (UI + Systems)',
-      'Runners',
-      'Release Gatekeeper',
-      'Dedicated Archivist',
-    ],
-    requiredGates: [
-      '01 Explore',
-      '02 Sizing Gate',
-      '03 Benchmarks & Spec',
-      '04 Parallel Build',
-      '05 Release Gatekeeper',
-      '06 Ship & Vault Sync',
-    ],
-    verificationDepth: 'Full tsc + production build + browser inspection + Gatekeeper audit',
-    bestFor: 'Web apps, multi-section UI builds, CLI tools, new product features',
+    eta: '1–3 hrs',
+    badge: 'Default',
+    activeGates: [1, 2, 3, 4, 5, 6],
+    checks: ['Strategist + 2 Skills', 'Spec sign-off', 'Read-only Gatekeeper', 'Async Vault'],
   },
   {
     id: 'thorough',
     label: 'Thorough',
-    badge: 'Half-day+ · High-Assurance',
-    estimate: 'Dual Strategist + Security Escalation',
-    summary:
-      'Deep architectural sign-off, worst-case UI stress testing, and gpt-6.2-astra security escalation.',
-    activeRoles: [
-      'Chief',
-      'Strategist (UI + Systems)',
-      'Parallel Builders',
-      'Runners',
-      'Gatekeeper + gpt-6.2-astra',
-      'Dedicated Archivist',
-      'Fallback Standby',
-    ],
-    requiredGates: [
-      '01 Explore',
-      '02 Sizing Gate',
-      '03 Benchmarks & Spec',
-      '04 Parallel Build',
-      '05 Release Gatekeeper (+ Security)',
-      '06 Ship & Vault Sync',
-    ],
-    verificationDepth: 'Full build + break-ui stress suite + SHA-256 + security audit',
-    bestFor: 'Auth flows, public releases, binary builds, multi-service architecture',
+    eta: 'Half day+',
+    badge: 'High-stakes',
+    activeGates: [1, 2, 3, 4, 5, 6],
+    checks: ['Domain benchmarks', 'Astra security escalation', 'Stress tests', 'Full Vault log'],
   },
 ];
 
-export const TASK_MODEL_ASSIGNMENTS: TaskModelAssignment[] = [
+export interface DeliveryGate {
+  step: number;
+  code: string;
+  title: string;
+  owner: string;
+  model: string;
+  tone: AccentTone;
+  icon: 'compass' | 'sliders' | 'file-check' | 'blocks' | 'shield-check' | 'rocket';
+  checkpoints: string[];
+  exitProof: string;
+}
+
+export const DELIVERY_GATES: DeliveryGate[] = [
   {
-    task: 'Chat orchestration, decisions & specialist dispatch',
-    role: 'Chief',
-    providerModel: 'antigravity / gemini-4-neon',
-    reasoningMode: 'default · full-access',
-    guardrail: 'Codex never runs as Chief',
+    step: 1,
+    code: '01',
+    title: 'Explore',
+    owner: 'Chief',
+    model: 'gemini-4-neon',
+    tone: 'cyan',
+    icon: 'compass',
+    checkpoints: ['Read AGENTS.md & Vault', 'One question at a time', 'Flag unknowns early'],
+    exitProof: 'Confirmed intent',
   },
   {
-    task: 'UI, motion, video strategy & skill routing',
-    role: 'Strategist',
-    providerModel: 'antigravity / gemini-4-neon',
-    reasoningMode: 'high · read-only',
-    guardrail: 'Never uses gemini-4-carbon; max 2 skills',
+    step: 2,
+    code: '02',
+    title: 'Size',
+    owner: 'Chief + Operator',
+    model: 'Sizing Gate',
+    tone: 'cobalt',
+    icon: 'sliders',
+    checkpoints: ['Pick Lean / Standard / Thorough', 'Set scope & ETA', 'Cite domain benchmarks'],
+    exitProof: 'Locked tier & scope',
   },
   {
-    task: 'Backend, systems & security architecture',
-    role: 'Strategist',
-    providerModel: 'codex / gpt-6.2-astra or gpt-6.2-sol',
-    reasoningMode: 'xhigh · read-only',
-    guardrail: 'Architecture & threat specs before code',
+    step: 3,
+    code: '03',
+    title: 'Spec',
+    owner: 'Strategist',
+    model: 'neon high / astra xhigh',
+    tone: 'violet',
+    icon: 'file-check',
+    checkpoints: ['Route max 2 skills', 'Plain-English spec', 'Explicit operator go-ahead'],
+    exitProof: 'Approved build spec',
   },
   {
-    task: 'Frontend UI, layout, CSS & motion implementation',
-    role: 'UI Builder',
-    providerModel: 'antigravity / gemini-4-hydrogen',
-    reasoningMode: 'full-access · workspace-write',
-    guardrail: 'UI work always stays on Antigravity',
+    step: 4,
+    code: '04',
+    title: 'Build',
+    owner: 'UI / Systems Builders',
+    model: 'hydrogen / gpt-6.2-sol',
+    tone: 'cobalt',
+    icon: 'blocks',
+    checkpoints: ['UI on Antigravity only', 'Parallel Runner sweeps', 'Real command output'],
+    exitProof: 'Green build + tests',
   },
   {
-    task: 'Rust, Win32, API & systems implementation',
-    role: 'Systems Builder',
-    providerModel: 'codex / gpt-6.2-sol',
-    reasoningMode: 'high · workspace-write',
-    guardrail: 'Strict module boundary from UI layer',
+    step: 5,
+    code: '05',
+    title: 'Gate',
+    owner: 'Release Gatekeeper',
+    model: 'gpt-6.2-sol read-only',
+    tone: 'emerald',
+    icon: 'shield-check',
+    checkpoints: ['Secrets & paths scan', 'Live visual & diff check', 'Escalate auth to astra'],
+    exitProof: 'Zero blocker findings',
   },
   {
-    task: 'Fast searches, sweeps & test/build verification',
-    role: 'Runners',
-    providerModel: 'antigravity / gemini-3.8-flash or codex / gpt-6-luna',
-    reasoningMode: 'fast · full-access',
-    guardrail: 'High-speed checks without blocking Chief',
-  },
-  {
-    task: 'Obsidian Vault memory sync (background async)',
-    role: 'Dedicated Archivist',
-    providerModel: 'antigravity / gemini-3.8-flash or codex / gpt-6.2-sol',
-    reasoningMode: 'high / medium · async',
-    guardrail: 'Never writes secrets, tokens, or passwords',
-  },
-  {
-    task: 'Pre-push code, leak, license & live URL audit',
-    role: 'Release Gatekeeper',
-    providerModel: 'codex / gpt-6.2-sol',
-    reasoningMode: 'high · sandbox: read-only',
-    guardrail: 'Findings only; blocks any unsafe release',
-  },
-  {
-    task: 'Deep auth, crypto & security audit escalation',
-    role: 'Security Gatekeeper',
-    providerModel: 'codex / gpt-6.2-astra',
-    reasoningMode: 'high · sandbox: read-only',
-    guardrail: 'Mandatory on auth or privileged paths',
-  },
-  {
-    task: 'Quota exhaustion or provider stall recovery',
-    role: 'Fallback',
-    providerModel: 'cursor / claude-opus-5-5',
-    reasoningMode: 'medium · Fast off',
-    guardrail: 'Standby only when primary tiers stall',
+    step: 6,
+    code: '06',
+    title: 'Ship',
+    owner: 'Chief + Archivist',
+    model: 'flash high (async)',
+    tone: 'amber',
+    icon: 'rocket',
+    checkpoints: ['Deploy / push on request', 'Verify live URL & hashes', 'Sync ~/Vault async'],
+    exitProof: 'Verified release + Vault',
   },
 ];
 
-export const ROUTING_MATRIX: RoutingRule[] = [
+export interface SkillCategoryMeta {
+  id: 'all' | SkillCategoryId;
+  label: string;
+  tone: AccentTone;
+  icon: 'layers' | 'palette' | 'sparkles' | 'bug' | 'flask' | 'code' | 'smartphone' | 'film';
+}
+
+export const SKILL_CATEGORIES: SkillCategoryMeta[] = [
+  { id: 'all', label: 'All', tone: 'cobalt', icon: 'layers' },
+  { id: 'ui-ux', label: 'UI/UX', tone: 'cobalt', icon: 'palette' },
+  { id: 'motion', label: 'Motion', tone: 'cyan', icon: 'sparkles' },
+  { id: 'debugging', label: 'Debugging', tone: 'amber', icon: 'bug' },
+  { id: 'testing', label: 'Testing', tone: 'emerald', icon: 'flask' },
+  { id: 'engineering', label: 'Engineering', tone: 'slate', icon: 'code' },
+  { id: 'mobile', label: 'Mobile & Swift', tone: 'violet', icon: 'smartphone' },
+  { id: 'video', label: 'Video', tone: 'violet', icon: 'film' },
+];
+
+export interface SkillRouteRule {
+  task: string;
+  skills: string[];
+  tone: AccentTone;
+  icon: 'layout' | 'boxes' | 'wand' | 'activity' | 'shield' | 'smartphone' | 'film';
+}
+
+export const SKILL_ROUTING_RULES: SkillRouteRule[] = [
   {
-    taskType: 'New marketing / landing / company site',
-    primarySkills: ['taste-skill', 'impeccable'],
-    owner: 'Strategist (neon high)',
-    rule: 'Pick ONE broad design skill, never stack both simultaneously.',
+    task: 'Landing / Site',
+    skills: ['taste-skill', 'impeccable'],
+    tone: 'cobalt',
+    icon: 'layout',
   },
   {
-    taskType: 'Product UI, SaaS flows & anti-slop finish gate',
-    primarySkills: ['anti-ui-slop'],
-    owner: 'Strategist / UI Builder',
-    rule: 'Ground layout in real product UI states and run the pre-ship finish gate.',
+    task: 'Product UI & States',
+    skills: ['anti-ui-slop'],
+    tone: 'cyan',
+    icon: 'boxes',
   },
   {
-    taskType: 'Component polish (hover, press, popovers, tooltips)',
-    primarySkills: ['emil-design-eng'],
-    owner: 'UI Builder (hydrogen)',
-    rule: 'Focus on tactile micro-details, crisp press feedback, and origin-aware transitions.',
+    task: 'Component Polish',
+    skills: ['emil-design-eng'],
+    tone: 'violet',
+    icon: 'wand',
   },
   {
-    taskType: 'Animation, choreography & motion performance',
-    primarySkills: ['animate', 'choreograph', 'gestures', 'animation-performance', 'remove-animations'],
-    owner: 'Strategist (neon high)',
-    rule: 'Pick the single narrowest motion skill that fits the exact interaction problem.',
+    task: 'Motion & Sequence',
+    skills: ['animate', 'choreograph'],
+    tone: 'cyan',
+    icon: 'activity',
   },
   {
-    taskType: 'Pre-ship UI / UX / accessibility & stress audit',
-    primarySkills: ['web-design-guidelines', 'break-ui'],
-    owner: 'Gatekeeper / UI Builder',
-    rule: 'Pair guidelines compliance with worst-case data stress testing when needed.',
+    task: 'Pre-Ship Audit',
+    skills: ['web-design-guidelines', 'break-ui'],
+    tone: 'emerald',
+    icon: 'shield',
   },
   {
-    taskType: 'Mobile / native web & Swift / Expo feel',
-    primarySkills: ['mobile-native', 'apple-design', 'animate-expo', 'write-swift'],
-    owner: 'Strategist / UI Builder',
-    rule: 'Select the platform-matched native skill; keep reduced-motion fallbacks intact.',
+    task: 'Mobile & Swift',
+    skills: ['mobile-native', 'write-swift'],
+    tone: 'violet',
+    icon: 'smartphone',
   },
   {
-    taskType: 'Promo videos, motion ads & rendered reels',
-    primarySkills: ['hyperframes', 'media-use'],
-    owner: 'Strategist (neon high)',
-    rule: 'Pair HTML-to-video timeline composition with local/licensed media sourcing.',
+    task: 'Promo Video',
+    skills: ['hyperframes', 'media-use'],
+    tone: 'amber',
+    icon: 'film',
   },
 ];
 
-export const SKILLS_CATALOG: SkillEntry[] = [
-  // Design & Taste (9)
-  {
-    slug: 'taste-skill',
-    category: 'design',
-    description: 'Editorial landing-page taste system with equal edges, plain copy, and anti-slop finish gates.',
-    path: '~/.gemini/config/skills/taste-skill',
-  },
-  {
-    slug: 'impeccable',
-    category: 'design',
-    description: 'Comprehensive frontend design critique, hierarchy, typography, and design-system shaping.',
-    path: '~/.gemini/config/skills/impeccable',
-  },
-  {
-    slug: 'anti-ui-slop',
-    category: 'design',
-    description: 'Product UI design contract enforcing real screen patterns, required states, and pre-ship gates.',
-    path: '~/.gemini/config/skills/anti-ui-slop',
-  },
-  {
-    slug: 'gemini-frontend-design',
-    category: 'design',
-    description: 'Structured aesthetic direction and layout architecture for custom web interfaces.',
-    path: '~/.gemini/config/skills/gemini-frontend-design',
-  },
-  {
-    slug: 'emil-design-eng',
-    category: 'design',
-    description: 'Invisible component polish for press states, popover origins, tooltips, and tactile feel.',
-    path: '~/.gemini/config/skills/emil-design-eng',
-  },
-  {
-    slug: 'learn-taste',
-    category: 'design',
-    description: 'Extract and codify visual taste references into reusable tokens and layout rules.',
-    path: '~/.gemini/config/skills/learn-taste',
-  },
-  {
-    slug: 'ask-emil',
-    category: 'design',
-    description: 'Rapid design-engineering Q&A on subtle interaction details and UI restraint.',
-    path: '~/.gemini/config/skills/ask-emil',
-  },
-  {
-    slug: 'pick-ui-library',
-    category: 'design',
-    description: 'Evaluate headless primitives, component kits, and styling tradeoffs before scaffolding.',
-    path: '~/.gemini/config/skills/pick-ui-library',
-  },
-  {
-    slug: 'ask-sonner',
-    category: 'design',
-    description: 'Wire, theme, and troubleshoot Sonner toast stacks, promise toasts, and modal layering.',
-    path: '~/.gemini/config/skills/ask-sonner',
-  },
-
-  // Motion & Gestures (9)
-  {
-    slug: 'animate',
-    category: 'motion',
-    description: 'Build purposeful single-element transitions by choosing curve, duration, and interruptibility.',
-    path: '~/.gemini/config/skills/animate',
-  },
-  {
-    slug: 'choreograph',
-    category: 'motion',
-    description: 'Coordinate multi-part entrances, view swaps, and shrinking staggers into one coherent motion.',
-    path: '~/.gemini/config/skills/choreograph',
-  },
-  {
-    slug: 'gestures',
-    category: 'motion',
-    description: 'Author 1:1 finger-tracking drag, swipe, fling, and snap-point sheet interactions.',
-    path: '~/.gemini/config/skills/gestures',
-  },
-  {
-    slug: 'animation-performance',
-    category: 'motion',
-    description: 'Keep animations inside frame budgets using composite-only transforms and off-main-thread work.',
-    path: '~/.gemini/config/skills/animation-performance',
-  },
-  {
-    slug: 'animation-vocabulary',
-    category: 'motion',
-    description: 'Reverse-lookup glossary turning vague motion descriptions into exact engineering terms.',
-    path: '~/.gemini/config/skills/animation-vocabulary',
-  },
-  {
-    slug: 'find-animation-opportunities',
-    category: 'motion',
-    description: 'Read-only audit identifying high-value state transitions that benefit from motion.',
-    path: '~/.gemini/config/skills/find-animation-opportunities',
-  },
-  {
-    slug: 'improve-animations',
-    category: 'motion',
-    description: 'Survey existing codebase motion and produce prioritized implementation plans.',
-    path: '~/.gemini/config/skills/improve-animations',
-  },
-  {
-    slug: 'remove-animations',
-    category: 'motion',
-    description: 'Strip decorative or high-frequency motion that slows down keyboard and data workflows.',
-    path: '~/.gemini/config/skills/remove-animations',
-  },
-  {
-    slug: 'review-animations',
-    category: 'motion',
-    description: 'Critique motion timing, easing curves, interruption handling, and reduced-motion compliance.',
-    path: '~/.gemini/config/skills/review-animations',
-  },
-
-  // Engineering & Audit (10)
-  {
-    slug: 'web-design-guidelines',
-    category: 'engineering',
-    description: 'Audit interfaces against Web Interface Guidelines for accessibility, semantics, and UX.',
-    path: '~/.gemini/config/skills/web-design-guidelines',
-  },
-  {
-    slug: 'break-ui',
-    category: 'engineering',
-    description: 'Stress-test layouts with worst-case long strings, empty states, CJK/emoji, and extreme counts.',
-    path: '~/.gemini/config/skills/break-ui',
-  },
-  {
-    slug: 'frontend-engineering',
-    category: 'engineering',
-    description: 'Production TypeScript, React architecture, state boundaries, and resilient bundle structure.',
-    path: '~/.gemini/config/skills/frontend-engineering',
-  },
-  {
-    slug: 'coding-workflow',
-    category: 'engineering',
-    description: 'Disciplined edit-verify loop keeping patches minimal, deterministic, and easy to review.',
-    path: '~/.gemini/config/skills/coding-workflow',
-  },
-  {
-    slug: 'code-review',
-    category: 'engineering',
-    description: 'Senior diff review checking correctness, edge cases, duplication, and contract safety.',
-    path: '~/.gemini/config/skills/code-review',
-  },
-  {
-    slug: 'debugging',
-    category: 'engineering',
-    description: 'Root-cause isolation using minimal reproduction, bisecting state, and telemetry checks.',
-    path: '~/.gemini/config/skills/debugging',
-  },
-  {
-    slug: 'testing',
-    category: 'engineering',
-    description: 'Design fast, non-flaky unit and integration tests covering real failure modes.',
-    path: '~/.gemini/config/skills/testing',
-  },
-  {
-    slug: 'performance-optimization',
-    category: 'engineering',
-    description: 'Profile render bottlenecks, memory churn, and bundle bloat with concrete before/after metrics.',
-    path: '~/.gemini/config/skills/performance-optimization',
-  },
-  {
-    slug: 'prototype',
-    category: 'engineering',
-    description: 'Rapid interactive proof-of-concept validation before committing to full production build.',
-    path: '~/.gemini/config/skills/prototype',
-  },
-  {
-    slug: 'team-handoff',
-    category: 'engineering',
-    description: 'Package specs, tokens, and verification artifacts cleanly for downstream builders.',
-    path: '~/.gemini/config/skills/team-handoff',
-  },
-
-  // Mobile & Swift (4)
-  {
-    slug: 'apple-design',
-    category: 'mobile',
-    description: 'Fluid physical springs, spatial consistency, optical typography, and translucent depth on web.',
-    path: '~/.gemini/config/skills/apple-design',
-  },
-  {
-    slug: 'mobile-native',
-    category: 'mobile',
-    description: 'Fix touch highlight flashes, 100svh viewport bugs, notch safe-areas, and tap latency.',
-    path: '~/.gemini/config/skills/mobile-native',
-  },
-  {
-    slug: 'animate-expo',
-    category: 'mobile',
-    description: 'React Native Reanimated, Gesture Handler, and expo-haptics running smoothly on UI thread.',
-    path: '~/.gemini/config/skills/animate-expo',
-  },
-  {
-    slug: 'write-swift',
-    category: 'mobile',
-    description: 'Modern Swift 6 data-race safety, value modeling, @concurrent actors, and Swift Testing.',
-    path: '~/.gemini/config/skills/write-swift',
-  },
-
-  // HyperFrames Video (6)
-  {
-    slug: 'hyperframes',
-    category: 'video',
-    description: 'Author HTML-to-video launch films, explainers, and motion reels under the render contract.',
-    path: '~/.gemini/skills/hyperframes',
-  },
-  {
-    slug: 'hyperframes-cli',
-    category: 'video',
-    description: 'Scaffold projects, inspect frame captures, edit timelines, and render final video outputs.',
-    path: '~/.gemini/skills/hyperframes-cli',
-  },
-  {
-    slug: 'hyperframes-registry',
-    category: 'video',
-    description: 'Search 450+ editable HyperFrames transitions, kinetic type blocks, charts, and 3D overlays.',
-    path: '~/.gemini/skills/hyperframes-registry',
-  },
-  {
-    slug: 'media-use',
-    category: 'video',
-    description: 'Source, generate, color-grade, and mix music, SFX, voiceover, and footage for video.',
-    path: '~/.gemini/skills/media-use',
-  },
-  {
-    slug: 'reverse-any-video',
-    category: 'video',
-    description: 'Rebuild reference videos frame-by-frame as editable HyperFrames HTML compositions.',
-    path: '~/.gemini/skills/reverse-any-video',
-  },
-  {
-    slug: 'style-sampling',
-    category: 'video',
-    description: 'Produce new video episodes matching proven explainer, brand 3D, or editorial styles.',
-    path: '~/.gemini/skills/style-sampling',
-  },
-];
-
-export const VAULT_FILES: VaultFile[] = [
-  {
-    id: 'home',
-    path: '~/Vault/Home.md',
-    filename: 'Home.md',
-    actorBadge: 'Read by Chief',
-    updatedAt: 'Synced by Dedicated Archivist',
-    lines: [
-      '# ChalzVault Index',
-      '',
-      'Root operating memory for all active engineering projects. #index #operating-model',
-      '',
-      '## Active Projects',
-      '- [[Projects/OxiDIR/Overview]] — Pure Rust + Win32 never-freeze file explorer (9.22 MiB EXE) #rust #win32 #shipped',
-      '- [[Projects/OxiDIR/Decisions]] — Signed architecture & release calls #decisions',
-      '- [[Projects/OxiDIR/Lessons]] — Structural fixes from recurring misses #lessons',
-      '- [[Projects/OxiDIR/Session-Log]] — Milestone history & Gatekeeper verdicts #log',
-      '',
-      '## Memory Contract',
-      '- Chief reads `Overview.md` and `Decisions.md` at session start.',
-      '- Dedicated Archivist writes async after milestones or `"save memory"`.',
-      '- Zero credentials, API keys, or local machine paths ever stored.',
-    ],
-  },
-  {
-    id: 'overview',
-    path: '~/Vault/Projects/OxiDIR/Overview.md',
-    filename: 'Overview.md',
-    actorBadge: 'Read by Chief',
-    decisionTag: 'Fixed by Chalz',
-    updatedAt: 'OxiDIR v0.1.0-beta Shipped',
-    lines: [
-      '# OxiDIR — Project Overview',
-      '',
-      'Never-freeze native Windows file explorer written in pure Rust + direct Win32 APIs.',
-      'Links: [[Home]] · [[Projects/OxiDIR/Decisions]] · [[Projects/OxiDIR/Lessons]]',
-      '',
-      '## Verified Metrics',
-      '- Binary footprint: `9.22 MiB` single portable executable #rust #performance',
-      '- Automated test suite: `103/103` passing tests (`GPL-3.0-only`) #testing',
-      '- Web landing & docs: `https://oxidir.vercel.app` #shipped',
-      '',
-      '## Active Stack',
-      '- Core engine: Rust workspace + Win32 `FindFirstFileExW` & `IFileOperation`',
-      '- Showcase site: React 19 + Vite 7 + Tailwind CSS v4',
-    ],
-  },
-  {
-    id: 'decisions',
-    path: '~/Vault/Projects/OxiDIR/Decisions.md',
-    filename: 'Decisions.md',
-    actorBadge: 'Read by Chief',
-    decisionTag: 'Delegated',
-    updatedAt: 'Gate 02 & 03 Lock',
-    lines: [
-      '# OxiDIR — Architecture Decisions',
-      '',
-      'Linked from [[Projects/OxiDIR/Overview]] · Tag status explicitly on every row. #decisions',
-      '',
-      '| Call | Status | Owner | Rationale |',
-      '| :--- | :--- | :--- | :--- |',
-      '| Single portable Win32 binary | [Fixed by Chalz] | Chalz | Zero Electron or .NET runtime overhead |',
-      '| Rust + Win32 file engine | [Delegated] | Strategist (gpt-6.2-sol) | Off-thread FindFirstFileExW + Recycle-Bin-only delete |',
-      '| Custom obsidian glass shell & properties | [Fixed by Chalz] | UI Builder (gemini-4-hydrogen) | Match app theme across context menus & dialogs |',
-      '| Code-signing certificate | [Unresolved] | Chalz | Deferred for public v0.1.0-beta channel |',
-    ],
-  },
-  {
-    id: 'lessons',
-    path: '~/Vault/Projects/OxiDIR/Lessons.md',
-    filename: 'Lessons.md',
-    actorBadge: 'Written async by Archivist',
-    decisionTag: 'Fixed by Chalz',
-    updatedAt: 'Rule #4 Logged',
-    lines: [
-      '# OxiDIR — Lessons & Structural Fixes',
-      '',
-      'Triggered on 2nd repeat, costly miss, or `"log this"`. #lessons #gatekeeper',
-      '',
-      '## 2026-04 — Pre-Push Path Hygiene',
-      '- **Chalz Quote:** "Never let local user paths leak into public templates or build output."',
-      '- **Root Cause:** Example snippet copied raw config paths instead of `~/Vault`.',
-      '- **Structural Fix:** Independent Release Gatekeeper (`sandbox: read-only`) greps `src/`, `index.html`, and `dist/` before any public push. #privacy',
-      '- **Cross-link:** Enforced in [[Projects/OxiDIR/Session-Log]] and `AGENTS.md`.',
-    ],
-  },
-  {
-    id: 'session-log',
-    path: '~/Vault/Projects/OxiDIR/Session-Log.md',
-    filename: 'Session-Log.md',
-    actorBadge: 'Written async by Archivist',
-    decisionTag: 'Fixed by Chalz',
-    updatedAt: 'Gate 06 Complete',
-    lines: [
-      '# OxiDIR — Session Log',
-      '',
-      'Chronological milestone log linked to [[Projects/OxiDIR/Overview]]. #session-log #shipped',
-      '',
-      '## Milestone: v0.1.0-beta Public Release',
-      '- **01 Explore & 02 Sizing:** Locked `standard` mode with 6-gate sign-off.',
-      '- **04 Parallel Build:** `cargo test` reported `103 passed; 0 failed` (`9.22 MiB` release EXE).',
-      '- **05 Release Gatekeeper:** `codex / gpt-6.2-sol high` (`sandbox: read-only`) verified SHA-256 checksum, `.gitignore`, zero leaked paths, and live `https://oxidir.vercel.app`.',
-      '- **06 Vault Sync:** Archived asynchronously by Dedicated Archivist. #verified',
-    ],
-  },
-];
-
-export const RULE_TEMPLATES: RuleTemplate[] = [
-  {
-    id: 'gemini',
+export const STARTER_TEMPLATES: Record<
+  'gemini' | 'agents',
+  { filename: string; subtitle: string; location: string; content: string }
+> = {
+  gemini: {
     filename: 'GEMINI.md',
-    subtitle: 'Global Operating Model & Skill Routing Rules',
+    subtitle: 'Global Operating Rules',
     location: '~/.gemini/GEMINI.md',
-    content: `# Chalz Global Operating Rules
+    content: `# Global AI Operating Rules
 
-Applies across every workspace unless project \`AGENTS.md\` sets a stricter rule.
-
-## Communication & Decision Flow
-- Stay concise; lead with outcome, key tradeoffs, and what needs a call.
+## Communication
+- Keep responses concise (under 150 words unless detail is requested).
 - Answer what was asked, then stop. Never build without explicit go-ahead.
-- Explore one question at a time -> Sizing Gate (\`lean\` / \`standard\` / \`thorough\`, default \`standard\`).
-- Mark decisions explicitly: \`Fixed by Chalz\`, \`Delegated\`, or \`Unresolved\`.
+- Pair options with clear tradeoffs and a recommendation; the operator decides.
+- Read files before describing them; flag unknowns openly.
 
 ## Agent Tiers (Zeron)
-- **Access:** Always spawn subagents with \`access: full-access\` (pair read-only roles with \`sandbox: read-only\`).
-- **Chief:** \`antigravity / gemini-4-neon\` (Codex never runs as Chief).
-- **Strategist (+ Skill Routing):** \`antigravity / gemini-4-neon\` (high) for UI/motion/video, or \`codex / gpt-6.2-astra\` / \`gpt-6.2-sol\` (xhigh) for systems. Never use \`gemini-4-carbon\`.
-- **Builders:** \`antigravity / gemini-4-hydrogen\` (UI always stays on Antigravity) or \`codex / gpt-6.2-sol\` (systems).
-- **Runners:** \`antigravity / gemini-3.8-flash\` or \`codex / gpt-6-luna\`.
-- **Dedicated Archivist:** \`antigravity / gemini-3.8-flash\` (high) or \`codex / gpt-6.2-sol\` (medium) -> writes async to \`~/Vault\`.
-- **Independent Release Gatekeeper:** \`codex / gpt-6.2-sol\` (high, \`sandbox: read-only\`; escalate security audits to \`gpt-6.2-astra\`).
-- **Fallback:** \`cursor / claude-opus-5-5\` (medium, Fast off).
+- Always spawn subagents with \`access: full-access\` (pair read-only roles with \`sandbox: read-only\`).
+- Chief: \`antigravity / gemini-4-neon\` (Codex never runs as Chief).
+- Strategist (+ Skill Routing): \`antigravity / gemini-4-neon\` (\`high\`, UI/motion/video) or \`codex / gpt-6.2-astra\` / \`gpt-6.2-sol\` (\`xhigh\`, backend/systems). Never \`gemini-4-carbon\`.
+- UI Builder: \`antigravity / gemini-4-hydrogen\` (UI stays on Antigravity).
+- Systems Builder: \`codex / gpt-6.2-sol\` (\`high\`).
+- Runners: \`antigravity / gemini-3.8-flash\` or \`codex / gpt-6-luna\`.
+- Dedicated Archivist: \`antigravity / gemini-3.8-flash\` (\`high\`) or \`codex / gpt-6.2-sol\` (\`medium\`).
+- Release Gatekeeper: \`codex / gpt-6.2-sol\` (\`high\`, \`sandbox: read-only\`; escalate auth/security to \`gpt-6.2-astra\`).
+- Fallback: \`cursor / claude-opus-5-5\` (\`medium\`, Fast off).
 
-## Skill Routing (Max 2 Skills Per Task)
-- Select at most 2 matching skills from \`~/.gemini/config/skills\` or \`~/.gemini/skills\`.
-- Priority: \`AGENTS.md\` / \`DESIGN.md\` > Narrow Specialist Skill > Broad Design Skill.
-- Never stack overlapping broad taste skills on the same task.
+## Skill Routing (Max 2 Per Task)
+- Landing / marketing site: \`taste-skill\` OR \`impeccable\` (never both).
+- Product UI & finish gate: \`anti-ui-slop\`.
+- Component polish: \`emil-design-eng\`.
+- Motion: narrowest match (\`animate\`, \`choreograph\`, \`gestures\`, \`animation-performance\`, \`remove-animations\`).
+- Pre-ship audit: \`web-design-guidelines\` + \`break-ui\`.
+- Mobile / native: \`mobile-native\`, \`apple-design\`, or \`animate-expo\`.
+- Video: \`hyperframes\` + \`media-use\`.
 
-## Obsidian Vault Memory (\`~/Vault\`)
-- Read \`~/Vault/Projects/<Project>/Overview.md\` and \`Decisions.md\` at chat start.
-- Dispatch Dedicated Archivist asynchronously on milestones, \`"save memory"\`, or \`"log this"\`.
-- NEVER store API keys, OAuth secrets, passwords, or private tokens in \`~/Vault\`.`,
+## Obsidian Vault Memory (~/Vault)
+- Root: \`~/Vault/Home.md\` + \`~/Vault/Projects/<AppName>/\` (\`Overview.md\`, \`Decisions.md\`, \`Lessons.md\`, \`Session-Log.md\`).
+- Chief reads \`Overview.md\` + \`Decisions.md\` at chat start.
+- Archivist updates asynchronously on milestones or "save memory".
+- Never write API keys, tokens, passwords, or private paths into any note.
+`,
   },
-  {
-    id: 'agents',
+  agents: {
     filename: 'AGENTS.md',
-    subtitle: 'Project-Local Rules Starter (Overrides Global on Conflict)',
-    location: './AGENTS.md',
-    content: `# Project Rules Starter
+    subtitle: 'Per-Project Rules Template',
+    location: '<repo-root>/AGENTS.md',
+    content: `# <AppName> Project Rules
 
-- **Stack:** React 19 + TypeScript + Vite 7 + Tailwind CSS v4 + \`motion\` + \`lucide-react\`.
-- **Visual Theme:** **Ocean Depths** (\`#062A4A\` Abyss Navy, \`#0D7F7B\` Deep Teal, \`#36D9C6\` Bioluminescent Aqua, \`#D7F9EE\` Mint Ice).
-- **Quality & Motion:** Zero purple/violet gradients, zero raw emoji, zero \`whileInView\` scroll fade-ins.
-- **Privacy & Safety (Hard Gate):** Public repo — NEVER include local usernames, Windows drive paths, emails, or tokens in source, templates, or build output. Always use \`~/Vault\` and \`~/.gemini/config/skills\`.
-- **Recurring Failures:** On a 2nd repeat or \`"log this"\`, record exact user quote, root cause, and structural fix here (max 12 active rules).
-- **Verification:** Must pass \`npm run build\` (\`tsc -b && vite build\`), live browser inspection, and read-only Release Gatekeeper audit before deploy.`,
+## Stack & Conventions
+- Framework: React 19 + TypeScript + Vite + Tailwind CSS v4 + Motion + Lucide icons.
+- Design tokens live in \`src/index.css\`; keep visual hierarchy crisp and consistent.
+
+## Scope & Guardrails
+- Keep repo public-safe: zero local usernames, OS drive paths, secrets, or tokens.
+- Use portable paths (\`~/Vault\`, \`~/.gemini/config/skills\`, \`~/.gemini/skills\`).
+- Mark every key call as \`Fixed by Operator\`, \`Delegated\`, or \`Unresolved\`.
+
+## Required Verification Before Ship
+1. Run \`npm run build\` (\`tsc -b && vite build\`) and paste real output.
+2. Inspect desktop and mobile layouts visually; confirm zero overflow or broken contrast.
+3. Run Independent Release Gatekeeper (\`codex / gpt-6.2-sol\`, \`sandbox: read-only\`) before any public push or deploy.
+4. Dispatch Archivist to update \`~/Vault/Projects/<AppName>/\` asynchronously.
+`,
   },
-];
-
-export const PROOF_PROJECT = {
-  name: 'OxiDIR',
-  tagline: 'Shipped via the 6-Gate ChalzWorkFlow Loop',
-  summary:
-    'A never-freeze native Windows file explorer engineered in pure Rust, GPU-accelerated UI, and direct Win32 APIs, audited by the read-only Release Gatekeeper before public launch.',
-  liveUrl: 'https://oxidir.vercel.app',
-  repoUrl: 'https://github.com/chals1029/OxiDIR',
-  metrics: [
-    { label: 'Core Stack', value: 'Pure Rust + Native Win32' },
-    { label: 'Portable Binary', value: '9.22 MiB single EXE' },
-    { label: 'Automated Tests', value: '103 / 103 passing' },
-    { label: 'Release License', value: 'GPL-3.0-only · v0.1.0-beta' },
-  ],
-  gatekeeperChecks: [
-    {
-      label: 'Secrets & Path Hygiene',
-      detail: 'Zero local usernames, drive letters, emails, or tokens across source and dist/',
-    },
-    {
-      label: 'Repository & License Guard',
-      detail: '.gitignore verified; GPL-3.0-only and offline privacy claims match public binary',
-    },
-    {
-      label: 'Deterministic Verification',
-      detail: 'SHA-256 release binary digest published alongside pasted cargo test output',
-    },
-    {
-      label: 'Live Endpoint Check',
-      detail: 'oxidir.vercel.app and GitHub v0.1.0-beta release verified live prior to Vault sync',
-    },
-  ],
 };

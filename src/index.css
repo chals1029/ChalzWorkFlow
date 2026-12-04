@@ -1,134 +1,175 @@
 @import "tailwindcss";
 
-:root {
-  --bg-abyss-0: #031526;
-  --bg-abyss-1: #041B30;
-  --bg-navy: #062A4A;
-  --bg-surface: #072E50;
-  --bg-raised: #0A3960;
-  --bg-glass: rgba(6, 42, 74, 0.72);
-  --border-subtle: rgba(13, 127, 123, 0.34);
-  --border-teal: #0D7F7B;
-  --ink-primary: #D7F9EE;
-  --ink-body: #B6DCD2;
-  --ink-muted: #82B5B0;
-  --accent-aqua: #36D9C6;
-  --ink-on-aqua: #031526;
-  --status-fixed: #36D9C6;
-  --status-delegated: #7DD3FC;
-  --status-unresolved: #F4C97A;
-  --status-block: #F87171;
+@theme {
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-glacier: #E6FBFF;
+  --color-arctic: #7EE6FF;
+  --color-cobalt: #2861FF;
+  --color-bloom: #C9A6FF;
+  --color-canvas: #F7FCFF;
+  --color-ink: #0B132B;
+  --color-ink-body: #334155;
+  --color-ink-muted: #64748B;
 }
 
-@theme {
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+:root {
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+  color-scheme: light;
 }
 
 html {
-  background-color: var(--bg-abyss-0);
-  color: var(--ink-body);
-  color-scheme: dark;
+  background-color: #F7FCFF;
+  color: #0B132B;
 }
 
 body {
-  background-color: var(--bg-abyss-0);
-  color: var(--ink-body);
-  font-family: var(--font-sans);
-  overflow-x: clip;
+  background-color: #F7FCFF;
+  overflow-x: hidden;
 }
 
-.font-display {
-  font-family: var(--font-display);
-}
-
-.font-sans {
-  font-family: var(--font-sans);
-}
-
-.font-mono {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
-
-.ocean-glow {
+/* Arctic Bloom luminous daylight-glass aurora canvas */
+.arctic-bloom-hero {
+  background-color: #F7FCFF;
   background-image:
-    radial-gradient(65% 48% at 22% 8%, rgba(13, 127, 123, 0.22) 0%, rgba(13, 127, 123, 0) 70%),
-    radial-gradient(48% 42% at 84% 14%, rgba(54, 217, 198, 0.09) 0%, rgba(54, 217, 198, 0) 72%),
-    radial-gradient(60% 50% at 50% 62%, rgba(13, 127, 123, 0.11) 0%, rgba(3, 21, 38, 0) 75%);
+    radial-gradient(62% 52% at 14% 12%, rgba(126, 230, 255, 0.42) 0%, rgba(230, 251, 255, 0.18) 48%, transparent 78%),
+    radial-gradient(50% 48% at 86% 14%, rgba(201, 166, 255, 0.34) 0%, rgba(201, 166, 255, 0.08) 54%, transparent 78%),
+    radial-gradient(48% 42% at 54% 58%, rgba(40, 97, 255, 0.14) 0%, rgba(126, 230, 255, 0.12) 44%, transparent 76%),
+    linear-gradient(180deg, #E6FBFF 0%, #F7FCFF 42%, #F7FCFF 100%);
 }
 
-.ocean-grid {
+.arctic-bloom-band {
+  background-color: #F7FCFF;
   background-image:
-    linear-gradient(to right, rgba(13, 127, 123, 0.09) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(13, 127, 123, 0.09) 1px, transparent 1px);
-  background-size: 40px 40px;
+    radial-gradient(48% 58% at 8% 20%, rgba(126, 230, 255, 0.24) 0%, transparent 70%),
+    radial-gradient(44% 56% at 92% 78%, rgba(201, 166, 255, 0.22) 0%, transparent 70%);
 }
 
-.surface-card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+.arctic-bloom-band-alt {
+  background-color: #F2FAFF;
+  background-image:
+    radial-gradient(52% 60% at 88% 18%, rgba(40, 97, 255, 0.10) 0%, transparent 68%),
+    radial-gradient(46% 52% at 12% 84%, rgba(126, 230, 255, 0.26) 0%, transparent 72%);
+}
+
+/* Frosted glass card surfaces */
+.glass-card {
+  background: rgba(255, 255, 255, 0.80);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(40, 97, 255, 0.14);
+  box-shadow:
+    0 12px 32px -16px rgba(40, 97, 255, 0.14),
+    0 1px 2px rgba(11, 19, 43, 0.04);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(40, 97, 255, 0.16);
+  box-shadow:
+    0 24px 56px -24px rgba(40, 97, 255, 0.18),
+    0 4px 12px -4px rgba(11, 19, 43, 0.05);
+}
+
+/* Interactive lift & tactile press (hover gated for fine pointers) */
+.card-interactive {
   transition:
-    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms var(--ease-out-strong),
     border-color 180ms ease,
-    background-color 180ms ease,
-    box-shadow 180ms ease;
+    box-shadow 180ms ease,
+    background-color 180ms ease;
 }
 
-.surface-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(54, 217, 198, 0.45);
-  box-shadow: 0 12px 32px -12px rgba(3, 21, 38, 0.85);
+@media (hover: hover) and (pointer: fine) {
+  .card-interactive:hover {
+    transform: translateY(-2px);
+    border-color: rgba(40, 97, 255, 0.30);
+    box-shadow:
+      0 18px 36px -16px rgba(40, 97, 255, 0.20),
+      0 2px 6px rgba(11, 19, 43, 0.05);
+  }
 }
 
-.surface-card:active {
-  transform: scale(0.98);
-}
-
-.tactile-btn {
+.btn-tactile {
   transition:
-    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 140ms var(--ease-out-strong),
     background-color 160ms ease,
     border-color 160ms ease,
     color 160ms ease,
     box-shadow 160ms ease;
 }
 
-.tactile-btn:active {
-  transform: scale(0.98);
+@media (hover: hover) and (pointer: fine) {
+  .btn-tactile:hover {
+    transform: translateY(-1px);
+  }
 }
 
-/* Custom Ocean Depths scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+.btn-tactile:active {
+  transform: scale(0.97);
 }
 
-::-webkit-scrollbar-track {
-  background: var(--bg-abyss-0);
+/* Animated SVG flow beam for architecture connectors */
+@keyframes flowDash {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
-::-webkit-scrollbar-thumb {
-  background: var(--bg-raised);
+.flow-beam {
+  stroke-dasharray: 6 12;
+  animation: flowDash 2.8s linear infinite;
+}
+
+.flow-beam-paused {
+  stroke-dasharray: 6 12;
+  animation-play-state: paused;
+}
+
+/* Focus rings */
+:focus-visible {
+  outline: 2px solid #2861FF;
+  outline-offset: 2px;
+}
+
+/* Clean custom scrollbar inside modal & code views */
+.arctic-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.arctic-scroll::-webkit-scrollbar-track {
+  background: rgba(230, 251, 255, 0.55);
   border-radius: 9999px;
-  border: 2px solid var(--bg-abyss-0);
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--border-teal);
+.arctic-scroll::-webkit-scrollbar-thumb {
+  background: rgba(40, 97, 255, 0.22);
+  border-radius: 9999px;
+}
+
+.arctic-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(40, 97, 255, 0.38);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+  .flow-beam {
+    animation: none;
+    stroke-dasharray: none;
+  }
+  .card-interactive,
+  .btn-tactile {
     transition-duration: 0.01ms !important;
   }
 }
