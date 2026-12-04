@@ -169,26 +169,47 @@ export function Navbar() {
               </a>
             ))}
 
-            {/* Labeled Social Pills inside mobile drawer */}
-            <div className="mt-2 grid grid-cols-2 gap-2 border-t border-[#2861FF]/12 pt-3 dark:border-white/12">
-              <a
-                href="https://github.com/chals1029"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="glass-pill btn-tactile flex min-h-[44px] items-center justify-center gap-2 rounded-full px-3 py-2 text-xs font-semibold text-[#0B132B] dark:text-[#E6FBFF]"
+            {/* Theme toggle + labeled Social Pills inside mobile drawer */}
+            <div className="mt-2 space-y-2 border-t border-[#2861FF]/12 pt-3 dark:border-white/12">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+                className="glass-pill btn-tactile flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-[#0B132B] dark:text-[#E6FBFF]"
               >
-                <GitHubLogo className="h-4 w-4" />
-                <span>@chals1029</span>
-              </a>
-              <a
-                href="https://instagram.com/imnotchalz"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="glass-pill btn-tactile flex min-h-[44px] items-center justify-center gap-2 rounded-full px-3 py-2 text-xs font-semibold text-[#0B132B] dark:text-[#E6FBFF]"
-              >
-                <InstagramLogo className="h-4 w-4" />
-                <span>@imnotchalz</span>
-              </a>
+                {isDark ? (
+                  <>
+                    <Sun className="h-4 w-4 text-[#7EE6FF]" aria-hidden="true" />
+                    <span>Switch to Light Mode</span>
+                  </>
+                ) : (
+                  <>
+                    <Moon className="h-4 w-4 text-[#2861FF]" aria-hidden="true" />
+                    <span>Switch to Dark Liquid Glass</span>
+                  </>
+                )}
+              </button>
+
+              <div className="grid grid-cols-2 gap-2">
+                <a
+                  href="https://github.com/chals1029"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="glass-pill btn-tactile flex min-h-[44px] items-center justify-center gap-2 rounded-full px-3 py-2 text-xs font-semibold text-[#0B132B] dark:text-[#E6FBFF]"
+                >
+                  <GitHubLogo className="h-4 w-4" />
+                  <span>@chals1029</span>
+                </a>
+                <a
+                  href="https://instagram.com/imnotchalz"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="glass-pill btn-tactile flex min-h-[44px] items-center justify-center gap-2 rounded-full px-3 py-2 text-xs font-semibold text-[#0B132B] dark:text-[#E6FBFF]"
+                >
+                  <InstagramLogo className="h-4 w-4" />
+                  <span>@imnotchalz</span>
+                </a>
+              </div>
             </div>
 
             <a
