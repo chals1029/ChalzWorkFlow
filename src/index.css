@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
@@ -21,6 +22,10 @@
   color-scheme: light;
 }
 
+.dark {
+  color-scheme: dark;
+}
+
 /* Native mobile platform baseline */
 html {
   background-color: #EDF9FF;
@@ -29,9 +34,18 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+html.dark {
+  background-color: #040508;
+  color: #F8FAFC;
+}
+
 body {
   background-color: #EDF9FF;
   overflow-x: hidden;
+}
+
+html.dark body {
+  background-color: #040508;
 }
 
 input,
@@ -84,7 +98,9 @@ button,
   scroll-snap-align: start;
 }
 
-/* Lush Serene Arctic Bloom luminous aurora backdrops */
+/* ============================================================================
+   LIGHT MODE — Lush Serene Arctic Bloom Aurora Backdrops & Frosted Glass
+   ============================================================================ */
 .arctic-bloom-hero {
   background-color: #EDF9FF;
   background-image:
@@ -112,7 +128,6 @@ button,
     radial-gradient(44% 44% at 48% 12%, rgba(201, 166, 255, 0.26) 0%, transparent 72%);
 }
 
-/* True Frosted & Glossy Arctic Bloom Glass Materials */
 .glass-card {
   background: linear-gradient(
     152deg,
@@ -202,6 +217,188 @@ button,
     0 8px 28px -18px rgba(40, 97, 255, 0.18);
 }
 
+.arctic-blueprint-grid {
+  background-color: rgba(244, 251, 255, 0.52);
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(126, 230, 255, 0.34), transparent 46%),
+    radial-gradient(circle at 88% 18%, rgba(201, 166, 255, 0.28), transparent 46%),
+    radial-gradient(circle at 54% 84%, rgba(40, 97, 255, 0.11), transparent 50%),
+    radial-gradient(rgba(40, 97, 255, 0.16) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 20px 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* ============================================================================
+   DARK MODE (Default) — Apple iOS 26 Liquid Glass on Obsidian Black
+   with Soft Refractive Arctic Bloom Light Ribbons Behind Glass
+   ============================================================================ */
+.dark .arctic-bloom-hero {
+  background-color: #040508;
+  background-image:
+    radial-gradient(54% 46% at 14% 14%, rgba(126, 230, 255, 0.20) 0%, rgba(40, 97, 255, 0.08) 46%, transparent 74%),
+    radial-gradient(48% 44% at 86% 16%, rgba(201, 166, 255, 0.22) 0%, rgba(40, 97, 255, 0.07) 48%, transparent 76%),
+    radial-gradient(64% 42% at 50% 60%, rgba(40, 97, 255, 0.24) 0%, rgba(126, 230, 255, 0.10) 42%, transparent 74%),
+    radial-gradient(42% 38% at 22% 84%, rgba(230, 251, 255, 0.09) 0%, transparent 70%),
+    radial-gradient(46% 40% at 80% 82%, rgba(201, 166, 255, 0.14) 0%, transparent 72%),
+    linear-gradient(180deg, #040508 0%, #06080D 52%, #040508 100%);
+}
+
+.dark .arctic-bloom-band {
+  background-color: #05060A;
+  background-image:
+    radial-gradient(50% 54% at 12% 24%, rgba(126, 230, 255, 0.16) 0%, rgba(40, 97, 255, 0.06) 46%, transparent 74%),
+    radial-gradient(48% 52% at 88% 74%, rgba(201, 166, 255, 0.18) 0%, rgba(40, 97, 255, 0.06) 48%, transparent 74%),
+    radial-gradient(46% 44% at 52% 48%, rgba(40, 97, 255, 0.14) 0%, transparent 70%);
+}
+
+.dark .arctic-bloom-band-alt {
+  background-color: #06080D;
+  background-image:
+    radial-gradient(52% 54% at 86% 20%, rgba(40, 97, 255, 0.22) 0%, rgba(201, 166, 255, 0.10) 44%, transparent 74%),
+    radial-gradient(50% 52% at 14% 78%, rgba(126, 230, 255, 0.17) 0%, rgba(230, 251, 255, 0.06) 46%, transparent 74%),
+    radial-gradient(42% 38% at 50% 14%, rgba(201, 166, 255, 0.13) 0%, transparent 70%);
+}
+
+.dark .glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.13) 0%,
+    rgba(255, 255, 255, 0.04) 40%,
+    rgba(126, 230, 255, 0.035) 72%,
+    rgba(255, 255, 255, 0.09) 100%
+  );
+  -webkit-backdrop-filter: blur(26px) saturate(185%) brightness(1.08);
+  backdrop-filter: blur(26px) saturate(185%) brightness(1.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.14),
+    inset 1px 0 0.5px rgba(230, 251, 255, 0.20),
+    inset -1px 0 0.5px rgba(201, 166, 255, 0.14),
+    0 20px 48px -20px rgba(0, 0, 0, 0.80);
+}
+
+.dark .glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.035) 42%,
+    rgba(40, 97, 255, 0.045) 74%,
+    rgba(255, 255, 255, 0.085) 100%
+  );
+  -webkit-backdrop-filter: blur(28px) saturate(190%) brightness(1.08);
+  backdrop-filter: blur(28px) saturate(190%) brightness(1.08);
+  border: 1px solid rgba(255, 255, 255, 0.19);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.44),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.15),
+    inset 1px 0 0.5px rgba(230, 251, 255, 0.22),
+    inset -1px 0 0.5px rgba(201, 166, 255, 0.16),
+    0 28px 64px -22px rgba(0, 0, 0, 0.85);
+}
+
+.dark .glass-pill {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.05) 48%,
+    rgba(126, 230, 255, 0.05) 100%
+  );
+  -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.08);
+  backdrop-filter: blur(22px) saturate(185%) brightness(1.08);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.44),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.14),
+    inset 1px 0 0.5px rgba(230, 251, 255, 0.18),
+    0 12px 28px -14px rgba(0, 0, 0, 0.75);
+}
+
+.dark .glass-orb {
+  box-shadow:
+    inset 0 1.5px 0.5px rgba(255, 255, 255, 0.48),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.16),
+    inset 1px 0 0.5px rgba(230, 251, 255, 0.24),
+    0 10px 22px -8px rgba(0, 0, 0, 0.72);
+}
+
+.dark .glass-sheet {
+  background: linear-gradient(
+    158deg,
+    rgba(14, 18, 30, 0.90) 0%,
+    rgba(8, 11, 20, 0.88) 58%,
+    rgba(10, 16, 28, 0.92) 100%
+  );
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  backdrop-filter: blur(32px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.12),
+    inset 1px 0 0.5px rgba(230, 251, 255, 0.18),
+    0 36px 80px -20px rgba(0, 0, 0, 0.92);
+}
+
+.dark .glass-nav {
+  background: linear-gradient(
+    180deg,
+    rgba(12, 16, 28, 0.78) 0%,
+    rgba(6, 9, 16, 0.72) 100%
+  );
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  backdrop-filter: blur(28px) saturate(185%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    inset 0 -1px 0 rgba(230, 251, 255, 0.12),
+    0 14px 36px -18px rgba(0, 0, 0, 0.85);
+}
+
+.dark .arctic-blueprint-grid {
+  background-color: rgba(6, 9, 18, 0.56);
+  background-image:
+    radial-gradient(circle at 14% 16%, rgba(126, 230, 255, 0.18), transparent 44%),
+    radial-gradient(circle at 86% 20%, rgba(201, 166, 255, 0.18), transparent 44%),
+    radial-gradient(circle at 52% 84%, rgba(40, 97, 255, 0.20), transparent 48%),
+    radial-gradient(rgba(230, 251, 255, 0.14) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 20px 20px;
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.08);
+}
+
+/* Liquid Glass node tile for ArchitectureDiagram (auto-adapts Light & Dark) */
+.blueprint-node-glass {
+  background: linear-gradient(
+    152deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(255, 255, 255, 0.64) 100%
+  );
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  backdrop-filter: blur(20px) saturate(165%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    inset 0 0 0 1px rgba(40, 97, 255, 0.10),
+    0 10px 24px -14px rgba(40, 97, 255, 0.16);
+}
+
+.dark .blueprint-node-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.045) 44%,
+    rgba(126, 230, 255, 0.04) 76%,
+    rgba(255, 255, 255, 0.095) 100%
+  );
+  -webkit-backdrop-filter: blur(24px) saturate(185%) brightness(1.08);
+  backdrop-filter: blur(24px) saturate(185%) brightness(1.08);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.14),
+    inset 1px 0 0.5px rgba(230, 251, 255, 0.20),
+    inset -1px 0 0.5px rgba(201, 166, 255, 0.14),
+    0 16px 36px -16px rgba(0, 0, 0, 0.78);
+}
+
 /* Interactive lift & tactile press (hover strictly gated for fine pointers) */
 .card-interactive {
   transition:
@@ -220,6 +417,18 @@ button,
       inset 0 0 0 1px rgba(40, 97, 255, 0.18),
       0 22px 42px -18px rgba(40, 97, 255, 0.24),
       0 4px 10px -4px rgba(126, 230, 255, 0.32);
+  }
+
+  .dark .card-interactive:hover {
+    transform: translateY(-2px);
+    border-color: rgba(126, 230, 255, 0.38);
+    box-shadow:
+      inset 0 1px 0.5px rgba(255, 255, 255, 0.56),
+      inset 0 -1px 0.5px rgba(255, 255, 255, 0.20),
+      inset 1px 0 0.5px rgba(126, 230, 255, 0.30),
+      inset -1px 0 0.5px rgba(201, 166, 255, 0.24),
+      0 24px 52px -18px rgba(0, 0, 0, 0.88),
+      0 0 28px -10px rgba(126, 230, 255, 0.22);
   }
 }
 
@@ -244,18 +453,6 @@ button,
 
 .btn-tactile:active {
   transform: scale(0.97);
-}
-
-/* Luminous frosted Arctic Bloom dot-grid blueprint canvas */
-.arctic-blueprint-grid {
-  background-color: rgba(244, 251, 255, 0.52);
-  background-image:
-    radial-gradient(circle at 12% 14%, rgba(126, 230, 255, 0.34), transparent 46%),
-    radial-gradient(circle at 88% 18%, rgba(201, 166, 255, 0.28), transparent 46%),
-    radial-gradient(circle at 54% 84%, rgba(40, 97, 255, 0.11), transparent 50%),
-    radial-gradient(rgba(40, 97, 255, 0.16) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 20px 20px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 /* Animated SVG flow beam for architecture connectors */
@@ -288,6 +485,10 @@ button,
   outline-offset: 2px;
 }
 
+.dark :focus-visible {
+  outline-color: #7EE6FF;
+}
+
 /* Clean custom scrollbar inside modal & code views */
 .arctic-scroll {
   overscroll-behavior: contain;
@@ -310,6 +511,18 @@ button,
 
 .arctic-scroll::-webkit-scrollbar-thumb:hover {
   background: rgba(40, 97, 255, 0.40);
+}
+
+.dark .arctic-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.dark .arctic-scroll::-webkit-scrollbar-thumb {
+  background: rgba(126, 230, 255, 0.28);
+}
+
+.dark .arctic-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(126, 230, 255, 0.46);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -71,20 +71,20 @@ export function PipelineSection() {
   return (
     <section
       id="pipeline"
-      className="arctic-bloom-band border-t border-white/70 py-14 sm:py-20"
+      className="arctic-bloom-band border-t border-white/70 py-14 dark:border-white/10 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header + Sizing Gate Segmented Toggle */}
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 font-mono text-xs font-semibold text-[#0369A1]">
+            <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 font-mono text-xs font-semibold text-[#0369A1] dark:text-[#7EE6FF]">
               <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
               <span>6-Gate Delivery Flow</span>
             </span>
-            <h2 className="mt-2.5 font-display text-3xl font-bold tracking-tight text-[#0B132B] sm:text-4xl">
+            <h2 className="mt-2.5 font-display text-3xl font-bold tracking-tight text-[#0B132B] dark:text-[#F8FAFC] sm:text-4xl">
               Explore to Verified Ship
             </h2>
-            <p className="mt-1.5 text-sm font-medium text-[#334155] sm:text-base">
+            <p className="mt-1.5 text-sm font-medium text-[#334155] dark:text-[#CBD5E1] sm:text-base">
               Pick a sizing tier to see which gates and proofs stay active.
             </p>
           </div>
@@ -101,14 +101,14 @@ export function PipelineSection() {
                   className={[
                     'snap-item shrink-0 whitespace-nowrap min-h-[40px] rounded-full px-4 py-2 text-xs font-semibold transition-colors duration-150',
                     selected
-                      ? 'bg-[#2861FF] text-white shadow-sm shadow-[#2861FF]/25'
-                      : 'text-[#1E293B] hover:bg-white/80 hover:text-[#0B132B]',
+                      ? 'bg-[#2861FF] text-white shadow-sm shadow-[#2861FF]/30'
+                      : 'text-[#1E293B] hover:bg-white/80 hover:text-[#0B132B] dark:text-[#CBD5E1] dark:hover:bg-white/12 dark:hover:text-white',
                   ].join(' ')}
                 >
                   <span>{option.label}</span>
                   <span
                     className={`ml-1.5 font-mono text-[10px] ${
-                      selected ? 'text-[#E6FBFF]' : 'text-[#475569]'
+                      selected ? 'text-[#E6FBFF]' : 'text-[#475569] dark:text-[#94A3B8]'
                     }`}
                   >
                     {option.eta}
@@ -121,18 +121,18 @@ export function PipelineSection() {
 
         {/* Active Sizing Strip */}
         <div className="glass-card mt-5 flex flex-wrap items-center gap-2 rounded-2xl px-4 py-3">
-          <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#2861FF]">
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#2861FF] dark:text-[#7EE6FF]">
             <Clock className="h-3.5 w-3.5" aria-hidden="true" />
             <span>
               {activeSizing.label} ({activeSizing.eta})
             </span>
           </span>
-          <span className="hidden h-4 w-px bg-[#2861FF]/15 sm:inline-block" aria-hidden="true" />
+          <span className="hidden h-4 w-px bg-[#2861FF]/15 dark:bg-white/15 sm:inline-block" aria-hidden="true" />
           <div className="flex flex-wrap gap-1.5">
             {activeSizing.checks.map((check) => (
               <span
                 key={check}
-                className="inline-flex items-center gap-1 rounded-full border border-[#10B981]/25 bg-[#ECFDF5]/90 px-2.5 py-0.5 text-xs font-semibold text-[#047857]"
+                className="inline-flex items-center gap-1 rounded-full border border-[#10B981]/25 bg-[#ECFDF5]/90 px-2.5 py-0.5 text-xs font-semibold text-[#047857] dark:border-[#34D399]/35 dark:bg-[#10B981]/18 dark:text-[#A7F3D0]"
               >
                 <Check className="h-3 w-3" aria-hidden="true" />
                 <span>{check}</span>
@@ -161,18 +161,13 @@ export function PipelineSection() {
                   onClick={() => selectGate(idx)}
                   aria-current={selected ? 'step' : undefined}
                   className={[
-                    'snap-item card-interactive relative flex w-[142px] shrink-0 flex-col items-start rounded-3xl border p-3.5 text-left backdrop-blur-xl lg:w-auto lg:shrink',
+                    'blueprint-node-glass snap-item card-interactive relative flex w-[142px] shrink-0 flex-col items-start rounded-3xl border p-3.5 text-left lg:w-auto lg:shrink',
                     selected
-                      ? 'border-[#2861FF] bg-white/95 ring-2 ring-[#2861FF]/25 shadow-md shadow-[#2861FF]/14'
+                      ? 'border-[#2861FF] ring-2 ring-[#2861FF]/30 dark:border-[#7EE6FF]/70 dark:ring-[#7EE6FF]/35'
                       : included
-                        ? 'border-white/80 bg-white/74 hover:bg-white/92'
-                        : 'border-white/60 bg-white/45 opacity-60 hover:opacity-90',
+                        ? 'border-white/80 dark:border-white/18'
+                        : 'border-white/60 opacity-55 hover:opacity-85 dark:border-white/12',
                   ].join(' ')}
-                  style={{
-                    boxShadow: selected
-                      ? undefined
-                      : 'inset 0 1px 0 rgba(255,255,255,0.92), inset 0 0 0 1px rgba(40,97,255,0.10)',
-                  }}
                 >
                   <div className="flex w-full items-center justify-between">
                     <span
@@ -180,15 +175,15 @@ export function PipelineSection() {
                     >
                       <GateIcon icon={gate.icon} className={`h-5 w-5 ${tone.tileIcon}`} />
                     </span>
-                    <span className="font-mono text-xs font-bold text-[#475569]">
+                    <span className="font-mono text-xs font-bold text-[#475569] dark:text-[#94A3B8]">
                       {gate.code}
                     </span>
                   </div>
 
-                  <span className="mt-3 font-display text-base font-bold text-[#0B132B]">
+                  <span className="mt-3 font-display text-base font-bold text-[#0B132B] dark:text-[#F8FAFC]">
                     {gate.title}
                   </span>
-                  <span className="mt-0.5 w-full truncate text-xs font-medium text-[#475569]">
+                  <span className="mt-0.5 w-full truncate text-xs font-medium text-[#475569] dark:text-[#94A3B8]">
                     {included ? gate.owner : 'Optional in Lean'}
                   </span>
                 </button>
@@ -221,17 +216,17 @@ export function PipelineSection() {
                   />
                 </span>
                 <div>
-                  <span className="font-mono text-xs font-bold tracking-wider text-[#2861FF] uppercase">
+                  <span className="font-mono text-xs font-bold tracking-wider text-[#2861FF] uppercase dark:text-[#7EE6FF]">
                     Gate {currentGate.code} of 06
                   </span>
-                  <h3 className="font-display text-2xl font-bold text-[#0B132B]">
+                  <h3 className="font-display text-2xl font-bold text-[#0B132B] dark:text-[#F8FAFC]">
                     {currentGate.title}
                   </h3>
                   <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                    <span className="rounded-full bg-[#EEF3FF] px-2.5 py-0.5 text-xs font-semibold text-[#1E4ED8]">
+                    <span className="rounded-full bg-[#EEF3FF] px-2.5 py-0.5 text-xs font-semibold text-[#1E4ED8] dark:bg-[#2861FF]/25 dark:text-[#BFD7FF]">
                       {currentGate.owner}
                     </span>
-                    <span className="rounded-full bg-white/85 px-2.5 py-0.5 font-mono text-xs font-medium text-[#1E293B]">
+                    <span className="rounded-full bg-white/85 px-2.5 py-0.5 font-mono text-xs font-medium text-[#1E293B] dark:bg-white/10 dark:text-[#E2E8F0]">
                       {currentGate.model}
                     </span>
                   </div>
@@ -243,13 +238,13 @@ export function PipelineSection() {
                 {currentGate.checkpoints.map((point) => (
                   <div
                     key={point}
-                    className="flex items-center gap-2 rounded-2xl border border-white/80 bg-white/72 px-3.5 py-2.5 shadow-2xs"
+                    className="flex items-center gap-2 rounded-2xl border border-white/80 bg-white/72 px-3.5 py-2.5 shadow-2xs dark:border-white/14 dark:bg-white/7"
                   >
                     <Sparkles
-                      className="h-4 w-4 shrink-0 text-[#2861FF]"
+                      className="h-4 w-4 shrink-0 text-[#2861FF] dark:text-[#7EE6FF]"
                       aria-hidden="true"
                     />
-                    <span className="text-xs font-semibold leading-snug text-[#0B132B]">
+                    <span className="text-xs font-semibold leading-snug text-[#0B132B] dark:text-[#F8FAFC]">
                       {point}
                     </span>
                   </div>
@@ -258,11 +253,11 @@ export function PipelineSection() {
 
               {/* Exit Proof & Step Navigation */}
               <div className="flex items-center justify-between gap-3 lg:flex-col lg:items-end">
-                <div className="rounded-2xl border border-[#10B981]/30 bg-[#ECFDF5]/90 px-3.5 py-2 text-left lg:text-right">
-                  <span className="block font-mono text-[10px] font-semibold tracking-wider text-[#059669] uppercase">
+                <div className="rounded-2xl border border-[#10B981]/30 bg-[#ECFDF5]/90 px-3.5 py-2 text-left dark:border-[#34D399]/35 dark:bg-[#10B981]/16 lg:text-right">
+                  <span className="block font-mono text-[10px] font-semibold tracking-wider text-[#059669] uppercase dark:text-[#6EE7B7]">
                     Exit Proof
                   </span>
-                  <span className="text-xs font-bold text-[#065F46]">
+                  <span className="text-xs font-bold text-[#065F46] dark:text-[#A7F3D0]">
                     {currentGate.exitProof}
                   </span>
                 </div>
@@ -276,7 +271,7 @@ export function PipelineSection() {
                       )
                     }
                     aria-label="Previous gate"
-                    className="glass-pill btn-tactile inline-flex h-11 w-11 items-center justify-center rounded-full text-[#0B132B] hover:border-[#2861FF]/40"
+                    className="glass-pill btn-tactile inline-flex h-11 w-11 items-center justify-center rounded-full text-[#0B132B] hover:border-[#2861FF]/40 dark:text-[#F8FAFC] dark:hover:border-[#7EE6FF]/45"
                   >
                     <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -286,7 +281,7 @@ export function PipelineSection() {
                       selectGate((activeIndex + 1) % DELIVERY_GATES.length)
                     }
                     aria-label="Next gate"
-                    className="btn-tactile inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#2861FF] text-white shadow-md shadow-[#2861FF]/25 hover:bg-[#1E52E6]"
+                    className="btn-tactile inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#2861FF] text-white shadow-md shadow-[#2861FF]/30 hover:bg-[#1E52E6]"
                   >
                     <ChevronRight className="h-4 w-4" aria-hidden="true" />
                   </button>

@@ -68,19 +68,19 @@ export function ModelsSection() {
   return (
     <section
       id="models"
-      className="arctic-bloom-band-alt border-t border-white/70 py-14 sm:py-20"
+      className="arctic-bloom-band-alt border-t border-white/70 py-14 dark:border-white/10 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 font-mono text-xs font-semibold text-[#2861FF]">
+            <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 font-mono text-xs font-semibold text-[#2861FF] dark:text-[#7EE6FF]">
               <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Model Matrix</span>
             </span>
-            <h2 className="mt-2.5 font-display text-3xl font-bold tracking-tight text-[#0B132B] sm:text-4xl">
+            <h2 className="mt-2.5 font-display text-3xl font-bold tracking-tight text-[#0B132B] dark:text-[#F8FAFC] sm:text-4xl">
               Models by Specific Task
             </h2>
-            <p className="mt-1.5 text-sm font-medium text-[#334155] sm:text-base">
+            <p className="mt-1.5 text-sm font-medium text-[#334155] dark:text-[#CBD5E1] sm:text-base">
               Exact harness, model, reasoning level, and guardrail for every role.
             </p>
           </div>
@@ -102,8 +102,8 @@ export function ModelsSection() {
                   className={[
                     'snap-item shrink-0 whitespace-nowrap min-h-[38px] rounded-full px-4 py-1.5 text-xs font-semibold transition-colors duration-150',
                     active
-                      ? 'bg-[#2861FF] text-white shadow-sm shadow-[#2861FF]/25'
-                      : 'text-[#1E293B] hover:bg-white/80 hover:text-[#0B132B]',
+                      ? 'bg-[#2861FF] text-white shadow-sm shadow-[#2861FF]/30'
+                      : 'text-[#1E293B] hover:bg-white/80 hover:text-[#0B132B] dark:text-[#CBD5E1] dark:hover:bg-white/12 dark:hover:text-white',
                   ].join(' ')}
                 >
                   {item.label}
@@ -135,28 +135,30 @@ export function ModelsSection() {
                     </span>
                   </div>
 
-                  <h3 className="mt-3.5 font-display text-[15px] font-bold leading-snug text-[#0B132B]">
+                  <h3 className="mt-3.5 font-display text-[15px] font-bold leading-snug text-[#0B132B] dark:text-[#F8FAFC]">
                     {item.task}
                   </h3>
-                  <p className="mt-0.5 text-xs font-medium text-[#475569]">{item.role}</p>
+                  <p className="mt-0.5 text-xs font-medium text-[#475569] dark:text-[#94A3B8]">
+                    {item.role}
+                  </p>
 
-                  <div className="mt-3 rounded-2xl border border-white/80 bg-white/75 px-3 py-2 font-mono text-xs font-semibold text-[#0B132B] shadow-2xs">
+                  <div className="mt-3 rounded-2xl border border-white/80 bg-white/75 px-3 py-2 font-mono text-xs font-semibold text-[#0B132B] shadow-2xs dark:border-white/14 dark:bg-white/8 dark:text-[#E6FBFF]">
                     {item.model}
                   </div>
                 </div>
 
-                <div className="mt-3.5 space-y-2 border-t border-[#2861FF]/10 pt-3">
+                <div className="mt-3.5 space-y-2 border-t border-[#2861FF]/10 pt-3 dark:border-white/10">
                   <div className="flex flex-wrap gap-1.5">
-                    <span className="rounded-full bg-[#E6FBFF] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#0369A1]">
+                    <span className="rounded-full bg-[#E6FBFF] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#0369A1] dark:bg-[#7EE6FF]/16 dark:text-[#7EE6FF]">
                       {item.reasoning}
                     </span>
-                    <span className="rounded-full bg-white/85 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#1E293B]">
+                    <span className="rounded-full bg-white/85 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#1E293B] dark:bg-white/10 dark:text-[#E2E8F0]">
                       {item.permission}
                     </span>
                   </div>
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#1E293B]">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#1E293B] dark:text-[#CBD5E1]">
                     <ShieldAlert
-                      className="h-3.5 w-3.5 shrink-0 text-[#2861FF]"
+                      className="h-3.5 w-3.5 shrink-0 text-[#2861FF] dark:text-[#7EE6FF]"
                       aria-hidden="true"
                     />
                     <span className="truncate">{item.guardrail}</span>

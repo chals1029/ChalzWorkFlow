@@ -9,12 +9,25 @@ import {
 } from 'lucide-react';
 import { FULL_SKILLS } from '../data/realSkillsRaw';
 import { ArchitectureDiagram } from './ArchitectureDiagram';
+import { ZeronLogo } from './BrandIcons';
 
 const HERO_STATS = [
-  { icon: Cpu, label: '7 Agent Tiers', iconTone: 'text-[#2861FF]' },
-  { icon: Sparkles, label: `${FULL_SKILLS.length} Real Skills`, iconTone: 'text-[#7C3AED]' },
-  { icon: CheckCircle2, label: '6 Delivery Gates', iconTone: 'text-[#059669]' },
-  { icon: BookMarked, label: 'Async Vault', iconTone: 'text-[#0284C7]' },
+  { icon: Cpu, label: '7 Agent Tiers', iconTone: 'text-[#2861FF] dark:text-[#7EE6FF]' },
+  {
+    icon: Sparkles,
+    label: `${FULL_SKILLS.length} Real Skills`,
+    iconTone: 'text-[#7C3AED] dark:text-[#C9A6FF]',
+  },
+  {
+    icon: CheckCircle2,
+    label: '6 Delivery Gates',
+    iconTone: 'text-[#059669] dark:text-[#6EE7B7]',
+  },
+  {
+    icon: BookMarked,
+    label: 'Async Vault',
+    iconTone: 'text-[#0284C7] dark:text-[#7EE6FF]',
+  },
 ];
 
 export function HeroSection() {
@@ -32,10 +45,18 @@ export function HeroSection() {
             transition={{ duration: 0.38, ease: [0.23, 1, 0.32, 1] }}
             className="mb-4 flex flex-wrap items-center justify-center gap-2"
           >
+            {/* ADE · Zeron authentic dot-matrix pill */}
+            <span className="glass-pill inline-flex items-center gap-1.5 rounded-full py-1 pr-3 pl-1.5 text-xs font-semibold text-[#0B132B] dark:text-[#F8FAFC]">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#0B132B] text-[#E6FBFF] dark:bg-[#E6FBFF] dark:text-[#050608]">
+                <ZeronLogo className="h-3.5 w-3.5" />
+              </span>
+              <span>ADE · Zeron</span>
+            </span>
+
             {HERO_STATS.map(({ icon: Icon, label, iconTone }) => (
               <span
                 key={label}
-                className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-[#0B132B]"
+                className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-[#0B132B] dark:text-[#F8FAFC]"
               >
                 <Icon className={`h-3.5 w-3.5 ${iconTone}`} aria-hidden="true" />
                 <span>{label}</span>
@@ -47,16 +68,16 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.52, ease: [0.23, 1, 0.32, 1] }}
-            className="font-display text-4xl font-bold tracking-tight text-[#0B132B] sm:text-5xl lg:text-6xl"
+            className="font-display text-4xl font-bold tracking-tight text-[#0B132B] dark:text-[#F8FAFC] sm:text-5xl lg:text-6xl"
           >
-            Chalz<span className="text-[#2861FF]">WorkFlow</span>
+            Chalz<span className="text-[#2861FF] dark:text-[#7EE6FF]">WorkFlow</span>
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.46, delay: 0.07, ease: [0.23, 1, 0.32, 1] }}
-            className="mx-auto mt-3 max-w-2xl text-base font-medium text-[#1E293B] sm:text-lg"
+            className="mx-auto mt-3 max-w-2xl text-base font-medium text-[#1E293B] dark:text-[#CBD5E1] sm:text-lg"
           >
             How one operator runs 7 specialized AI agents and {FULL_SKILLS.length} curated skills.
           </motion.p>
@@ -69,16 +90,16 @@ export function HeroSection() {
           >
             <a
               href="#skills"
-              className="btn-tactile inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#2861FF] px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[#2861FF]/25 hover:bg-[#1E52E6]"
+              className="btn-tactile inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#2861FF] px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[#2861FF]/30 hover:bg-[#1E52E6]"
             >
               <span>Browse {FULL_SKILLS.length} Skills</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <a
               href="#templates"
-              className="glass-pill btn-tactile inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold text-[#0B132B] hover:border-[#2861FF]/40"
+              className="glass-pill btn-tactile inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold text-[#0B132B] hover:border-[#2861FF]/40 dark:text-[#F8FAFC] dark:hover:border-[#7EE6FF]/50"
             >
-              <FileCode2 className="h-4 w-4 text-[#2861FF]" aria-hidden="true" />
+              <FileCode2 className="h-4 w-4 text-[#2861FF] dark:text-[#7EE6FF]" aria-hidden="true" />
               <span>Copy Starter Rules</span>
             </a>
           </motion.div>
