@@ -1,4 +1,5 @@
 import {
+  type KeyboardEvent,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -249,6 +250,7 @@ export function ArchitectureDiagram() {
 
   const canvasRef = useRef<HTMLDivElement | null>(null);
   const portRefs = useRef<Partial<Record<PortRefKey, HTMLElement | null>>>({});
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const [canvasSize, setCanvasSize] = useState({ width: 0, height: 0 });
   const [edges, setEdges] = useState<ComputedEdge[]>([]);
@@ -549,6 +551,29 @@ export function ArchitectureDiagram() {
     }
   }
 
+  function handleScenarioKeyDown(
+    event: KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) {
+    const count = ARCHITECTURE_SCENARIOS.length;
+    let nextIndex: number | null = null;
+    if (event.key === 'ArrowRight') {
+      nextIndex = (index + 1) % count;
+    } else if (event.key === 'ArrowLeft') {
+      nextIndex = (index - 1 + count) % count;
+    } else if (event.key === 'Home') {
+      nextIndex = 0;
+    } else if (event.key === 'End') {
+      nextIndex = count - 1;
+    }
+    if (nextIndex !== null) {
+      event.preventDefault();
+      const target = ARCHITECTURE_SCENARIOS[nextIndex];
+      handleSelectScenario(target.id);
+      tabRefs.current[nextIndex]?.focus();
+    }
+  }
+
   const isNodeDimmed = (id: ArchNodeId) =>
     scenarioId !== 'all' && !activeNodeSet.has(id);
 
@@ -583,15 +608,22 @@ export function ArchitectureDiagram() {
             role="tablist"
             aria-label="Trace architecture workflow scenarios"
           >
-            {ARCHITECTURE_SCENARIOS.map((scenario) => {
+            {ARCHITECTURE_SCENARIOS.map((scenario, idx) => {
               const active = scenarioId === scenario.id;
               return (
                 <button
                   key={scenario.id}
+                  ref={(el) => {
+                    tabRefs.current[idx] = el;
+                  }}
+                  id={`scenario-tab-${scenario.id}`}
                   type="button"
                   role="tab"
                   aria-selected={active}
+                  aria-controls="blueprint-scenario-panel"
+                  tabIndex={active ? 0 : -1}
                   onClick={() => handleSelectScenario(scenario.id)}
+                  onKeyDown={(e) => handleScenarioKeyDown(e, idx)}
                   className={[
                     'min-h-[34px] rounded-xl border px-3 py-1 text-xs font-semibold transition-colors duration-150',
                     active
@@ -631,6 +663,12 @@ export function ArchitectureDiagram() {
         </div>
       </div>
 
+      {/* Tabpanel wrapping the active scenario banner, spatial blueprint, mobile flow, and inspector */}
+      <div
+        id="blueprint-scenario-panel"
+        role="tabpanel"
+        aria-labelledby={`scenario-tab-${scenarioId}`}
+      >
       {/* Active Scenario Micro-Banner */}
       <div className="mb-4 flex items-center gap-2 rounded-xl border border-[#7EE6FF]/75 bg-[#E6FBFF]/55 px-3 py-2 text-xs font-medium text-[#0F172A]">
         <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#2861FF]" aria-hidden="true" />
@@ -1250,6 +1288,7 @@ export function ArchitectureDiagram() {
             </div>
           </motion.div>
         </AnimatePresence>
+      </div>
       </div>
     </div>
   );
