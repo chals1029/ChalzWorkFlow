@@ -9,7 +9,7 @@ import { VaultSection } from './components/VaultSection';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#F7FCFF] text-[#0B132B]">
+    <div className="min-h-screen bg-[#EDF9FF] text-[#0B132B]">
       <Navbar />
       <main id="main-content">
         <HeroSection />

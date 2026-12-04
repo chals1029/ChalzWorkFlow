@@ -55,25 +55,25 @@ export function TemplatesSection() {
   return (
     <section
       id="templates"
-      className="arctic-bloom-band-alt border-t border-[#2861FF]/10 py-16 sm:py-20"
+      className="arctic-bloom-band-alt border-t border-white/70 py-14 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#2861FF]/20 bg-[#EEF3FF] px-3 py-1 font-mono text-xs font-semibold text-[#2861FF]">
+            <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 font-mono text-xs font-semibold text-[#2861FF]">
               <FileCode2 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Portable Rule Templates</span>
             </span>
             <h2 className="mt-2.5 font-display text-3xl font-bold tracking-tight text-[#0B132B] sm:text-4xl">
               Copy Starter Configs
             </h2>
-            <p className="mt-1.5 text-sm font-medium text-[#475569] sm:text-base">
+            <p className="mt-1.5 text-sm font-medium text-[#334155] sm:text-base">
               Drop clean global or per-repo rules straight into your workspace.
             </p>
           </div>
 
           <div
-            className="flex flex-wrap gap-1.5 rounded-2xl border border-[#2861FF]/14 bg-white/85 p-1.5"
+            className="glass-pill inline-flex w-fit items-center gap-1.5 rounded-full p-1.5"
             role="tablist"
             aria-label="Starter configuration files"
           >
@@ -83,10 +83,10 @@ export function TemplatesSection() {
               aria-selected={activeTab === 'gemini'}
               onClick={() => handleTabChange('gemini')}
               className={[
-                'inline-flex min-h-[40px] items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors duration-150',
+                'inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-colors duration-150',
                 activeTab === 'gemini'
-                  ? 'bg-[#2861FF] text-white shadow-xs'
-                  : 'text-[#334155] hover:bg-[#E6FBFF]/75 hover:text-[#0B132B]',
+                  ? 'bg-[#2861FF] text-white shadow-sm shadow-[#2861FF]/25'
+                  : 'text-[#1E293B] hover:bg-white/80 hover:text-[#0B132B]',
               ].join(' ')}
             >
               <Globe className="h-3.5 w-3.5" aria-hidden="true" />
@@ -98,10 +98,10 @@ export function TemplatesSection() {
               aria-selected={activeTab === 'agents'}
               onClick={() => handleTabChange('agents')}
               className={[
-                'inline-flex min-h-[40px] items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors duration-150',
+                'inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-colors duration-150',
                 activeTab === 'agents'
-                  ? 'bg-[#2861FF] text-white shadow-xs'
-                  : 'text-[#334155] hover:bg-[#E6FBFF]/75 hover:text-[#0B132B]',
+                  ? 'bg-[#2861FF] text-white shadow-sm shadow-[#2861FF]/25'
+                  : 'text-[#1E293B] hover:bg-white/80 hover:text-[#0B132B]',
               ].join(' ')}
             >
               <FolderGit2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -111,25 +111,25 @@ export function TemplatesSection() {
         </div>
 
         {/* Code Studio Panel */}
-        <div className="glass-panel mt-7 overflow-hidden rounded-3xl">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#2861FF]/12 bg-gradient-to-r from-[#E6FBFF]/65 via-white to-[#F5F0FF]/55 px-4 py-3.5 sm:px-6">
-            <div className="flex flex-wrap items-center gap-2.5">
+        <div className="glass-panel mt-6 overflow-hidden rounded-[28px] sm:mt-7 sm:rounded-[32px]">
+          <div className="flex flex-col gap-3 border-b border-[#2861FF]/12 bg-gradient-to-r from-[#E6FBFF]/65 via-white/85 to-[#F5F0FF]/55 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="font-mono text-sm font-bold text-[#0B132B]">
                 {template.filename}
               </span>
-              <span className="rounded-full border border-[#2861FF]/16 bg-white px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#475569]">
+              <span className="rounded-full border border-white/85 bg-white/90 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#334155]">
                 {template.location}
               </span>
-              <span className="hidden text-xs font-medium text-[#64748B] sm:inline">
+              <span className="hidden text-xs font-medium text-[#475569] sm:inline">
                 {template.subtitle}
               </span>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center">
               <button
                 type="button"
                 onClick={handleCopy}
-                className="btn-tactile inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#2861FF] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-[#1E52E6]"
+                className="btn-tactile inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full bg-[#2861FF] px-4 py-1.5 text-xs font-semibold text-white shadow-sm shadow-[#2861FF]/25 hover:bg-[#1E52E6] sm:min-h-[38px]"
               >
                 {copyStatus === 'copied' ? (
                   <>
@@ -151,7 +151,7 @@ export function TemplatesSection() {
               <button
                 type="button"
                 onClick={handleDownload}
-                className="btn-tactile inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#2861FF]/20 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0B132B] hover:border-[#2861FF]/40"
+                className="glass-pill btn-tactile inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold text-[#0B132B] hover:border-[#2861FF]/40 sm:min-h-[38px]"
               >
                 <Download className="h-3.5 w-3.5 text-[#2861FF]" aria-hidden="true" />
                 <span>Download</span>
@@ -159,7 +159,7 @@ export function TemplatesSection() {
             </div>
           </div>
 
-          <pre className="arctic-scroll max-h-[460px] overflow-auto bg-[#F8FCFF] p-4 font-mono text-xs leading-relaxed text-[#0B132B] sm:p-6">
+          <pre className="arctic-scroll max-h-[460px] overflow-auto bg-white/75 p-4 font-mono text-xs leading-relaxed text-[#0B132B] sm:p-6">
             <code>{template.content}</code>
           </pre>
         </div>

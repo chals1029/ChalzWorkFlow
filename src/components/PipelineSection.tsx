@@ -71,25 +71,25 @@ export function PipelineSection() {
   return (
     <section
       id="pipeline"
-      className="arctic-bloom-band border-t border-[#2861FF]/10 py-16 sm:py-20"
+      className="arctic-bloom-band border-t border-white/70 py-14 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header + Sizing Gate Segmented Toggle */}
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#7EE6FF] bg-[#E6FBFF] px-3 py-1 font-mono text-xs font-semibold text-[#0369A1]">
+            <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 font-mono text-xs font-semibold text-[#0369A1]">
               <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
               <span>6-Gate Delivery Flow</span>
             </span>
             <h2 className="mt-2.5 font-display text-3xl font-bold tracking-tight text-[#0B132B] sm:text-4xl">
               Explore to Verified Ship
             </h2>
-            <p className="mt-1.5 text-sm font-medium text-[#475569] sm:text-base">
+            <p className="mt-1.5 text-sm font-medium text-[#334155] sm:text-base">
               Pick a sizing tier to see which gates and proofs stay active.
             </p>
           </div>
 
-          <div className="glass-card flex flex-wrap items-center gap-2 rounded-2xl p-1.5">
+          <div className="glass-pill no-scrollbar snap-rail -mx-1 flex flex-nowrap items-center gap-1.5 overflow-x-auto rounded-full p-1.5 sm:mx-0 sm:overflow-visible">
             {SIZING_OPTIONS.map((option) => {
               const selected = sizing === option.id;
               return (
@@ -99,16 +99,16 @@ export function PipelineSection() {
                   onClick={() => setSizing(option.id)}
                   aria-pressed={selected}
                   className={[
-                    'min-h-[40px] rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors duration-150',
+                    'snap-item shrink-0 whitespace-nowrap min-h-[40px] rounded-full px-4 py-2 text-xs font-semibold transition-colors duration-150',
                     selected
-                      ? 'bg-[#2861FF] text-white shadow-xs'
-                      : 'text-[#334155] hover:bg-[#E6FBFF]/75 hover:text-[#0B132B]',
+                      ? 'bg-[#2861FF] text-white shadow-sm shadow-[#2861FF]/25'
+                      : 'text-[#1E293B] hover:bg-white/80 hover:text-[#0B132B]',
                   ].join(' ')}
                 >
                   <span>{option.label}</span>
                   <span
                     className={`ml-1.5 font-mono text-[10px] ${
-                      selected ? 'text-[#E6FBFF]' : 'text-[#64748B]'
+                      selected ? 'text-[#E6FBFF]' : 'text-[#475569]'
                     }`}
                   >
                     {option.eta}
@@ -120,7 +120,7 @@ export function PipelineSection() {
         </div>
 
         {/* Active Sizing Strip */}
-        <div className="mt-5 flex flex-wrap items-center gap-2 rounded-2xl border border-[#2861FF]/14 bg-white/80 px-4 py-3 backdrop-blur-md">
+        <div className="glass-card mt-5 flex flex-wrap items-center gap-2 rounded-2xl px-4 py-3">
           <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#2861FF]">
             <Clock className="h-3.5 w-3.5" aria-hidden="true" />
             <span>
@@ -132,7 +132,7 @@ export function PipelineSection() {
             {activeSizing.checks.map((check) => (
               <span
                 key={check}
-                className="inline-flex items-center gap-1 rounded-full border border-[#10B981]/25 bg-[#ECFDF5] px-2.5 py-0.5 text-xs font-semibold text-[#047857]"
+                className="inline-flex items-center gap-1 rounded-full border border-[#10B981]/25 bg-[#ECFDF5]/90 px-2.5 py-0.5 text-xs font-semibold text-[#047857]"
               >
                 <Check className="h-3 w-3" aria-hidden="true" />
                 <span>{check}</span>
@@ -141,14 +141,14 @@ export function PipelineSection() {
           </div>
         </div>
 
-        {/* Horizontal 6-Gate Stepper */}
-        <div className="relative mt-7">
+        {/* Horizontal 6-Gate Stepper: Single-row snap-scroll rail on mobile, 6-col grid on lg+ */}
+        <div className="relative mt-6 sm:mt-7">
           <div
             className="pointer-events-none absolute top-9 right-10 left-10 hidden h-0.5 bg-gradient-to-r from-[#7EE6FF] via-[#2861FF]/45 to-[#C9A6FF] lg:block"
             aria-hidden="true"
           />
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="no-scrollbar snap-rail -mx-4 flex flex-nowrap gap-2.5 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-6 lg:gap-3 lg:overflow-visible lg:px-0 lg:pb-0">
             {DELIVERY_GATES.map((gate, idx) => {
               const selected = idx === activeIndex;
               const included = activeSizing.activeGates.includes(gate.step);
@@ -161,21 +161,26 @@ export function PipelineSection() {
                   onClick={() => selectGate(idx)}
                   aria-current={selected ? 'step' : undefined}
                   className={[
-                    'card-interactive relative flex flex-col items-start rounded-2xl border p-3.5 text-left',
+                    'snap-item card-interactive relative flex w-[142px] shrink-0 flex-col items-start rounded-3xl border p-3.5 text-left backdrop-blur-xl lg:w-auto lg:shrink',
                     selected
-                      ? 'border-[#2861FF] bg-white ring-2 ring-[#2861FF]/25 shadow-md shadow-[#2861FF]/12'
+                      ? 'border-[#2861FF] bg-white/95 ring-2 ring-[#2861FF]/25 shadow-md shadow-[#2861FF]/14'
                       : included
-                        ? 'border-[#2861FF]/14 bg-white/85 hover:bg-white'
-                        : 'border-slate-200/80 bg-white/45 opacity-60 hover:opacity-90',
+                        ? 'border-white/80 bg-white/74 hover:bg-white/92'
+                        : 'border-white/60 bg-white/45 opacity-60 hover:opacity-90',
                   ].join(' ')}
+                  style={{
+                    boxShadow: selected
+                      ? undefined
+                      : 'inset 0 1px 0 rgba(255,255,255,0.92), inset 0 0 0 1px rgba(40,97,255,0.10)',
+                  }}
                 >
                   <div className="flex w-full items-center justify-between">
                     <span
-                      className={`flex h-10 w-10 items-center justify-center rounded-xl border ${tone.tileBg} ${tone.tileBorder}`}
+                      className={`glass-orb flex h-10 w-10 items-center justify-center rounded-full border ${tone.tileBg} ${tone.tileBorder}`}
                     >
                       <GateIcon icon={gate.icon} className={`h-5 w-5 ${tone.tileIcon}`} />
                     </span>
-                    <span className="font-mono text-xs font-bold text-[#64748B]">
+                    <span className="font-mono text-xs font-bold text-[#475569]">
                       {gate.code}
                     </span>
                   </div>
@@ -183,7 +188,7 @@ export function PipelineSection() {
                   <span className="mt-3 font-display text-base font-bold text-[#0B132B]">
                     {gate.title}
                   </span>
-                  <span className="mt-0.5 truncate text-xs font-medium text-[#64748B]">
+                  <span className="mt-0.5 w-full truncate text-xs font-medium text-[#475569]">
                     {included ? gate.owner : 'Optional in Lean'}
                   </span>
                 </button>
@@ -193,7 +198,7 @@ export function PipelineSection() {
         </div>
 
         {/* Focused Gate Detail Card (Directional AnimatePresence popLayout) */}
-        <div className="glass-panel mt-6 overflow-hidden rounded-3xl p-5 sm:p-7">
+        <div className="glass-panel mt-5 overflow-hidden rounded-[28px] p-5 sm:mt-6 sm:rounded-[32px] sm:p-7">
           <AnimatePresence mode="popLayout" custom={direction} initial={false}>
             <motion.div
               key={currentGate.code}
@@ -203,12 +208,12 @@ export function PipelineSection() {
               animate="center"
               exit="exit"
               transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-              className="grid grid-cols-1 gap-6 lg:grid-cols-[1.1fr_1.6fr_1fr] lg:items-center"
+              className="grid grid-cols-1 gap-5 lg:grid-cols-[1.1fr_1.6fr_1fr] lg:items-center lg:gap-6"
             >
               {/* Gate Identity */}
               <div className="flex items-center gap-4">
                 <span
-                  className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border ${currentTone.tileBg} ${currentTone.tileBorder}`}
+                  className={`glass-orb flex h-14 w-14 shrink-0 items-center justify-center rounded-full border ${currentTone.tileBg} ${currentTone.tileBorder}`}
                 >
                   <GateIcon
                     icon={currentGate.icon}
@@ -223,10 +228,10 @@ export function PipelineSection() {
                     {currentGate.title}
                   </h3>
                   <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                    <span className="rounded-lg bg-[#EEF3FF] px-2 py-0.5 text-xs font-semibold text-[#1E4ED8]">
+                    <span className="rounded-full bg-[#EEF3FF] px-2.5 py-0.5 text-xs font-semibold text-[#1E4ED8]">
                       {currentGate.owner}
                     </span>
-                    <span className="rounded-lg bg-[#F1F5F9] px-2 py-0.5 font-mono text-xs font-medium text-[#334155]">
+                    <span className="rounded-full bg-white/85 px-2.5 py-0.5 font-mono text-xs font-medium text-[#1E293B]">
                       {currentGate.model}
                     </span>
                   </div>
@@ -238,7 +243,7 @@ export function PipelineSection() {
                 {currentGate.checkpoints.map((point) => (
                   <div
                     key={point}
-                    className="flex items-center gap-2 rounded-xl border border-[#2861FF]/12 bg-[#F7FCFF] px-3 py-2.5"
+                    className="flex items-center gap-2 rounded-2xl border border-white/80 bg-white/72 px-3.5 py-2.5 shadow-2xs"
                   >
                     <Sparkles
                       className="h-4 w-4 shrink-0 text-[#2861FF]"
@@ -252,8 +257,8 @@ export function PipelineSection() {
               </div>
 
               {/* Exit Proof & Step Navigation */}
-              <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center lg:flex-col lg:items-end">
-                <div className="rounded-xl border border-[#10B981]/25 bg-[#ECFDF5] px-3.5 py-2 text-left lg:text-right">
+              <div className="flex items-center justify-between gap-3 lg:flex-col lg:items-end">
+                <div className="rounded-2xl border border-[#10B981]/30 bg-[#ECFDF5]/90 px-3.5 py-2 text-left lg:text-right">
                   <span className="block font-mono text-[10px] font-semibold tracking-wider text-[#059669] uppercase">
                     Exit Proof
                   </span>
@@ -271,7 +276,7 @@ export function PipelineSection() {
                       )
                     }
                     aria-label="Previous gate"
-                    className="btn-tactile inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#2861FF]/18 bg-white text-[#0B132B] hover:border-[#2861FF]/40"
+                    className="glass-pill btn-tactile inline-flex h-11 w-11 items-center justify-center rounded-full text-[#0B132B] hover:border-[#2861FF]/40"
                   >
                     <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -281,7 +286,7 @@ export function PipelineSection() {
                       selectGate((activeIndex + 1) % DELIVERY_GATES.length)
                     }
                     aria-label="Next gate"
-                    className="btn-tactile inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#2861FF] text-white shadow-xs hover:bg-[#1E52E6]"
+                    className="btn-tactile inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#2861FF] text-white shadow-md shadow-[#2861FF]/25 hover:bg-[#1E52E6]"
                   >
                     <ChevronRight className="h-4 w-4" aria-hidden="true" />
                   </button>

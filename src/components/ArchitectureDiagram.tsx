@@ -14,6 +14,7 @@ import {
   ArrowUpDown,
   BookMarked,
   CheckCircle2,
+  ChevronDown,
   Compass,
   Cpu,
   Crown,
@@ -169,6 +170,7 @@ interface BlueprintCardProps {
   dimmed: boolean;
   featured?: boolean;
   dashedStandby?: boolean;
+  inlineDetails?: boolean;
   onSelect: (id: ArchNodeId) => void;
   setNodeRef?: (el: HTMLButtonElement | null) => void;
   children?: React.ReactNode;
@@ -180,6 +182,7 @@ function BlueprintCard({
   dimmed,
   featured = false,
   dashedStandby = false,
+  inlineDetails = false,
   onSelect,
   setNodeRef,
   children,
@@ -192,26 +195,32 @@ function BlueprintCard({
       type="button"
       onClick={() => onSelect(node.id)}
       aria-pressed={selected}
+      aria-expanded={inlineDetails ? selected : undefined}
       className={[
-        'card-interactive group relative z-10 flex w-full flex-col rounded-2xl p-3 text-left transition-opacity duration-200',
+        'card-interactive group relative z-10 flex w-full flex-col rounded-2xl p-3 text-left backdrop-blur-xl transition-opacity duration-200',
         dashedStandby ? 'border border-dashed' : 'border',
         featured
           ? selected
-            ? 'border-[#2861FF] bg-gradient-to-br from-white via-[#F5F9FF] to-[#E6FBFF]/80 ring-2 ring-[#2861FF]/35 shadow-lg shadow-[#2861FF]/18'
-            : 'border-[#2861FF]/45 bg-gradient-to-br from-white via-[#F7FAFF] to-[#E6FBFF]/65 shadow-md shadow-[#2861FF]/12'
+            ? 'border-[#2861FF] bg-gradient-to-br from-white/95 via-[#F2F8FF]/90 to-[#E6FBFF]/85 ring-2 ring-[#2861FF]/35 shadow-lg shadow-[#2861FF]/18'
+            : 'border-[#2861FF]/45 bg-gradient-to-br from-white/88 via-[#F5FAFF]/80 to-[#E6FBFF]/72 shadow-md shadow-[#2861FF]/12'
           : dashedStandby
             ? selected
-              ? 'border-[#F59E0B] bg-[#FFFDF5] ring-2 ring-[#F59E0B]/35 shadow-md'
-              : 'border-[#F59E0B]/55 bg-[#FFFBEB]/65 hover:bg-[#FFFBEB]'
+              ? 'border-[#F59E0B] bg-[#FFFDF5]/95 ring-2 ring-[#F59E0B]/35 shadow-md'
+              : 'border-[#F59E0B]/55 bg-[#FFFBEB]/72'
             : selected
-              ? `border-[#2861FF] bg-white ring-2 ${tone.ring} shadow-md shadow-[#2861FF]/12`
-              : 'border-[#2861FF]/16 bg-white/92 hover:bg-white',
-        dimmed ? 'opacity-38 hover:opacity-80' : 'opacity-100',
+              ? `border-[#2861FF] bg-white/95 ring-2 ${tone.ring} shadow-md shadow-[#2861FF]/12`
+              : 'border-white/80 bg-white/76 shadow-sm shadow-[#2861FF]/8',
+        dimmed ? 'opacity-38' : 'opacity-100',
       ].join(' ')}
+      style={{
+        boxShadow: selected
+          ? undefined
+          : 'inset 0 1px 0 rgba(255,255,255,0.92), inset 0 0 0 1px rgba(40,97,255,0.10)',
+      }}
     >
-      <div className="flex items-start gap-2.5">
+      <div className="flex items-center gap-2.5">
         <span
-          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${tone.tileBg} ${tone.tileBorder}`}
+          className={`glass-orb flex h-9 w-9 shrink-0 items-center justify-center rounded-full border ${tone.tileBg} ${tone.tileBorder}`}
         >
           <NodeIcon icon={node.icon} className={`h-4.5 w-4.5 ${tone.tileIcon}`} />
         </span>
@@ -225,6 +234,14 @@ function BlueprintCard({
               <span className="shrink-0 rounded-full bg-[#2861FF] px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wide text-white">
                 Hub
               </span>
+            ) : inlineDetails ? (
+              <ChevronDown
+                className={[
+                  'h-4 w-4 shrink-0 text-[#475569] transition-transform duration-150',
+                  selected ? 'rotate-180 text-[#2861FF]' : '',
+                ].join(' ')}
+                aria-hidden="true"
+              />
             ) : (
               <span
                 className={`h-2 w-2 shrink-0 rounded-full ${selected ? 'bg-[#2861FF]' : tone.dot}`}
@@ -232,13 +249,55 @@ function BlueprintCard({
               />
             )}
           </div>
-          <p className="mt-0.5 truncate font-mono text-[10.5px] font-medium text-[#475569]">
+          <p className="mt-0.5 truncate font-mono text-[10.5px] font-medium text-[#334155]">
             {node.model}
           </p>
         </div>
       </div>
 
       {children}
+
+      {/* Mobile-only inline inspector accordion so users inspect right where they tap */}
+      {inlineDetails && selected ? (
+        <div className="mt-3 space-y-2.5 border-t border-[#2861FF]/14 pt-2.5">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span
+              className={`rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold ${tone.pillBg} ${tone.pillBorder} ${tone.pillText}`}
+            >
+              {node.harness} · {node.model}
+            </span>
+            <span className="rounded-full border border-[#2861FF]/16 bg-white/90 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#0B132B]">
+              {node.access}
+            </span>
+          </div>
+
+          <p className="text-xs font-medium leading-relaxed text-[#1E293B]">
+            {node.oneLiner}
+          </p>
+
+          <div className="flex flex-wrap items-center gap-1.5 text-[10.5px]">
+            <span className="font-mono font-bold uppercase text-[#475569]">From:</span>
+            {node.handoffFrom.map((src) => (
+              <span
+                key={src}
+                className="rounded-full border border-[#2861FF]/14 bg-white/90 px-2 py-0.5 font-mono font-semibold text-[#1E293B]"
+              >
+                {src}
+              </span>
+            ))}
+            <ArrowRight className="h-3 w-3 text-[#2861FF]" aria-hidden="true" />
+            <span className="font-mono font-bold uppercase text-[#475569]">To:</span>
+            {node.handoffTo.map((dst) => (
+              <span
+                key={dst}
+                className="rounded-full border border-[#7EE6FF] bg-[#E6FBFF] px-2 py-0.5 font-mono font-semibold text-[#0369A1]"
+              >
+                {dst}
+              </span>
+            ))}
+          </div>
+        </div>
+      ) : null}
     </button>
   );
 }
@@ -581,30 +640,53 @@ export function ArchitectureDiagram() {
   const failHighlighted = activeScenario.highlightVerdict?.includes('fail') ?? true;
 
   return (
-    <div className="glass-panel relative overflow-hidden rounded-3xl p-4 sm:p-6">
+    <div className="glass-panel relative overflow-hidden rounded-[28px] p-4 sm:rounded-[32px] sm:p-6">
       {/* Top Arctic Bloom hairline */}
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#7EE6FF] via-[#2861FF] to-[#C9A6FF]"
         aria-hidden="true"
       />
 
-      {/* Top Header: Scenario Tracer Pills + Pause/Play */}
-      <div className="mb-4 flex flex-col gap-3 border-b border-[#2861FF]/12 pb-4 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-2 pr-1">
-            <span className="relative flex h-2.5 w-2.5">
-              {!paused ? (
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#2861FF]/55" />
-              ) : null}
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#2861FF]" />
+      {/* Top Header: Title + Pause/Play neatly aligned on mobile, single-row snap-scroll Scenario Tabs */}
+      <div className="mb-4 flex flex-col gap-3 border-b border-[#2861FF]/12 pb-3.5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:gap-3">
+          {/* Mobile row 1: Title + Pause/Play button side-by-side */}
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-2">
+              <span className="relative flex h-2.5 w-2.5">
+                {!paused ? (
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#2861FF]/55" />
+                ) : null}
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#2861FF]" />
+              </span>
+              <span className="font-display text-sm font-bold text-[#0B132B]">
+                System Blueprint
+              </span>
             </span>
-            <span className="font-display text-sm font-bold text-[#0B132B]">
-              System Blueprint
-            </span>
-          </span>
 
+            <button
+              type="button"
+              onClick={() => setPaused((p) => !p)}
+              aria-pressed={paused}
+              className="glass-pill btn-tactile inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-[#0B132B] lg:hidden"
+            >
+              {paused ? (
+                <>
+                  <Play className="h-3.5 w-3.5 text-[#2861FF]" aria-hidden="true" />
+                  <span>Play</span>
+                </>
+              ) : (
+                <>
+                  <Pause className="h-3.5 w-3.5 text-[#2861FF]" aria-hidden="true" />
+                  <span>Pause</span>
+                </>
+              )}
+            </button>
+          </div>
+
+          {/* Scenario Tracer Tabs: Single-row snap-scroll glass rail on mobile, clean inline row on lg+ */}
           <div
-            className="flex flex-wrap gap-1.5"
+            className="no-scrollbar snap-rail -mx-1 flex flex-nowrap gap-1.5 overflow-x-auto px-1 py-0.5 lg:mx-0 lg:overflow-visible lg:p-0"
             role="tablist"
             aria-label="Trace architecture workflow scenarios"
           >
@@ -625,10 +707,10 @@ export function ArchitectureDiagram() {
                   onClick={() => handleSelectScenario(scenario.id)}
                   onKeyDown={(e) => handleScenarioKeyDown(e, idx)}
                   className={[
-                    'min-h-[34px] rounded-xl border px-3 py-1 text-xs font-semibold transition-colors duration-150',
+                    'snap-item shrink-0 whitespace-nowrap min-h-[36px] rounded-full border px-3.5 py-1 text-xs font-semibold transition-colors duration-150',
                     active
-                      ? 'border-[#2861FF] bg-[#2861FF] text-white shadow-xs'
-                      : 'border-[#2861FF]/16 bg-white/85 text-[#334155] hover:border-[#2861FF]/38 hover:bg-[#E6FBFF]/70 hover:text-[#0B132B]',
+                      ? 'border-[#2861FF] bg-[#2861FF] text-white shadow-sm shadow-[#2861FF]/25'
+                      : 'border-white/80 bg-white/70 text-[#1E293B] hover:border-[#2861FF]/35 hover:bg-white/95 hover:text-[#0B132B]',
                   ].join(' ')}
                 >
                   {scenario.label}
@@ -638,15 +720,16 @@ export function ArchitectureDiagram() {
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-2 lg:justify-end">
-          <span className="hidden text-xs font-medium text-[#64748B] xl:inline">
+        {/* Desktop Pause/Play + Hint */}
+        <div className="hidden items-center justify-end gap-2.5 lg:flex">
+          <span className="hidden text-xs font-medium text-[#475569] xl:inline">
             Click any node to inspect handoffs
           </span>
           <button
             type="button"
             onClick={() => setPaused((p) => !p)}
             aria-pressed={paused}
-            className="btn-tactile inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-xl border border-[#2861FF]/18 bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#0B132B] hover:border-[#2861FF]/40 hover:bg-[#E6FBFF]/60"
+            className="glass-pill btn-tactile inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#0B132B] hover:border-[#2861FF]/40"
           >
             {paused ? (
               <>
@@ -669,626 +752,650 @@ export function ArchitectureDiagram() {
         role="tabpanel"
         aria-labelledby={`scenario-tab-${scenarioId}`}
       >
-      {/* Active Scenario Micro-Banner */}
-      <div className="mb-4 flex items-center gap-2 rounded-xl border border-[#7EE6FF]/75 bg-[#E6FBFF]/55 px-3 py-2 text-xs font-medium text-[#0F172A]">
-        <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#2861FF]" aria-hidden="true" />
-        <span>
-          <strong className="font-semibold text-[#0B132B]">{activeScenario.label}:</strong>{' '}
-          {activeScenario.summary}
-        </span>
-      </div>
+        {/* Active Scenario Micro-Banner */}
+        <div className="mb-4 flex items-center gap-2 rounded-2xl border border-white/80 bg-[#E6FBFF]/65 px-3.5 py-2 text-xs font-medium text-[#0B132B] backdrop-blur-md">
+          <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#2861FF]" aria-hidden="true" />
+          <span>
+            <strong className="font-semibold text-[#0B132B]">{activeScenario.label}:</strong>{' '}
+            {activeScenario.summary}
+          </span>
+        </div>
 
-      {/* DESKTOP (lg+): True Left-to-Right Spatial Blueprint on Dot-Grid Canvas */}
-      <div
-        ref={canvasRef}
-        className="arctic-blueprint-grid relative hidden rounded-2xl border border-[#2861FF]/14 p-5 lg:block xl:p-6"
-      >
-        {/* Pixel-Accurate SVG Bezier Connector Layer */}
-        {canvasSize.width > 0 && canvasSize.height > 0 ? (
-          <svg
-            width={canvasSize.width}
-            height={canvasSize.height}
-            viewBox={`0 0 ${canvasSize.width} ${canvasSize.height}`}
-            className="pointer-events-none absolute inset-0 z-0 overflow-visible"
-            fill="none"
-            aria-hidden="true"
-          >
-            <defs>
-              {(
-                [
-                  ['cobalt', '#2861FF'],
-                  ['cyan', '#0EA5E9'],
-                  ['violet', '#8B5CF6'],
-                  ['emerald', '#10B981'],
-                  ['amber', '#F59E0B'],
-                ] as const
-              ).map(([name, fill]) => (
-                <marker
-                  key={name}
-                  id={`arrow-${name}`}
-                  viewBox="0 0 10 10"
-                  refX="7.5"
-                  refY="5"
-                  markerWidth="6.5"
-                  markerHeight="6.5"
-                  orient="auto-start-reverse"
-                >
-                  <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill={fill} />
-                </marker>
-              ))}
-            </defs>
+        {/* DESKTOP (lg+): True Left-to-Right Spatial Blueprint on Dot-Grid Canvas */}
+        <div
+          ref={canvasRef}
+          className="arctic-blueprint-grid relative hidden rounded-3xl border border-white/75 p-5 lg:block xl:p-6"
+        >
+          {/* Pixel-Accurate SVG Bezier Connector Layer */}
+          {canvasSize.width > 0 && canvasSize.height > 0 ? (
+            <svg
+              width={canvasSize.width}
+              height={canvasSize.height}
+              viewBox={`0 0 ${canvasSize.width} ${canvasSize.height}`}
+              className="pointer-events-none absolute inset-0 z-0 overflow-visible"
+              fill="none"
+              aria-hidden="true"
+            >
+              <defs>
+                {(
+                  [
+                    ['cobalt', '#2861FF'],
+                    ['cyan', '#0EA5E9'],
+                    ['violet', '#8B5CF6'],
+                    ['emerald', '#10B981'],
+                    ['amber', '#F59E0B'],
+                  ] as const
+                ).map(([name, fill]) => (
+                  <marker
+                    key={name}
+                    id={`arrow-${name}`}
+                    viewBox="0 0 10 10"
+                    refX="7.5"
+                    refY="5"
+                    markerWidth="6.5"
+                    markerHeight="6.5"
+                    orient="auto-start-reverse"
+                  >
+                    <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill={fill} />
+                  </marker>
+                ))}
+              </defs>
 
-            {edges.map((edge) => {
-              const isEdgeActive = activeEdgeSet.has(edge.id);
-              const palette = EDGE_PALETTE[edge.color];
-              const pulseClass = paused
-                ? 'flow-beam flow-beam-paused'
-                : edge.dashed
-                  ? 'flow-beam-slow'
-                  : 'flow-beam';
+              {edges.map((edge) => {
+                const isEdgeActive = activeEdgeSet.has(edge.id);
+                const palette = EDGE_PALETTE[edge.color];
+                const pulseClass = paused
+                  ? 'flow-beam flow-beam-paused'
+                  : edge.dashed
+                    ? 'flow-beam-slow'
+                    : 'flow-beam';
 
-              return (
-                <g
-                  key={edge.id}
-                  style={{ opacity: isEdgeActive ? 1 : 0.14 }}
-                  className="transition-opacity duration-200"
-                >
-                  {/* Base guide curve */}
-                  <path
-                    d={edge.d}
-                    stroke={palette.base}
-                    strokeWidth={isEdgeActive ? 2.2 : 1.5}
-                    strokeDasharray={edge.dashed ? '4 5' : undefined}
-                    strokeLinecap="round"
-                    markerEnd={palette.marker}
-                  />
-
-                  {/* Glowing animated flow pulse */}
-                  {isEdgeActive ? (
+                return (
+                  <g
+                    key={edge.id}
+                    style={{ opacity: isEdgeActive ? 1 : 0.14 }}
+                    className="transition-opacity duration-200"
+                  >
+                    {/* Base guide curve */}
                     <path
                       d={edge.d}
-                      stroke={palette.pulse}
-                      strokeWidth="2.3"
+                      stroke={palette.base}
+                      strokeWidth={isEdgeActive ? 2.2 : 1.5}
+                      strokeDasharray={edge.dashed ? '4 5' : undefined}
                       strokeLinecap="round"
-                      className={pulseClass}
+                      markerEnd={palette.marker}
                     />
-                  ) : null}
 
-                  {/* Source port dot */}
-                  <circle
-                    cx={edge.start.x}
-                    cy={edge.start.y}
-                    r={isEdgeActive ? 3.2 : 2.2}
-                    fill="#FFFFFF"
-                    stroke={palette.pulse}
-                    strokeWidth="1.8"
-                  />
-
-                  {/* Optional curved pill label for Vault read/write loop */}
-                  {edge.label ? (
-                    <g transform={`translate(${edge.label.x}, ${edge.label.y})`}>
-                      <rect
-                        x={-(edge.label.text.length * 3.4 + 10)}
-                        y="-10"
-                        width={edge.label.text.length * 6.8 + 20}
-                        height="20"
-                        rx="10"
-                        fill={palette.pillBg}
+                    {/* Glowing animated flow pulse */}
+                    {isEdgeActive ? (
+                      <path
+                        d={edge.d}
                         stroke={palette.pulse}
-                        strokeOpacity="0.38"
-                        strokeWidth="1"
+                        strokeWidth="2.3"
+                        strokeLinecap="round"
+                        className={pulseClass}
                       />
-                      <text
-                        x="0"
-                        y="3.5"
-                        textAnchor="middle"
-                        fill={palette.pillText}
-                        fontSize="10"
-                        fontWeight="700"
-                        fontFamily="JetBrains Mono, monospace"
-                      >
-                        {edge.label.text}
-                      </text>
-                    </g>
-                  ) : null}
-                </g>
-              );
-            })}
-          </svg>
-        ) : null}
+                    ) : null}
 
-        {/* 4-Column Main Pipeline Grid */}
-        <div className="relative z-10 grid grid-cols-[minmax(0,0.94fr)_minmax(0,1.02fr)_minmax(0,1.12fr)_minmax(0,0.98fr)] items-stretch gap-x-7 xl:gap-x-9">
-          {/* COL 1: 01 COMMAND */}
-          <div className="flex min-w-0 flex-col">
-            <div className="mb-3 flex items-center gap-1.5">
-              <span className="rounded-md bg-[#EEF3FF] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#2861FF]">
-                01
-              </span>
-              <span className="font-mono text-[11px] font-bold tracking-wider text-[#334155] uppercase">
-                Command
-              </span>
+                    {/* Source port dot */}
+                    <circle
+                      cx={edge.start.x}
+                      cy={edge.start.y}
+                      r={isEdgeActive ? 3.2 : 2.2}
+                      fill="#FFFFFF"
+                      stroke={palette.pulse}
+                      strokeWidth="1.8"
+                    />
+
+                    {/* Optional curved pill label for Vault read/write loop */}
+                    {edge.label ? (
+                      <g transform={`translate(${edge.label.x}, ${edge.label.y})`}>
+                        <rect
+                          x={-(edge.label.text.length * 3.4 + 10)}
+                          y="-10"
+                          width={edge.label.text.length * 6.8 + 20}
+                          height="20"
+                          rx="10"
+                          fill={palette.pillBg}
+                          stroke={palette.pulse}
+                          strokeOpacity="0.38"
+                          strokeWidth="1"
+                        />
+                        <text
+                          x="0"
+                          y="3.5"
+                          textAnchor="middle"
+                          fill={palette.pillText}
+                          fontSize="10"
+                          fontWeight="700"
+                          fontFamily="JetBrains Mono, monospace"
+                        >
+                          {edge.label.text}
+                        </text>
+                      </g>
+                    ) : null}
+                  </g>
+                );
+              })}
+            </svg>
+          ) : null}
+
+          {/* 4-Column Main Pipeline Grid */}
+          <div className="relative z-10 grid grid-cols-[minmax(0,0.94fr)_minmax(0,1.02fr)_minmax(0,1.12fr)_minmax(0,0.98fr)] items-stretch gap-x-7 xl:gap-x-9">
+            {/* COL 1: 01 COMMAND */}
+            <div className="flex min-w-0 flex-col">
+              <div className="mb-3 flex items-center gap-1.5">
+                <span className="rounded-full bg-[#EEF3FF] px-2 py-0.5 font-mono text-[10px] font-bold text-[#2861FF]">
+                  01
+                </span>
+                <span className="font-mono text-[11px] font-bold tracking-wider text-[#1E293B] uppercase">
+                  Command
+                </span>
+              </div>
+
+              <div className="flex flex-1 flex-col justify-center gap-7 pb-6">
+                <BlueprintCard
+                  node={nodeMap.operator}
+                  selected={selectedId === 'operator'}
+                  dimmed={isNodeDimmed('operator')}
+                  onSelect={setSelectedId}
+                  setNodeRef={registerRef('operator')}
+                />
+
+                <BlueprintCard
+                  node={nodeMap.chief}
+                  selected={selectedId === 'chief'}
+                  dimmed={isNodeDimmed('chief')}
+                  featured
+                  onSelect={setSelectedId}
+                  setNodeRef={registerRef('chief')}
+                >
+                  <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-[#2861FF]/14 pt-2">
+                    <span className="rounded-full bg-[#2861FF]/12 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#1E4ED8]">
+                      Dispatch Hub
+                    </span>
+                    <span className="rounded-full bg-white/90 px-2 py-0.5 font-mono text-[10px] font-medium text-[#334155]">
+                      Codex never Chief
+                    </span>
+                  </div>
+                </BlueprintCard>
+              </div>
             </div>
 
-            <div className="flex flex-1 flex-col justify-center gap-7 pb-6">
-              <BlueprintCard
-                node={nodeMap.operator}
-                selected={selectedId === 'operator'}
-                dimmed={isNodeDimmed('operator')}
-                onSelect={setSelectedId}
-                setNodeRef={registerRef('operator')}
-              />
+            {/* COL 2: 02 PLAN & ROUTE */}
+            <div className="flex min-w-0 flex-col">
+              <div className="mb-3 flex items-center gap-1.5">
+                <span className="rounded-full bg-[#E6FBFF] px-2 py-0.5 font-mono text-[10px] font-bold text-[#0284C7]">
+                  02
+                </span>
+                <span className="font-mono text-[11px] font-bold tracking-wider text-[#1E293B] uppercase">
+                  Plan &amp; Route
+                </span>
+              </div>
 
-              <BlueprintCard
-                node={nodeMap.chief}
-                selected={selectedId === 'chief'}
-                dimmed={isNodeDimmed('chief')}
-                featured
-                onSelect={setSelectedId}
-                setNodeRef={registerRef('chief')}
-              >
-                <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-[#2861FF]/14 pt-2">
-                  <span className="rounded-md bg-[#2861FF]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#1E4ED8]">
-                    Dispatch Hub
+              <div className="flex flex-1 flex-col gap-4 pb-12">
+                <BlueprintCard
+                  node={nodeMap['ui-strategist']}
+                  selected={selectedId === 'ui-strategist'}
+                  dimmed={isNodeDimmed('ui-strategist')}
+                  onSelect={setSelectedId}
+                  setNodeRef={registerRef('ui-strategist')}
+                >
+                  <div className="mt-2.5 flex items-center gap-1.5 rounded-full border border-[#C9A6FF]/85 bg-[#F5F0FF]/90 px-2.5 py-1">
+                    <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#7C3AED]" aria-hidden="true" />
+                    <span className="truncate font-mono text-[10px] font-bold text-[#6D28D9]">
+                      Owns Max 2 Skills Router
+                    </span>
+                  </div>
+                </BlueprintCard>
+
+                <BlueprintCard
+                  node={nodeMap['systems-strategist']}
+                  selected={selectedId === 'systems-strategist'}
+                  dimmed={isNodeDimmed('systems-strategist')}
+                  onSelect={setSelectedId}
+                  setNodeRef={registerRef('systems-strategist')}
+                />
+              </div>
+            </div>
+
+            {/* COL 3: 03 BUILD & VERIFY (access: full-access dashed blue zone) */}
+            <div className="flex min-w-0 flex-col">
+              <div className="mb-3 flex items-center justify-between gap-1.5">
+                <div className="flex items-center gap-1.5">
+                  <span className="rounded-full bg-[#EEF3FF] px-2 py-0.5 font-mono text-[10px] font-bold text-[#2861FF]">
+                    03
                   </span>
-                  <span className="rounded-md bg-white px-2 py-0.5 font-mono text-[10px] font-medium text-[#475569]">
-                    Codex never Chief
+                  <span className="font-mono text-[11px] font-bold tracking-wider text-[#1E293B] uppercase">
+                    Build &amp; Verify
                   </span>
                 </div>
-              </BlueprintCard>
+                <span className="rounded-full border border-[#2861FF]/25 bg-white/80 px-2 py-0.5 font-mono text-[9.5px] font-semibold text-[#1E4ED8]">
+                  access: full-access
+                </span>
+              </div>
+
+              <div
+                ref={registerRef('build-zone')}
+                className="flex flex-1 flex-col justify-between gap-3 rounded-3xl border border-dashed border-[#2861FF]/35 bg-[#EEF3FF]/45 p-3 backdrop-blur-sm"
+              >
+                <BlueprintCard
+                  node={nodeMap['ui-builder']}
+                  selected={selectedId === 'ui-builder'}
+                  dimmed={isNodeDimmed('ui-builder')}
+                  onSelect={setSelectedId}
+                  setNodeRef={registerRef('ui-builder')}
+                />
+                <BlueprintCard
+                  node={nodeMap['systems-builder']}
+                  selected={selectedId === 'systems-builder'}
+                  dimmed={isNodeDimmed('systems-builder')}
+                  onSelect={setSelectedId}
+                  setNodeRef={registerRef('systems-builder')}
+                />
+                <BlueprintCard
+                  node={nodeMap.runners}
+                  selected={selectedId === 'runners'}
+                  dimmed={isNodeDimmed('runners')}
+                  onSelect={setSelectedId}
+                  setNodeRef={registerRef('runners')}
+                />
+              </div>
+            </div>
+
+            {/* COL 4: 04 GATE & SHIP (sandbox: read-only dashed emerald zone) */}
+            <div className="flex min-w-0 flex-col">
+              <div className="mb-3 flex items-center justify-between gap-1.5">
+                <div className="flex items-center gap-1.5">
+                  <span className="rounded-full bg-[#ECFDF5] px-2 py-0.5 font-mono text-[10px] font-bold text-[#059669]">
+                    04
+                  </span>
+                  <span className="font-mono text-[11px] font-bold tracking-wider text-[#1E293B] uppercase">
+                    Gate &amp; Ship
+                  </span>
+                </div>
+                <span className="rounded-full border border-[#10B981]/35 bg-white/80 px-2 py-0.5 font-mono text-[9.5px] font-semibold text-[#047857]">
+                  sandbox: read-only
+                </span>
+              </div>
+
+              <div className="flex flex-1 flex-col justify-center gap-3 rounded-3xl border border-dashed border-[#10B981]/40 bg-[#ECFDF5]/45 p-3 backdrop-blur-sm">
+                <BlueprintCard
+                  node={nodeMap.gatekeeper}
+                  selected={selectedId === 'gatekeeper'}
+                  dimmed={isNodeDimmed('gatekeeper')}
+                  onSelect={setSelectedId}
+                  setNodeRef={registerRef('gatekeeper')}
+                >
+                  <div className="mt-2.5 flex items-center gap-1.5 rounded-full border border-[#10B981]/25 bg-[#ECFDF5]/95 px-2.5 py-1">
+                    <Lock className="h-3 w-3 shrink-0 text-[#059669]" aria-hidden="true" />
+                    <span className="truncate font-mono text-[9.5px] font-semibold text-[#047857]">
+                      Auth escalation: gpt-6.2-astra
+                    </span>
+                  </div>
+                </BlueprintCard>
+
+                {/* Clean Verdict Split directly beneath Gatekeeper */}
+                <div className="grid grid-cols-2 gap-2 pt-1">
+                  <div
+                    ref={registerRef('fail-pill')}
+                    className={[
+                      'flex items-center justify-center gap-1 rounded-full border px-2 py-2 font-mono text-[10.5px] font-bold transition-opacity duration-200',
+                      'border-[#F59E0B]/45 bg-[#FFFBEB]/95 text-[#B45309]',
+                      failHighlighted ? 'opacity-100 shadow-xs' : 'opacity-35',
+                    ].join(' ')}
+                  >
+                    <RotateCcw className="h-3 w-3 shrink-0" aria-hidden="true" />
+                    <span>FAIL Fix</span>
+                  </div>
+
+                  <div
+                    ref={registerRef('pass-pill')}
+                    className={[
+                      'flex items-center justify-center gap-1 rounded-full border px-2 py-2 font-mono text-[10.5px] font-bold transition-opacity duration-200',
+                      'border-[#10B981]/45 bg-[#ECFDF5]/95 text-[#047857]',
+                      passHighlighted ? 'opacity-100 shadow-xs' : 'opacity-35',
+                    ].join(' ')}
+                  >
+                    <CheckCircle2 className="h-3 w-3 shrink-0" aria-hidden="true" />
+                    <span>PASS Ship</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* COL 2: 02 PLAN & ROUTE */}
-          <div className="flex min-w-0 flex-col">
-            <div className="mb-3 flex items-center gap-1.5">
-              <span className="rounded-md bg-[#E6FBFF] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#0284C7]">
-                02
-              </span>
-              <span className="font-mono text-[11px] font-bold tracking-wider text-[#334155] uppercase">
-                Plan &amp; Route
+          {/* BOTTOM HORIZONTAL RAIL: ASYNC MEMORY & SAFETY RAILS */}
+          <div className="relative z-10 mt-14 border-t border-dashed border-[#2861FF]/22 pt-5">
+            <div className="pointer-events-none absolute -top-3 left-56">
+              <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 font-mono text-[10px] font-bold tracking-wider text-[#334155] uppercase">
+                Async Memory &amp; Safety Rails
               </span>
             </div>
 
-            <div className="flex flex-1 flex-col gap-4 pb-12">
+            <div className="grid grid-cols-12 gap-5">
+              {/* Dedicated Archivist <-> ~/Vault */}
+              <div className="col-span-8 min-w-0">
+                <BlueprintCard
+                  node={nodeMap.archivist}
+                  selected={selectedId === 'archivist'}
+                  dimmed={isNodeDimmed('archivist')}
+                  onSelect={setSelectedId}
+                  setNodeRef={registerRef('archivist')}
+                >
+                  <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#7EE6FF]/70 pt-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E6FBFF] px-2.5 py-1 font-mono text-[10px] font-semibold text-[#0369A1]">
+                      <ArrowUpDown className="h-3 w-3 shrink-0" aria-hidden="true" />
+                      <span>Chief reads Overview + Decisions on start</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ECFDF5] px-2.5 py-1 font-mono text-[10px] font-semibold text-[#047857]">
+                      <BookMarked className="h-3 w-3 shrink-0" aria-hidden="true" />
+                      <span>Archivist writes ~/Vault Lessons + Log async on Ship</span>
+                    </span>
+                  </div>
+                </BlueprintCard>
+              </div>
+
+              {/* Fallback Standby (dashed amber backup rail) */}
+              <div className="col-span-4 min-w-0">
+                <BlueprintCard
+                  node={nodeMap.fallback}
+                  selected={selectedId === 'fallback'}
+                  dimmed={isNodeDimmed('fallback')}
+                  dashedStandby
+                  onSelect={setSelectedId}
+                  setNodeRef={registerRef('fallback')}
+                >
+                  <div className="mt-2.5 flex items-center justify-between gap-1.5 border-t border-dashed border-[#F59E0B]/40 pt-2">
+                    <span className="font-mono text-[10px] font-semibold text-[#B45309]">
+                      Quota / outage backup only
+                    </span>
+                    <span className="rounded-full bg-white/95 px-2 py-0.5 font-mono text-[9.5px] font-bold text-[#B45309]">
+                      Fast off
+                    </span>
+                  </div>
+                </BlueprintCard>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* MOBILE / TABLET (<lg): Compact, Breathable 4-Stage Flow with Inline Tap-to-Expand Inspector */}
+        <div className="arctic-blueprint-grid space-y-3 rounded-3xl border border-white/80 p-3 sm:p-4 lg:hidden">
+          <p className="px-1 font-mono text-[10.5px] font-semibold text-[#475569]">
+            Tap any agent card to inspect model, permissions &amp; handoffs inline
+          </p>
+
+          {/* Stage 01: Command */}
+          <div className="space-y-2">
+            <div className="flex items-center gap-2 px-1">
+              <span className="rounded-full bg-[#EEF3FF] px-2 py-0.5 font-mono text-[10px] font-bold text-[#2861FF]">
+                01
+              </span>
+              <span className="font-mono text-[11px] font-bold tracking-wider text-[#1E293B] uppercase">
+                Command
+              </span>
+            </div>
+            <BlueprintCard
+              node={nodeMap.operator}
+              selected={selectedId === 'operator'}
+              dimmed={isNodeDimmed('operator')}
+              inlineDetails
+              onSelect={setSelectedId}
+            />
+            <div className="flex justify-center" aria-hidden="true">
+              <ArrowDown className="h-4 w-4 text-[#2861FF]" />
+            </div>
+            <BlueprintCard
+              node={nodeMap.chief}
+              selected={selectedId === 'chief'}
+              dimmed={isNodeDimmed('chief')}
+              featured
+              inlineDetails
+              onSelect={setSelectedId}
+            />
+          </div>
+
+          <div className="flex justify-center" aria-hidden="true">
+            <ArrowDown className="h-4 w-4 text-[#0EA5E9]" />
+          </div>
+
+          {/* Stage 02: Plan & Route */}
+          <div className="space-y-2">
+            <div className="flex items-center gap-2 px-1">
+              <span className="rounded-full bg-[#E6FBFF] px-2 py-0.5 font-mono text-[10px] font-bold text-[#0284C7]">
+                02
+              </span>
+              <span className="font-mono text-[11px] font-bold tracking-wider text-[#1E293B] uppercase">
+                Plan &amp; Route
+              </span>
+            </div>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               <BlueprintCard
                 node={nodeMap['ui-strategist']}
                 selected={selectedId === 'ui-strategist'}
                 dimmed={isNodeDimmed('ui-strategist')}
+                inlineDetails
                 onSelect={setSelectedId}
-                setNodeRef={registerRef('ui-strategist')}
               >
-                <div className="mt-2.5 flex items-center gap-1.5 rounded-xl border border-[#C9A6FF]/85 bg-[#F5F0FF] px-2.5 py-1.5">
-                  <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#7C3AED]" aria-hidden="true" />
+                <div className="mt-2 flex items-center gap-1.5 rounded-full border border-[#C9A6FF]/85 bg-[#F5F0FF]/90 px-2.5 py-1">
+                  <Sparkles className="h-3 w-3 shrink-0 text-[#7C3AED]" aria-hidden="true" />
                   <span className="truncate font-mono text-[10px] font-bold text-[#6D28D9]">
                     Owns Max 2 Skills Router
                   </span>
                 </div>
               </BlueprintCard>
-
               <BlueprintCard
                 node={nodeMap['systems-strategist']}
                 selected={selectedId === 'systems-strategist'}
                 dimmed={isNodeDimmed('systems-strategist')}
+                inlineDetails
                 onSelect={setSelectedId}
-                setNodeRef={registerRef('systems-strategist')}
               />
             </div>
           </div>
 
-          {/* COL 3: 03 BUILD & VERIFY (access: full-access dashed blue zone) */}
-          <div className="flex min-w-0 flex-col">
-            <div className="mb-3 flex items-center justify-between gap-1.5">
+          <div className="flex justify-center" aria-hidden="true">
+            <ArrowDown className="h-4 w-4 text-[#2861FF]" />
+          </div>
+
+          {/* Stage 03: Build & Verify */}
+          <div className="space-y-2 rounded-2xl border border-dashed border-[#2861FF]/35 bg-[#EEF3FF]/45 p-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
               <div className="flex items-center gap-1.5">
-                <span className="rounded-md bg-[#EEF3FF] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#2861FF]">
+                <span className="rounded-full bg-white px-2 py-0.5 font-mono text-[10px] font-bold text-[#2861FF]">
                   03
                 </span>
-                <span className="font-mono text-[11px] font-bold tracking-wider text-[#334155] uppercase">
+                <span className="font-mono text-[11px] font-bold tracking-wider text-[#1E293B] uppercase">
                   Build &amp; Verify
                 </span>
               </div>
-              <span className="rounded-full border border-[#2861FF]/25 bg-[#EEF3FF]/90 px-2 py-0.5 font-mono text-[9.5px] font-semibold text-[#1E4ED8]">
+              <span className="rounded-full border border-[#2861FF]/25 bg-white/90 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#1E4ED8]">
                 access: full-access
               </span>
             </div>
-
-            <div
-              ref={registerRef('build-zone')}
-              className="flex flex-1 flex-col justify-between gap-3 rounded-2xl border border-dashed border-[#2861FF]/35 bg-[#EEF3FF]/40 p-3"
-            >
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
               <BlueprintCard
                 node={nodeMap['ui-builder']}
                 selected={selectedId === 'ui-builder'}
                 dimmed={isNodeDimmed('ui-builder')}
+                inlineDetails
                 onSelect={setSelectedId}
-                setNodeRef={registerRef('ui-builder')}
               />
               <BlueprintCard
                 node={nodeMap['systems-builder']}
                 selected={selectedId === 'systems-builder'}
                 dimmed={isNodeDimmed('systems-builder')}
+                inlineDetails
                 onSelect={setSelectedId}
-                setNodeRef={registerRef('systems-builder')}
               />
               <BlueprintCard
                 node={nodeMap.runners}
                 selected={selectedId === 'runners'}
                 dimmed={isNodeDimmed('runners')}
+                inlineDetails
                 onSelect={setSelectedId}
-                setNodeRef={registerRef('runners')}
               />
             </div>
           </div>
 
-          {/* COL 4: 04 GATE & SHIP (sandbox: read-only dashed emerald zone) */}
-          <div className="flex min-w-0 flex-col">
-            <div className="mb-3 flex items-center justify-between gap-1.5">
+          <div className="flex justify-center" aria-hidden="true">
+            <ArrowDown className="h-4 w-4 text-[#10B981]" />
+          </div>
+
+          {/* Stage 04: Gate & Ship */}
+          <div className="space-y-2 rounded-2xl border border-dashed border-[#10B981]/40 bg-[#ECFDF5]/45 p-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
               <div className="flex items-center gap-1.5">
-                <span className="rounded-md bg-[#ECFDF5] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#059669]">
+                <span className="rounded-full bg-white px-2 py-0.5 font-mono text-[10px] font-bold text-[#059669]">
                   04
                 </span>
-                <span className="font-mono text-[11px] font-bold tracking-wider text-[#334155] uppercase">
+                <span className="font-mono text-[11px] font-bold tracking-wider text-[#1E293B] uppercase">
                   Gate &amp; Ship
                 </span>
               </div>
-              <span className="rounded-full border border-[#10B981]/35 bg-[#ECFDF5] px-2 py-0.5 font-mono text-[9.5px] font-semibold text-[#047857]">
+              <span className="rounded-full border border-[#10B981]/35 bg-white/90 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#047857]">
                 sandbox: read-only
               </span>
             </div>
-
-            <div className="flex flex-1 flex-col justify-center gap-3 rounded-2xl border border-dashed border-[#10B981]/40 bg-[#ECFDF5]/45 p-3">
-              <BlueprintCard
-                node={nodeMap.gatekeeper}
-                selected={selectedId === 'gatekeeper'}
-                dimmed={isNodeDimmed('gatekeeper')}
-                onSelect={setSelectedId}
-                setNodeRef={registerRef('gatekeeper')}
+            <BlueprintCard
+              node={nodeMap.gatekeeper}
+              selected={selectedId === 'gatekeeper'}
+              dimmed={isNodeDimmed('gatekeeper')}
+              inlineDetails
+              onSelect={setSelectedId}
+            >
+              <div className="mt-2 flex items-center gap-1.5 rounded-full border border-[#10B981]/25 bg-[#ECFDF5] px-2.5 py-1">
+                <Lock className="h-3 w-3 shrink-0 text-[#059669]" aria-hidden="true" />
+                <span className="truncate font-mono text-[10px] font-semibold text-[#047857]">
+                  Auth escalation: gpt-6.2-astra
+                </span>
+              </div>
+            </BlueprintCard>
+            <div className="grid grid-cols-2 gap-2">
+              <div
+                className={[
+                  'flex items-center justify-center gap-1.5 rounded-full border border-[#F59E0B]/45 bg-[#FFFBEB]/95 px-2.5 py-2 font-mono text-[11px] font-bold text-[#B45309]',
+                  failHighlighted ? 'opacity-100' : 'opacity-40',
+                ].join(' ')}
               >
-                <div className="mt-2.5 flex items-center gap-1.5 rounded-xl border border-[#10B981]/25 bg-[#ECFDF5] px-2 py-1">
-                  <Lock className="h-3 w-3 shrink-0 text-[#059669]" aria-hidden="true" />
-                  <span className="truncate font-mono text-[9.5px] font-semibold text-[#047857]">
-                    Auth escalation: gpt-6.2-astra
-                  </span>
-                </div>
-              </BlueprintCard>
-
-              {/* Clean Verdict Split directly beneath Gatekeeper */}
-              <div className="grid grid-cols-2 gap-2 pt-1">
-                <div
-                  ref={registerRef('fail-pill')}
-                  className={[
-                    'flex items-center justify-center gap-1 rounded-xl border px-2 py-2 font-mono text-[10.5px] font-bold transition-opacity duration-200',
-                    'border-[#F59E0B]/45 bg-[#FFFBEB] text-[#B45309]',
-                    failHighlighted ? 'opacity-100 shadow-xs' : 'opacity-35',
-                  ].join(' ')}
-                >
-                  <RotateCcw className="h-3 w-3 shrink-0" aria-hidden="true" />
-                  <span>FAIL Fix</span>
-                </div>
-
-                <div
-                  ref={registerRef('pass-pill')}
-                  className={[
-                    'flex items-center justify-center gap-1 rounded-xl border px-2 py-2 font-mono text-[10.5px] font-bold transition-opacity duration-200',
-                    'border-[#10B981]/45 bg-[#ECFDF5] text-[#047857]',
-                    passHighlighted ? 'opacity-100 shadow-xs' : 'opacity-35',
-                  ].join(' ')}
-                >
-                  <CheckCircle2 className="h-3 w-3 shrink-0" aria-hidden="true" />
-                  <span>PASS Ship</span>
-                </div>
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>FAIL Fix</span>
+              </div>
+              <div
+                className={[
+                  'flex items-center justify-center gap-1.5 rounded-full border border-[#10B981]/45 bg-[#ECFDF5]/95 px-2.5 py-2 font-mono text-[11px] font-bold text-[#047857]',
+                  passHighlighted ? 'opacity-100' : 'opacity-40',
+                ].join(' ')}
+              >
+                <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>PASS Ship</span>
               </div>
             </div>
           </div>
-        </div>
 
-        {/* BOTTOM HORIZONTAL RAIL: ASYNC MEMORY & SAFETY RAILS */}
-        <div className="relative z-10 mt-14 border-t border-dashed border-[#2861FF]/22 pt-5">
-          <div className="pointer-events-none absolute -top-3 left-56">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#2861FF]/18 bg-white px-3 py-0.5 font-mono text-[10px] font-bold tracking-wider text-[#475569] uppercase shadow-2xs">
+          {/* Support Rails */}
+          <div className="space-y-2 border-t border-dashed border-[#2861FF]/22 pt-3">
+            <span className="block px-1 font-mono text-[10.5px] font-bold tracking-wider text-[#334155] uppercase">
               Async Memory &amp; Safety Rails
             </span>
-          </div>
-
-          <div className="grid grid-cols-12 gap-5">
-            {/* Dedicated Archivist <-> ~/Vault (spans Col 1 -> Col 3/4 so read & write loops land straight) */}
-            <div className="col-span-8 min-w-0">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               <BlueprintCard
                 node={nodeMap.archivist}
                 selected={selectedId === 'archivist'}
                 dimmed={isNodeDimmed('archivist')}
+                inlineDetails
                 onSelect={setSelectedId}
-                setNodeRef={registerRef('archivist')}
               >
-                <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#7EE6FF]/70 pt-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#E6FBFF] px-2.5 py-1 font-mono text-[10px] font-semibold text-[#0369A1]">
-                    <ArrowUpDown className="h-3 w-3 shrink-0" aria-hidden="true" />
-                    <span>Chief reads Overview + Decisions on start</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#ECFDF5] px-2.5 py-1 font-mono text-[10px] font-semibold text-[#047857]">
-                    <BookMarked className="h-3 w-3 shrink-0" aria-hidden="true" />
-                    <span>Archivist writes ~/Vault Lessons + Log async on Ship</span>
-                  </span>
-                </div>
+                <p className="mt-2 font-mono text-[10px] font-semibold text-[#0369A1]">
+                  Chief reads on start · Archivist writes async on Ship
+                </p>
               </BlueprintCard>
-            </div>
-
-            {/* Fallback Standby (dashed amber backup rail) */}
-            <div className="col-span-4 min-w-0">
               <BlueprintCard
                 node={nodeMap.fallback}
                 selected={selectedId === 'fallback'}
                 dimmed={isNodeDimmed('fallback')}
                 dashedStandby
+                inlineDetails
                 onSelect={setSelectedId}
-                setNodeRef={registerRef('fallback')}
               >
-                <div className="mt-2.5 flex items-center justify-between gap-1.5 border-t border-dashed border-[#F59E0B]/40 pt-2">
-                  <span className="font-mono text-[10px] font-semibold text-[#B45309]">
-                    Quota / outage backup only
-                  </span>
-                  <span className="rounded-md bg-white px-1.5 py-0.5 font-mono text-[9.5px] font-bold text-[#B45309]">
-                    Fast off
-                  </span>
-                </div>
+                <p className="mt-2 font-mono text-[10px] font-semibold text-[#B45309]">
+                  Quota / outage backup only · Fast off
+                </p>
               </BlueprintCard>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* MOBILE / TABLET (<lg): Crisp 4-Stage Vertical Flow + Support Rails (390px clean) */}
-      <div className="arctic-blueprint-grid space-y-4 rounded-2xl border border-[#2861FF]/14 p-3.5 sm:p-4 lg:hidden">
-        {/* Stage 01: Command */}
-        <div className="space-y-2">
-          <div className="flex items-center gap-2">
-            <span className="rounded-md bg-[#EEF3FF] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#2861FF]">
-              01
-            </span>
-            <span className="font-mono text-xs font-bold tracking-wider text-[#334155] uppercase">
-              Command
-            </span>
-          </div>
-          <BlueprintCard
-            node={nodeMap.operator}
-            selected={selectedId === 'operator'}
-            dimmed={isNodeDimmed('operator')}
-            onSelect={setSelectedId}
-          />
-          <div className="flex justify-center" aria-hidden="true">
-            <ArrowDown className="h-4 w-4 text-[#2861FF]" />
-          </div>
-          <BlueprintCard
-            node={nodeMap.chief}
-            selected={selectedId === 'chief'}
-            dimmed={isNodeDimmed('chief')}
-            featured
-            onSelect={setSelectedId}
-          />
-        </div>
-
-        <div className="flex justify-center" aria-hidden="true">
-          <ArrowDown className="h-4 w-4 text-[#0EA5E9]" />
-        </div>
-
-        {/* Stage 02: Plan & Route */}
-        <div className="space-y-2">
-          <div className="flex items-center gap-2">
-            <span className="rounded-md bg-[#E6FBFF] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#0284C7]">
-              02
-            </span>
-            <span className="font-mono text-xs font-bold tracking-wider text-[#334155] uppercase">
-              Plan &amp; Route
-            </span>
-          </div>
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-            <BlueprintCard
-              node={nodeMap['ui-strategist']}
-              selected={selectedId === 'ui-strategist'}
-              dimmed={isNodeDimmed('ui-strategist')}
-              onSelect={setSelectedId}
+        {/* Desktop (lg+) Enhanced Bottom Inspector Bar (AnimatePresence mode="popLayout") */}
+        <div className="glass-card mt-4 hidden rounded-3xl p-4 lg:block">
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.div
+              key={activeNode.id}
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+              className="flex flex-col gap-3.5"
             >
-              <div className="mt-2 flex items-center gap-1.5 rounded-lg border border-[#C9A6FF]/85 bg-[#F5F0FF] px-2 py-1">
-                <Sparkles className="h-3 w-3 shrink-0 text-[#7C3AED]" aria-hidden="true" />
-                <span className="truncate font-mono text-[10px] font-bold text-[#6D28D9]">
-                  Owns Max 2 Skills Router
-                </span>
-              </div>
-            </BlueprintCard>
-            <BlueprintCard
-              node={nodeMap['systems-strategist']}
-              selected={selectedId === 'systems-strategist'}
-              dimmed={isNodeDimmed('systems-strategist')}
-              onSelect={setSelectedId}
-            />
-          </div>
-        </div>
-
-        <div className="flex justify-center" aria-hidden="true">
-          <ArrowDown className="h-4 w-4 text-[#2861FF]" />
-        </div>
-
-        {/* Stage 03: Build & Verify */}
-        <div className="space-y-2 rounded-2xl border border-dashed border-[#2861FF]/35 bg-[#EEF3FF]/45 p-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <span className="rounded-md bg-[#EEF3FF] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#2861FF]">
-                03
-              </span>
-              <span className="font-mono text-xs font-bold tracking-wider text-[#334155] uppercase">
-                Build &amp; Verify
-              </span>
-            </div>
-            <span className="rounded-full border border-[#2861FF]/25 bg-white px-2 py-0.5 font-mono text-[10px] font-semibold text-[#1E4ED8]">
-              access: full-access
-            </span>
-          </div>
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-            <BlueprintCard
-              node={nodeMap['ui-builder']}
-              selected={selectedId === 'ui-builder'}
-              dimmed={isNodeDimmed('ui-builder')}
-              onSelect={setSelectedId}
-            />
-            <BlueprintCard
-              node={nodeMap['systems-builder']}
-              selected={selectedId === 'systems-builder'}
-              dimmed={isNodeDimmed('systems-builder')}
-              onSelect={setSelectedId}
-            />
-            <BlueprintCard
-              node={nodeMap.runners}
-              selected={selectedId === 'runners'}
-              dimmed={isNodeDimmed('runners')}
-              onSelect={setSelectedId}
-            />
-          </div>
-        </div>
-
-        <div className="flex justify-center" aria-hidden="true">
-          <ArrowDown className="h-4 w-4 text-[#10B981]" />
-        </div>
-
-        {/* Stage 04: Gate & Ship */}
-        <div className="space-y-2.5 rounded-2xl border border-dashed border-[#10B981]/40 bg-[#ECFDF5]/45 p-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <span className="rounded-md bg-[#ECFDF5] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#059669]">
-                04
-              </span>
-              <span className="font-mono text-xs font-bold tracking-wider text-[#334155] uppercase">
-                Gate &amp; Ship
-              </span>
-            </div>
-            <span className="rounded-full border border-[#10B981]/35 bg-white px-2 py-0.5 font-mono text-[10px] font-semibold text-[#047857]">
-              sandbox: read-only
-            </span>
-          </div>
-          <BlueprintCard
-            node={nodeMap.gatekeeper}
-            selected={selectedId === 'gatekeeper'}
-            dimmed={isNodeDimmed('gatekeeper')}
-            onSelect={setSelectedId}
-          >
-            <div className="mt-2 flex items-center gap-1.5 rounded-lg border border-[#10B981]/25 bg-[#ECFDF5] px-2 py-1">
-              <Lock className="h-3 w-3 shrink-0 text-[#059669]" aria-hidden="true" />
-              <span className="truncate font-mono text-[10px] font-semibold text-[#047857]">
-                Auth escalation: gpt-6.2-astra
-              </span>
-            </div>
-          </BlueprintCard>
-          <div className="grid grid-cols-2 gap-2">
-            <div className="flex items-center justify-center gap-1.5 rounded-xl border border-[#F59E0B]/45 bg-[#FFFBEB] px-2.5 py-2 font-mono text-xs font-bold text-[#B45309]">
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>FAIL Fix</span>
-            </div>
-            <div className="flex items-center justify-center gap-1.5 rounded-xl border border-[#10B981]/45 bg-[#ECFDF5] px-2.5 py-2 font-mono text-xs font-bold text-[#047857]">
-              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>PASS Ship</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Support Rails */}
-        <div className="space-y-2.5 border-t border-dashed border-[#2861FF]/22 pt-3.5">
-          <span className="block font-mono text-[10.5px] font-bold tracking-wider text-[#475569] uppercase">
-            Async Memory &amp; Safety Rails
-          </span>
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-            <BlueprintCard
-              node={nodeMap.archivist}
-              selected={selectedId === 'archivist'}
-              dimmed={isNodeDimmed('archivist')}
-              onSelect={setSelectedId}
-            >
-              <p className="mt-2 font-mono text-[10px] font-medium text-[#0369A1]">
-                Chief reads on start · Archivist writes async on Ship
-              </p>
-            </BlueprintCard>
-            <BlueprintCard
-              node={nodeMap.fallback}
-              selected={selectedId === 'fallback'}
-              dimmed={isNodeDimmed('fallback')}
-              dashedStandby
-              onSelect={setSelectedId}
-            >
-              <p className="mt-2 font-mono text-[10px] font-medium text-[#B45309]">
-                Quota / outage backup only · Fast off
-              </p>
-            </BlueprintCard>
-          </div>
-        </div>
-      </div>
-
-      {/* Enhanced Bottom Inspector Bar (AnimatePresence mode="popLayout") */}
-      <div className="mt-4 rounded-2xl border border-[#2861FF]/16 bg-gradient-to-r from-[#E6FBFF]/80 via-white/95 to-[#F5F0FF]/75 p-4">
-        <AnimatePresence mode="popLayout" initial={false}>
-          <motion.div
-            key={activeNode.id}
-            initial={{ opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
-            className="flex flex-col gap-3.5"
-          >
-            <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-              <div className="flex items-start gap-3">
-                <span
-                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${activeTone.tileBg} ${activeTone.tileBorder}`}
-                >
-                  <NodeIcon icon={activeNode.icon} className={`h-5 w-5 ${activeTone.tileIcon}`} />
-                </span>
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-display text-sm font-bold text-[#0B132B]">
-                      {activeNode.role}
-                    </span>
-                    <span
-                      className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold ${activeTone.pillBg} ${activeTone.pillBorder} ${activeTone.pillText}`}
-                    >
-                      {activeNode.harness} · {activeNode.model}
-                    </span>
+              <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+                <div className="flex items-start gap-3">
+                  <span
+                    className={`glass-orb flex h-11 w-11 shrink-0 items-center justify-center rounded-full border ${activeTone.tileBg} ${activeTone.tileBorder}`}
+                  >
+                    <NodeIcon icon={activeNode.icon} className={`h-5 w-5 ${activeTone.tileIcon}`} />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-display text-sm font-bold text-[#0B132B]">
+                        {activeNode.role}
+                      </span>
+                      <span
+                        className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold ${activeTone.pillBg} ${activeTone.pillBorder} ${activeTone.pillText}`}
+                      >
+                        {activeNode.harness} · {activeNode.model}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs font-medium text-[#1E293B] sm:text-sm">
+                      {activeNode.oneLiner}
+                    </p>
                   </div>
-                  <p className="mt-1 text-xs font-medium text-[#334155] sm:text-sm">
-                    {activeNode.oneLiner}
-                  </p>
                 </div>
+
+                <span className="inline-flex w-fit shrink-0 items-center rounded-full border border-[#2861FF]/18 bg-white/90 px-3.5 py-1.5 font-mono text-xs font-semibold text-[#0B132B]">
+                  {activeNode.access}
+                </span>
               </div>
 
-              <span className="inline-flex w-fit shrink-0 items-center rounded-xl border border-[#2861FF]/18 bg-white px-3 py-1.5 font-mono text-xs font-semibold text-[#0B132B]">
-                {activeNode.access}
-              </span>
-            </div>
-
-            {/* Handoff Chips: From -> To */}
-            <div className="flex flex-wrap items-center gap-2 border-t border-[#2861FF]/10 pt-2.5 text-xs">
-              <span className="font-mono text-[10.5px] font-bold uppercase tracking-wide text-[#64748B]">
-                From:
-              </span>
-              {activeNode.handoffFrom.map((src) => (
-                <span
-                  key={src}
-                  className="rounded-lg border border-[#2861FF]/14 bg-white px-2 py-0.5 font-mono text-[11px] font-semibold text-[#334155]"
-                >
-                  {src}
+              {/* Handoff Chips: From -> To */}
+              <div className="flex flex-wrap items-center gap-2 border-t border-[#2861FF]/10 pt-2.5 text-xs">
+                <span className="font-mono text-[10.5px] font-bold uppercase tracking-wide text-[#475569]">
+                  From:
                 </span>
-              ))}
-              <ArrowRight className="h-3.5 w-3.5 text-[#2861FF]" aria-hidden="true" />
-              <span className="font-mono text-[10.5px] font-bold uppercase tracking-wide text-[#64748B]">
-                To:
-              </span>
-              {activeNode.handoffTo.map((dst) => (
-                <span
-                  key={dst}
-                  className="rounded-lg border border-[#7EE6FF] bg-[#E6FBFF] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#0369A1]"
-                >
-                  {dst}
+                {activeNode.handoffFrom.map((src) => (
+                  <span
+                    key={src}
+                    className="rounded-full border border-[#2861FF]/14 bg-white/90 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#1E293B]"
+                  >
+                    {src}
+                  </span>
+                ))}
+                <ArrowRight className="h-3.5 w-3.5 text-[#2861FF]" aria-hidden="true" />
+                <span className="font-mono text-[10.5px] font-bold uppercase tracking-wide text-[#475569]">
+                  To:
                 </span>
-              ))}
-            </div>
-          </motion.div>
-        </AnimatePresence>
-      </div>
+                {activeNode.handoffTo.map((dst) => (
+                  <span
+                    key={dst}
+                    className="rounded-full border border-[#7EE6FF] bg-[#E6FBFF] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#0369A1]"
+                  >
+                    {dst}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
       </div>
     </div>
   );

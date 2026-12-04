@@ -50,19 +50,19 @@ const DECISION_STATUSES = [
     label: 'Fixed by Chalz',
     note: 'Locked operator call',
     icon: CheckCircle2,
-    classes: 'border-[#2861FF]/25 bg-[#EEF3FF] text-[#1E4ED8]',
+    classes: 'border-[#2861FF]/25 bg-[#EEF3FF]/90 text-[#1E4ED8]',
   },
   {
     label: 'Delegated',
     note: 'Owned by agent tier',
     icon: UserCheck,
-    classes: 'border-[#7EE6FF] bg-[#E6FBFF] text-[#0369A1]',
+    classes: 'border-[#7EE6FF] bg-[#E6FBFF]/90 text-[#0369A1]',
   },
   {
     label: 'Unresolved',
     note: 'Needs operator choice',
     icon: HelpCircle,
-    classes: 'border-[#F59E0B]/35 bg-[#FFFBEB] text-[#B45309]',
+    classes: 'border-[#F59E0B]/35 bg-[#FFFBEB]/90 text-[#B45309]',
   },
 ];
 
@@ -70,51 +70,51 @@ export function VaultSection() {
   return (
     <section
       id="vault"
-      className="arctic-bloom-band border-t border-[#2861FF]/10 py-16 sm:py-20"
+      className="arctic-bloom-band border-t border-white/70 py-14 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#7EE6FF] bg-[#E6FBFF] px-3 py-1 font-mono text-xs font-semibold text-[#0369A1]">
+          <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 font-mono text-xs font-semibold text-[#0369A1]">
             <BookMarked className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Obsidian Vault Memory</span>
           </span>
           <h2 className="mt-2.5 font-display text-3xl font-bold tracking-tight text-[#0B132B] sm:text-4xl">
             Persistent Memory Without Bloat
           </h2>
-          <p className="mt-1.5 text-sm font-medium text-[#475569] sm:text-base">
+          <p className="mt-1.5 text-sm font-medium text-[#334155] sm:text-base">
             Chief reads context at start; Archivist writes milestones in the background.
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="mt-7 grid grid-cols-1 gap-5 sm:mt-8 lg:grid-cols-12 lg:gap-6">
           {/* Left: Visual Folder Tree Diagram */}
-          <div className="glass-panel rounded-3xl p-5 sm:p-6 lg:col-span-7">
+          <div className="glass-panel rounded-[28px] p-5 sm:rounded-[32px] sm:p-6 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2861FF]/10 pb-3.5">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#2861FF]/20 bg-[#EEF3FF] text-[#2861FF]">
-                  <Folder className="h-4 w-4" aria-hidden="true" />
+                <span className="glass-orb flex h-10 w-10 items-center justify-center rounded-full border border-[#2861FF]/20 bg-[#EEF3FF] text-[#2861FF]">
+                  <Folder className="h-4.5 w-4.5" aria-hidden="true" />
                 </span>
                 <span className="font-mono text-sm font-bold text-[#0B132B]">~/Vault/</span>
               </div>
-              <span className="rounded-full border border-[#C9A6FF]/80 bg-[#F5F0FF] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#6D28D9]">
+              <span className="rounded-full border border-[#C9A6FF]/80 bg-[#F5F0FF]/90 px-3 py-0.5 font-mono text-[11px] font-semibold text-[#6D28D9]">
                 [[wikilinks]] · #tags
               </span>
             </div>
 
             <div className="mt-4 space-y-2.5">
               {/* Root Home.md */}
-              <div className="flex items-center justify-between gap-2 rounded-2xl border border-[#2861FF]/14 bg-white/90 px-3.5 py-2.5">
+              <div className="flex items-center justify-between gap-2 rounded-2xl border border-white/85 bg-white/80 px-3.5 py-2.5 shadow-2xs">
                 <div className="flex items-center gap-2.5">
                   <Home className="h-4 w-4 text-[#2861FF]" aria-hidden="true" />
                   <span className="font-mono text-xs font-bold text-[#0B132B]">Home.md</span>
                 </div>
-                <span className="rounded-full bg-[#F1F5F9] px-2.5 py-0.5 text-[11px] font-semibold text-[#475569]">
+                <span className="rounded-full bg-[#EEF3FF] px-2.5 py-0.5 text-[11px] font-semibold text-[#1E4ED8]">
                   Global Vault Index
                 </span>
               </div>
 
               {/* Projects/<AppName>/ Branch */}
-              <div className="rounded-2xl border border-[#2861FF]/14 bg-[#F7FCFF]/90 p-3.5">
+              <div className="rounded-3xl border border-white/80 bg-white/55 p-3.5 backdrop-blur-sm">
                 <div className="flex items-center gap-2">
                   <Folder className="h-4 w-4 text-[#0284C7]" aria-hidden="true" />
                   <span className="font-mono text-xs font-bold text-[#0B132B]">
@@ -122,13 +122,13 @@ export function VaultSection() {
                   </span>
                 </div>
 
-                <div className="mt-3 ml-2 space-y-2 border-l-2 border-[#7EE6FF] pl-4">
+                <div className="mt-3 ml-2 space-y-2 border-l-2 border-[#7EE6FF] pl-3.5 sm:pl-4">
                   {VAULT_FILES.map((file) => {
                     const Icon = file.icon;
                     return (
                       <div
                         key={file.name}
-                        className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#2861FF]/12 bg-white px-3 py-2"
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/85 bg-white/85 px-3 py-2 shadow-2xs"
                       >
                         <div className="flex items-center gap-2">
                           <Icon className={`h-4 w-4 ${file.iconColor}`} aria-hidden="true" />
@@ -152,31 +152,31 @@ export function VaultSection() {
           {/* Right: Actors, Decision Chips, Zero-Secrets Shield */}
           <div className="flex flex-col gap-4 lg:col-span-5">
             {/* Read & Write Actors */}
-            <div className="glass-card rounded-2xl p-4">
+            <div className="glass-card rounded-3xl p-4">
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
-                <div className="flex items-center gap-3 rounded-xl border border-[#2861FF]/14 bg-white/90 p-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#2861FF]/20 bg-[#EEF3FF] text-[#2861FF]">
+                <div className="flex items-center gap-3 rounded-2xl border border-white/85 bg-white/80 p-3 shadow-2xs">
+                  <span className="glass-orb flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#2861FF]/20 bg-[#EEF3FF] text-[#2861FF]">
                     <Crown className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
                     <span className="block font-display text-sm font-bold text-[#0B132B]">
                       Chief Reads on Start
                     </span>
-                    <span className="block font-mono text-[11px] text-[#475569]">
+                    <span className="block truncate font-mono text-[11px] text-[#334155]">
                       gemini-4-neon → Overview + Decisions
                     </span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 rounded-xl border border-[#C9A6FF]/70 bg-white/90 p-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#C9A6FF]/75 bg-[#F5F0FF] text-[#7C3AED]">
+                <div className="flex items-center gap-3 rounded-2xl border border-white/85 bg-white/80 p-3 shadow-2xs">
+                  <span className="glass-orb flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#C9A6FF]/75 bg-[#F5F0FF] text-[#7C3AED]">
                     <FileText className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
                     <span className="block font-display text-sm font-bold text-[#0B132B]">
                       Archivist Writes Async
                     </span>
-                    <span className="block font-mono text-[11px] text-[#475569]">
+                    <span className="block truncate font-mono text-[11px] text-[#334155]">
                       flash high / sol med → background sync
                     </span>
                   </div>
@@ -185,8 +185,8 @@ export function VaultSection() {
             </div>
 
             {/* Decision Status Chips */}
-            <div className="glass-card rounded-2xl p-4">
-              <span className="font-display text-xs font-bold uppercase tracking-wider text-[#64748B]">
+            <div className="glass-card rounded-3xl p-4">
+              <span className="font-display text-xs font-bold uppercase tracking-wider text-[#475569]">
                 Decision Status Tags
               </span>
               <div className="mt-3 flex flex-col gap-2">
@@ -195,13 +195,13 @@ export function VaultSection() {
                   return (
                     <div
                       key={status.label}
-                      className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 ${status.classes}`}
+                      className={`flex items-center justify-between gap-2 rounded-full border px-3.5 py-2 ${status.classes}`}
                     >
                       <span className="inline-flex items-center gap-2 text-xs font-bold">
                         <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                         <span>{status.label}</span>
                       </span>
-                      <span className="text-[11px] font-medium opacity-85">{status.note}</span>
+                      <span className="text-[11px] font-medium opacity-90">{status.note}</span>
                     </div>
                   );
                 })}
@@ -209,8 +209,8 @@ export function VaultSection() {
             </div>
 
             {/* Zero-Secrets Shield */}
-            <div className="flex items-center gap-3 rounded-2xl border border-[#10B981]/30 bg-[#ECFDF5] px-4 py-3.5">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#059669] shadow-xs">
+            <div className="flex items-center gap-3 rounded-3xl border border-[#10B981]/35 bg-[#ECFDF5]/90 px-4 py-3.5 shadow-sm backdrop-blur-md">
+              <span className="glass-orb flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#059669]">
                 <ShieldCheck className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>

@@ -149,7 +149,7 @@ export function SkillDocModal({ skill, onClose }: SkillDocModalProps) {
     <AnimatePresence>
       {skill ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
+          className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="skill-modal-title"
@@ -161,17 +161,17 @@ export function SkillDocModal({ skill, onClose }: SkillDocModalProps) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#0B132B]/35 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#0B132B]/32 backdrop-blur-md"
             aria-hidden="true"
           />
 
-          {/* Modal container */}
+          {/* Mobile frosted bottom sheet (<sm) / Desktop centered frosted modal (sm+) */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 8 }}
+            initial={{ opacity: 0, scale: 0.97, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97, y: 6 }}
-            transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-            className="glass-panel relative z-10 flex max-h-[88svh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl bg-white/95"
+            exit={{ opacity: 0, scale: 0.98, y: 16 }}
+            transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+            className="glass-sheet relative z-10 flex max-h-[90dvh] w-full max-w-4xl flex-col overflow-hidden rounded-t-[28px] sm:max-h-[88dvh] sm:rounded-[32px]"
           >
             {/* Top aurora hairline */}
             <div
@@ -179,20 +179,25 @@ export function SkillDocModal({ skill, onClose }: SkillDocModalProps) {
               aria-hidden="true"
             />
 
+            {/* Native sheet handle pill on mobile */}
+            <div className="flex justify-center bg-gradient-to-r from-[#E6FBFF]/65 via-white/90 to-[#F5F0FF]/60 pt-2.5 sm:hidden" aria-hidden="true">
+              <span className="h-1.5 w-11 rounded-full bg-[#2861FF]/20" />
+            </div>
+
             {/* Header */}
-            <div className="border-b border-[#2861FF]/12 bg-gradient-to-r from-[#E6FBFF]/65 via-white to-[#F5F0FF]/60 px-4 py-4 sm:px-6">
+            <div className="border-b border-[#2861FF]/12 bg-gradient-to-r from-[#E6FBFF]/65 via-white/90 to-[#F5F0FF]/60 px-4 py-3.5 sm:px-6 sm:py-4">
               <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-3">
+                <div className="flex min-w-0 items-center gap-3">
                   <span
-                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${tone.tileBg} ${tone.tileBorder}`}
+                    className={`glass-orb flex h-11 w-11 shrink-0 items-center justify-center rounded-full border ${tone.tileBg} ${tone.tileBorder}`}
                   >
                     <CategoryGlyph icon={categoryMeta.icon} className={`h-5 w-5 ${tone.tileIcon}`} />
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <h2
                         id="skill-modal-title"
-                        className="font-mono text-lg font-bold text-[#0B132B] sm:text-xl"
+                        className="truncate font-mono text-base font-bold text-[#0B132B] sm:text-xl"
                       >
                         {skill.slug}
                       </h2>
@@ -202,7 +207,7 @@ export function SkillDocModal({ skill, onClose }: SkillDocModalProps) {
                         {categoryMeta.label}
                       </span>
                     </div>
-                    <p className="mt-0.5 text-xs font-medium text-[#475569]">
+                    <p className="mt-0.5 text-xs font-medium text-[#334155]">
                       Full sanitized SKILL.md instruction file
                     </p>
                   </div>
@@ -213,15 +218,15 @@ export function SkillDocModal({ skill, onClose }: SkillDocModalProps) {
                   type="button"
                   onClick={onClose}
                   aria-label="Close skill viewer"
-                  className="btn-tactile inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#2861FF]/16 bg-white text-[#0B132B] hover:border-[#2861FF]/40"
+                  className="glass-pill btn-tactile inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#0B132B] hover:border-[#2861FF]/40"
                 >
                   <X className="h-5 w-5" aria-hidden="true" />
                 </button>
               </div>
 
-              {/* Install Path + Primary Actions */}
+              {/* Install Path + Primary Thumb-Friendly Actions */}
               <div className="mt-3.5 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex min-w-0 items-center gap-2 rounded-xl border border-[#2861FF]/14 bg-white/90 px-3 py-2">
+                <div className="flex min-w-0 items-center gap-2 rounded-full border border-white/85 bg-white/85 px-3.5 py-1.5 shadow-2xs">
                   <FolderOpen
                     className="h-4 w-4 shrink-0 text-[#2861FF]"
                     aria-hidden="true"
@@ -232,7 +237,7 @@ export function SkillDocModal({ skill, onClose }: SkillDocModalProps) {
                   <button
                     type="button"
                     onClick={handleCopyPath}
-                    className="ml-auto inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#EEF3FF] px-2 py-1 text-[11px] font-semibold text-[#2861FF] hover:bg-[#DCE7FF]"
+                    className="btn-tactile ml-auto inline-flex min-h-[30px] shrink-0 items-center gap-1 rounded-full bg-[#EEF3FF] px-2.5 py-1 text-[11px] font-semibold text-[#2861FF] hover:bg-[#DCE7FF]"
                   >
                     {pathCopyStatus === 'copied' ? (
                       <>
@@ -253,11 +258,11 @@ export function SkillDocModal({ skill, onClose }: SkillDocModalProps) {
                   </button>
                 </div>
 
-                <div className="flex shrink-0 items-center gap-2">
+                <div className="grid shrink-0 grid-cols-2 gap-2 sm:flex sm:items-center">
                   <button
                     type="button"
                     onClick={handleCopyMarkdown}
-                    className="btn-tactile inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#2861FF] px-3.5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[#1E52E6]"
+                    className="btn-tactile inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-[#2861FF] px-4 py-2 text-xs font-semibold text-white shadow-md shadow-[#2861FF]/25 hover:bg-[#1E52E6] sm:min-h-[40px]"
                   >
                     {docCopyStatus === 'copied' ? (
                       <>
@@ -280,7 +285,7 @@ export function SkillDocModal({ skill, onClose }: SkillDocModalProps) {
                   <button
                     type="button"
                     onClick={handleDownload}
-                    className="btn-tactile inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#2861FF]/20 bg-white px-3.5 py-2 text-xs font-semibold text-[#0B132B] hover:border-[#2861FF]/40"
+                    className="glass-pill btn-tactile inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-[#0B132B] hover:border-[#2861FF]/40 sm:min-h-[40px]"
                   >
                     <Download className="h-4 w-4 text-[#2861FF]" aria-hidden="true" />
                     <span>Download</span>
@@ -289,8 +294,8 @@ export function SkillDocModal({ skill, onClose }: SkillDocModalProps) {
               </div>
             </div>
 
-            {/* Rendered Markdown Body */}
-            <div className="arctic-scroll flex-1 overflow-y-auto px-4 py-5 sm:px-6">
+            {/* Rendered Markdown Body with safe-area bottom inset */}
+            <div className="arctic-scroll safe-bottom flex-1 overflow-y-auto px-4 pt-5 sm:px-6">
               <MarkdownView markdown={skill.markdown} />
             </div>
           </motion.div>
