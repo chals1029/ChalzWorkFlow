@@ -6,7 +6,7 @@ const FOOTER_LINKS = [
   { href: '#models', label: 'Models' },
   { href: '#pipeline', label: 'Pipeline' },
   { href: '#skills', label: `Skills (${FULL_SKILLS.length})` },
-  { href: '#vault', label: 'Vault' },
+  { href: '#vault', label: 'Memory' },
   { href: '#templates', label: 'Templates' },
 ];
 

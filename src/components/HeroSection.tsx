@@ -20,7 +20,7 @@ const HERO_STATS = [
   { icon: Layers, label: `${TOTAL_SUB_SEATS} Active Subs`, iconTone: 'text-[#7C3AED] dark:text-[#A78BFA]' },
   { icon: Sparkles, label: `${FULL_SKILLS.length} Real Skills`, iconTone: 'text-[#D97706] dark:text-[#FBBF24]' },
   { icon: CheckCircle2, label: '6 Delivery Gates', iconTone: 'text-[#059669] dark:text-[#34D399]' },
-  { icon: BookMarked, label: 'Async Vault', iconTone: 'text-[#0284C7] dark:text-[#38BDF8]' },
+  { icon: BookMarked, label: 'Graphify + Vault', iconTone: 'text-[#0284C7] dark:text-[#38BDF8]' },
 ];
 
 export function HeroSection() {

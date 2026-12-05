@@ -245,15 +245,15 @@ export const ARCHITECTURE_NODES: ArchNode[] = [
     id: 'archivist',
     stage: 'rail',
     role: 'Dedicated Archivist',
-    shortTag: '~/Vault Async Loop',
+    shortTag: 'Graphify × ~/Vault',
     model: 'gemini-3.8-flash high / gpt-6.2-sol med',
     harness: 'antigravity / codex',
     access: 'full-access · async background',
-    subBadge: 'Two-Way Obsidian Sync',
+    subBadge: 'Graphify + Obsidian Combo',
     tone: 'cyan',
     icon: 'book',
-    oneLiner: 'Chief reads Overview + Decisions on start; Archivist writes Lessons + Log async on Ship.',
-    handoffFrom: ['PASS → Ship (async write)'],
+    oneLiner: 'Chief reads Graphify report + Vault Overview on start; Archivist updates both async on Ship.',
+    handoffFrom: ['PASS → Ship (async sync)'],
     handoffTo: ['Chief (read on start)'],
   },
   {
@@ -346,8 +346,8 @@ export const ARCHITECTURE_SCENARIOS: ArchScenario[] = [
   },
   {
     id: 'vault',
-    label: 'Vault Sync',
-    summary: 'Two-way Obsidian loop: PASS → Ship writes Lessons + Log asynchronously; Chief reads Overview + Decisions on start.',
+    label: 'Memory Sync',
+    summary: 'Graphify × Obsidian combo: Chief reads GRAPH_REPORT.md + Vault on start; Archivist updates both async on Ship.',
     activeNodes: ['chief', 'gatekeeper', 'archivist'],
     activeEdges: ['pass-archivist', 'archivist-chief'],
     highlightVerdict: ['pass'],
@@ -508,14 +508,14 @@ export const MODEL_TASK_ASSIGNMENTS: ModelTaskAssignment[] = [
   },
   {
     id: 'vault-memory',
-    task: 'Obsidian Vault Memory',
+    task: 'Graphify + Obsidian Memory',
     role: 'Dedicated Archivist',
     harness: 'antigravity / codex',
     harnessFilter: ['antigravity', 'codex'],
     model: 'gemini-3.8-flash / gpt-6.2-sol',
     reasoning: 'high / medium',
     permission: 'async background',
-    guardrail: 'Zero secrets in Vault',
+    guardrail: 'Zero secrets in Vault or graph',
     tone: 'cyan',
     icon: 'book',
   },
@@ -785,11 +785,12 @@ export const STARTER_TEMPLATES: Record<
 - Mobile / native: \`mobile-native\`, \`apple-design\`, or \`animate-expo\`.
 - Video: \`hyperframes\` + \`media-use\`.
 
-## Obsidian Vault Memory (~/Vault)
-- Root: \`~/Vault/Home.md\` + \`~/Vault/Projects/<AppName>/\` (\`Overview.md\`, \`Decisions.md\`, \`Lessons.md\`, \`Session-Log.md\`).
-- Chief reads \`Overview.md\` + \`Decisions.md\` at chat start.
-- Archivist updates asynchronously on milestones or "save memory".
-- Never write API keys, tokens, passwords, or private paths into any note.
+## Graphify + Obsidian Vault Memory
+- **Graphify (Code Structure):** Local Tree-sitter AST graph at \`graphify-out/graph.json\` + \`graphify-out/GRAPH_REPORT.md\`. Query via \`graphify explain "<node>"\` and \`graphify path "A" "B"\` instead of blind directory scanning.
+- **Obsidian Vault (Persistent Memory):** \`~/Vault/Home.md\` + \`~/Vault/Projects/<AppName>/\` (\`Overview.md\`, \`Decisions.md\`, \`Lessons.md\`, \`Session-Log.md\`).
+- Chief reads \`GRAPH_REPORT.md\` + Vault \`Overview.md\` & \`Decisions.md\` at chat start.
+- Archivist refreshes graph notes and updates \`~/Vault\` asynchronously on milestones or "save memory".
+- Never write API keys, tokens, passwords, or private paths into any note or graph export.
 `,
   },
   agents: {
@@ -811,7 +812,7 @@ export const STARTER_TEMPLATES: Record<
 1. Run \`npm run build\` (\`tsc -b && vite build\`) and paste real output.
 2. Inspect desktop and mobile layouts visually; confirm zero overflow or broken contrast.
 3. Run Independent Release Gatekeeper (\`codex / gpt-6.2-sol\`, \`sandbox: read-only\`) before any public push or deploy.
-4. Dispatch Archivist to update \`~/Vault/Projects/<AppName>/\` asynchronously.
+4. Dispatch Archivist to update \`~/Vault/Projects/<AppName>/\` and refresh \`graphify-out/\` asynchronously.
 `,
   },
 };

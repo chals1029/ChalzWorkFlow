@@ -1100,12 +1100,12 @@ export function ArchitectureDiagram() {
                 >
                   <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-black/10 pt-2 dark:border-white/12">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F5F5F5] px-2.5 py-1 font-mono text-[10px] font-semibold text-[#0A0A0A] dark:bg-white/12 dark:text-white">
-                      <ArrowUpDown className="h-3 w-3 shrink-0" aria-hidden="true" />
-                      <span>Chief reads Overview + Decisions on start</span>
+                      <ArrowUpDown className="h-3 w-3 shrink-0 text-[#0284C7] dark:text-[#38BDF8]" aria-hidden="true" />
+                      <span>Chief reads Graphify + Vault on start</span>
                     </span>
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 font-mono text-[10px] font-semibold text-[#262626] dark:bg-white/8 dark:text-[#D4D4D4]">
-                      <BookMarked className="h-3 w-3 shrink-0" aria-hidden="true" />
-                      <span>Archivist writes ~/Vault Lessons + Log async on Ship</span>
+                      <BookMarked className="h-3 w-3 shrink-0 text-[#7C3AED] dark:text-[#A78BFA]" aria-hidden="true" />
+                      <span>Archivist syncs ~/Vault &amp; graphify-out/ async on Ship</span>
                     </span>
                   </div>
                 </BlueprintCard>

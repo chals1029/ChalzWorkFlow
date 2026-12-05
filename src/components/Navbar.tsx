@@ -9,7 +9,7 @@ const NAV_LINKS = [
   { href: '#models', label: 'Models' },
   { href: '#pipeline', label: 'Pipeline' },
   { href: '#skills', label: 'Skills', badge: String(FULL_SKILLS.length) },
-  { href: '#vault', label: 'Vault' },
+  { href: '#vault', label: 'Memory' },
 ];
 
 export function Navbar() {
