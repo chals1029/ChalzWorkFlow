@@ -78,7 +78,7 @@ export function PipelineSection() {
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 font-mono text-xs font-semibold text-[#0A0A0A] dark:text-white">
-              <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+              <SlidersHorizontal className="h-3.5 w-3.5 text-[#0284C7] dark:text-[#38BDF8]" aria-hidden="true" />
               <span>6-Gate Delivery Flow</span>
             </span>
             <h2 className="mt-2.5 font-display text-3xl font-bold tracking-tight text-[#0A0A0A] dark:text-white sm:text-4xl">
@@ -124,7 +124,7 @@ export function PipelineSection() {
         {/* Active Sizing Strip */}
         <div className="glass-card mt-5 flex flex-wrap items-center gap-2 rounded-2xl px-4 py-3">
           <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#0A0A0A] dark:text-white">
-            <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+            <Clock className="h-3.5 w-3.5 text-[#D97706] dark:text-[#FBBF24]" aria-hidden="true" />
             <span>
               {activeSizing.label} ({activeSizing.eta})
             </span>
@@ -136,7 +136,7 @@ export function PipelineSection() {
                 key={check}
                 className="inline-flex items-center gap-1 rounded-full border border-black/14 bg-white/85 px-2.5 py-0.5 text-xs font-semibold text-[#0A0A0A] dark:border-white/20 dark:bg-white/10 dark:text-[#FAFAFA]"
               >
-                <Check className="h-3 w-3" aria-hidden="true" />
+                <Check className="h-3 w-3 text-[#059669] dark:text-[#34D399]" aria-hidden="true" />
                 <span>{check}</span>
               </span>
             ))}

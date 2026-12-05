@@ -78,7 +78,7 @@ export function VaultSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div>
           <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 font-mono text-xs font-semibold text-[#0A0A0A] dark:text-white">
-            <BookMarked className="h-3.5 w-3.5" aria-hidden="true" />
+            <BookMarked className="h-3.5 w-3.5 text-[#0284C7] dark:text-[#38BDF8]" aria-hidden="true" />
             <span>Obsidian Vault Memory</span>
           </span>
           <h2 className="mt-2.5 font-display text-3xl font-bold tracking-tight text-[#0A0A0A] dark:text-white sm:text-4xl">
@@ -95,7 +95,7 @@ export function VaultSection() {
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/10 pb-3.5 dark:border-white/12">
               <div className="flex items-center gap-2.5">
                 <span className="glass-orb flex h-10 w-10 items-center justify-center rounded-full border border-black/12 bg-white text-[#0A0A0A] dark:border-white/24 dark:bg-white/14 dark:text-white">
-                  <Folder className="h-4.5 w-4.5" aria-hidden="true" />
+                  <Folder className="h-4.5 w-4.5 text-[#D97706] dark:text-[#FBBF24]" aria-hidden="true" />
                 </span>
                 <span className="font-mono text-sm font-bold text-[#0A0A0A] dark:text-white">
                   ~/Vault/
@@ -110,7 +110,7 @@ export function VaultSection() {
               {/* Root Home.md */}
               <div className="flex items-center justify-between gap-2 rounded-2xl border border-black/10 bg-white/85 px-3.5 py-2.5 shadow-2xs dark:border-white/14 dark:bg-white/7">
                 <div className="flex items-center gap-2.5">
-                  <Home className="h-4 w-4 text-[#0A0A0A] dark:text-white" aria-hidden="true" />
+                  <Home className="h-4 w-4 text-[#0284C7] dark:text-[#38BDF8]" aria-hidden="true" />
                   <span className="font-mono text-xs font-bold text-[#0A0A0A] dark:text-white">
                     Home.md
                   </span>
@@ -123,7 +123,7 @@ export function VaultSection() {
               {/* Projects/<AppName>/ Branch */}
               <div className="rounded-3xl border border-black/10 bg-white/60 p-3.5 backdrop-blur-sm dark:border-white/14 dark:bg-white/[0.04]">
                 <div className="flex items-center gap-2">
-                  <Folder className="h-4 w-4 text-[#0A0A0A] dark:text-white" aria-hidden="true" />
+                  <Folder className="h-4 w-4 text-[#D97706] dark:text-[#FBBF24]" aria-hidden="true" />
                   <span className="font-mono text-xs font-bold text-[#0A0A0A] dark:text-white">
                     Projects/&lt;AppName&gt;/
                   </span>
@@ -138,7 +138,7 @@ export function VaultSection() {
                         className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-black/10 bg-white/90 px-3 py-2 shadow-2xs dark:border-white/14 dark:bg-white/8"
                       >
                         <div className="flex items-center gap-2">
-                          <Icon className="h-4 w-4 text-[#0A0A0A] dark:text-white" aria-hidden="true" />
+                          <Icon className="h-4 w-4 text-[#0284C7] dark:text-[#38BDF8]" aria-hidden="true" />
                           <span className="font-mono text-xs font-semibold text-[#0A0A0A] dark:text-white">
                             {file.name}
                           </span>
@@ -163,7 +163,7 @@ export function VaultSection() {
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
                 <div className="flex items-center gap-3 rounded-2xl border border-black/10 bg-white/85 p-3 shadow-2xs dark:border-white/14 dark:bg-white/7">
                   <span className="glass-orb flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/14 bg-white text-[#0A0A0A] dark:border-white/24 dark:bg-white/14 dark:text-white">
-                    <Crown className="h-5 w-5" aria-hidden="true" />
+                    <Crown className="h-5 w-5 text-[#D97706] dark:text-[#FBBF24]" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
                     <span className="block font-display text-sm font-bold text-[#0A0A0A] dark:text-white">
@@ -177,7 +177,7 @@ export function VaultSection() {
 
                 <div className="flex items-center gap-3 rounded-2xl border border-black/10 bg-white/85 p-3 shadow-2xs dark:border-white/14 dark:bg-white/7">
                   <span className="glass-orb flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/14 bg-[#F5F5F5] text-[#0A0A0A] dark:border-white/22 dark:bg-white/12 dark:text-white">
-                    <FileText className="h-5 w-5" aria-hidden="true" />
+                    <FileText className="h-5 w-5 text-[#7C3AED] dark:text-[#A78BFA]" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
                     <span className="block font-display text-sm font-bold text-[#0A0A0A] dark:text-white">
@@ -218,7 +218,7 @@ export function VaultSection() {
             {/* Zero-Secrets Shield */}
             <div className="glass-card flex items-center gap-3 rounded-3xl px-4 py-3.5">
               <span className="glass-orb flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0A0A0A] text-white dark:bg-white dark:text-[#050505]">
-                <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+                <ShieldCheck className="h-5 w-5 text-[#059669] dark:text-[#34D399]" aria-hidden="true" />
               </span>
               <div>
                 <span className="block font-display text-sm font-bold text-[#0A0A0A] dark:text-white">

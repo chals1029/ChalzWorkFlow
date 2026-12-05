@@ -16,11 +16,11 @@ import { ZeronLogo } from './BrandIcons';
 const TOTAL_SUB_SEATS = SUBSCRIPTIONS.reduce((sum, s) => sum + s.seats, 0);
 
 const HERO_STATS = [
-  { icon: Cpu, label: '7 Agent Tiers' },
-  { icon: Layers, label: `${TOTAL_SUB_SEATS} Active Subs` },
-  { icon: Sparkles, label: `${FULL_SKILLS.length} Real Skills` },
-  { icon: CheckCircle2, label: '6 Delivery Gates' },
-  { icon: BookMarked, label: 'Async Vault' },
+  { icon: Cpu, label: '7 Agent Tiers', iconTone: 'text-[#2563EB] dark:text-[#60A5FA]' },
+  { icon: Layers, label: `${TOTAL_SUB_SEATS} Active Subs`, iconTone: 'text-[#7C3AED] dark:text-[#A78BFA]' },
+  { icon: Sparkles, label: `${FULL_SKILLS.length} Real Skills`, iconTone: 'text-[#D97706] dark:text-[#FBBF24]' },
+  { icon: CheckCircle2, label: '6 Delivery Gates', iconTone: 'text-[#059669] dark:text-[#34D399]' },
+  { icon: BookMarked, label: 'Async Vault', iconTone: 'text-[#0284C7] dark:text-[#38BDF8]' },
 ];
 
 export function HeroSection() {
@@ -46,12 +46,12 @@ export function HeroSection() {
               <span>ADE · Zeron</span>
             </span>
 
-            {HERO_STATS.map(({ icon: Icon, label }) => (
+            {HERO_STATS.map(({ icon: Icon, label, iconTone }) => (
               <span
                 key={label}
                 className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-[#0A0A0A] dark:text-[#FAFAFA]"
               >
-                <Icon className="h-3.5 w-3.5 text-[#262626] dark:text-[#D4D4D4]" aria-hidden="true" />
+                <Icon className={`h-3.5 w-3.5 ${iconTone}`} aria-hidden="true" />
                 <span>{label}</span>
               </span>
             ))}
@@ -92,7 +92,7 @@ export function HeroSection() {
               href="#templates"
               className="glass-pill btn-tactile inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold text-[#0A0A0A] hover:border-black/30 dark:text-white dark:hover:border-white/45"
             >
-              <FileCode2 className="h-4 w-4 text-[#0A0A0A] dark:text-white" aria-hidden="true" />
+              <FileCode2 className="h-4 w-4 text-[#0284C7] dark:text-[#38BDF8]" aria-hidden="true" />
               <span>Copy Starter Rules</span>
             </a>
           </motion.div>

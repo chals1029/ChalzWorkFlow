@@ -17,7 +17,7 @@ export const TONE_STYLES: Record<AccentTone, ToneStyle> = {
   cobalt: {
     tileBg: 'bg-white dark:bg-white/14',
     tileBorder: 'border-black/12 dark:border-white/25',
-    tileIcon: 'text-[#0A0A0A] dark:text-white',
+    tileIcon: 'text-[#2563EB] dark:text-[#60A5FA]',
     pillBg: 'bg-[#F5F5F5] dark:bg-white/12',
     pillBorder: 'border-black/14 dark:border-white/22',
     pillText: 'text-[#0A0A0A] dark:text-[#FAFAFA]',
@@ -27,7 +27,7 @@ export const TONE_STYLES: Record<AccentTone, ToneStyle> = {
   cyan: {
     tileBg: 'bg-[#F5F5F5] dark:bg-white/12',
     tileBorder: 'border-black/12 dark:border-white/22',
-    tileIcon: 'text-[#181818] dark:text-[#F5F5F5]',
+    tileIcon: 'text-[#0284C7] dark:text-[#38BDF8]',
     pillBg: 'bg-[#F5F5F5] dark:bg-white/10',
     pillBorder: 'border-black/12 dark:border-white/20',
     pillText: 'text-[#181818] dark:text-[#E5E5E5]',
@@ -37,7 +37,7 @@ export const TONE_STYLES: Record<AccentTone, ToneStyle> = {
   violet: {
     tileBg: 'bg-[#F5F5F5] dark:bg-white/12',
     tileBorder: 'border-black/14 dark:border-white/24',
-    tileIcon: 'text-[#0A0A0A] dark:text-white',
+    tileIcon: 'text-[#7C3AED] dark:text-[#A78BFA]',
     pillBg: 'bg-[#F0F0F0] dark:bg-white/10',
     pillBorder: 'border-black/14 dark:border-white/20',
     pillText: 'text-[#181818] dark:text-[#E5E5E5]',
@@ -47,7 +47,7 @@ export const TONE_STYLES: Record<AccentTone, ToneStyle> = {
   emerald: {
     tileBg: 'bg-white dark:bg-white/14',
     tileBorder: 'border-black/14 dark:border-white/26',
-    tileIcon: 'text-[#0A0A0A] dark:text-white',
+    tileIcon: 'text-[#059669] dark:text-[#34D399]',
     pillBg: 'bg-white dark:bg-white/12',
     pillBorder: 'border-black/16 dark:border-white/24',
     pillText: 'text-[#0A0A0A] dark:text-[#FAFAFA]',
@@ -57,7 +57,7 @@ export const TONE_STYLES: Record<AccentTone, ToneStyle> = {
   amber: {
     tileBg: 'bg-[#F5F5F5] dark:bg-white/10',
     tileBorder: 'border-black/14 dark:border-white/22',
-    tileIcon: 'text-[#262626] dark:text-[#E5E5E5]',
+    tileIcon: 'text-[#D97706] dark:text-[#FBBF24]',
     pillBg: 'bg-[#F5F5F5] dark:bg-white/10',
     pillBorder: 'border-black/14 dark:border-white/20',
     pillText: 'text-[#262626] dark:text-[#D4D4D4]',
@@ -67,7 +67,7 @@ export const TONE_STYLES: Record<AccentTone, ToneStyle> = {
   slate: {
     tileBg: 'bg-[#F5F5F5] dark:bg-white/10',
     tileBorder: 'border-black/12 dark:border-white/20',
-    tileIcon: 'text-[#262626] dark:text-[#E5E5E5]',
+    tileIcon: 'text-[#4F46E5] dark:text-[#818CF8]',
     pillBg: 'bg-[#F5F5F5] dark:bg-white/10',
     pillBorder: 'border-black/12 dark:border-white/20',
     pillText: 'text-[#262626] dark:text-[#E5E5E5]',

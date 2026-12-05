@@ -102,11 +102,11 @@ export function ModelsSection() {
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 font-mono text-xs font-semibold text-[#0A0A0A] dark:text-white">
-                <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
+                <Cpu className="h-3.5 w-3.5 text-[#2563EB] dark:text-[#60A5FA]" aria-hidden="true" />
                 <span>Model Matrix</span>
               </span>
               <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-xs font-semibold text-[#525252] dark:text-[#D4D4D4]">
-                <Layers className="h-3.5 w-3.5 text-[#0A0A0A] dark:text-white" aria-hidden="true" />
+                <Layers className="h-3.5 w-3.5 text-[#7C3AED] dark:text-[#A78BFA]" aria-hidden="true" />
                 <span>4× Gemini · 1× GPT · 1× Cursor</span>
               </span>
             </div>
