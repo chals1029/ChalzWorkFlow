@@ -162,14 +162,14 @@ function BlueprintCard({
         dashedStandby ? 'border border-dashed' : 'border',
         featured
           ? selected
-            ? 'border-[#09090B] ring-2 ring-black/25 dark:border-white/75 dark:ring-white/35'
+            ? 'border-[#0A0A0A] ring-2 ring-black/25 dark:border-white/75 dark:ring-white/35'
             : 'border-black/35 dark:border-white/40'
           : dashedStandby
             ? selected
-              ? 'border-[#09090B] ring-2 ring-black/20 dark:border-white/65 dark:ring-white/30'
+              ? 'border-[#0A0A0A] ring-2 ring-black/20 dark:border-white/65 dark:ring-white/30'
               : 'border-black/28 dark:border-white/28'
             : selected
-              ? 'border-[#09090B] ring-2 ring-black/22 dark:border-white/70 dark:ring-white/35'
+              ? 'border-[#0A0A0A] ring-2 ring-black/22 dark:border-white/70 dark:ring-white/35'
               : 'border-white/85 dark:border-white/18',
         dimmed ? 'opacity-35' : 'opacity-100',
       ].join(' ')}
@@ -183,31 +183,31 @@ function BlueprintCard({
 
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-1.5">
-            <span className="truncate font-display text-[13px] font-bold leading-tight text-[#09090B] dark:text-[#FAFAFA]">
+            <span className="truncate font-display text-[13px] font-bold leading-tight text-[#0A0A0A] dark:text-[#FAFAFA]">
               {node.role}
             </span>
             {featured ? (
-              <span className="shrink-0 rounded-full bg-[#09090B] px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wide text-white dark:bg-white dark:text-[#050506]">
+              <span className="shrink-0 rounded-full bg-[#0A0A0A] px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wide text-white dark:bg-white dark:text-[#050505]">
                 Hub
               </span>
             ) : inlineDetails ? (
               <ChevronDown
                 className={[
-                  'h-4 w-4 shrink-0 text-[#52525B] transition-transform duration-150 dark:text-[#A1A1AA]',
-                  selected ? 'rotate-180 text-[#09090B] dark:text-white' : '',
+                  'h-4 w-4 shrink-0 text-[#525252] transition-transform duration-150 dark:text-[#A3A3A3]',
+                  selected ? 'rotate-180 text-[#0A0A0A] dark:text-white' : '',
                 ].join(' ')}
                 aria-hidden="true"
               />
             ) : (
               <span
                 className={`h-2 w-2 shrink-0 rounded-full ${
-                  selected ? 'bg-[#09090B] dark:bg-white' : tone.dot
+                  selected ? 'bg-[#0A0A0A] dark:bg-white' : tone.dot
                 }`}
                 aria-hidden="true"
               />
             )}
           </div>
-          <p className="mt-0.5 truncate font-mono text-[10.5px] font-medium text-[#52525B] dark:text-[#D4D4D8]">
+          <p className="mt-0.5 truncate font-mono text-[10.5px] font-medium text-[#525252] dark:text-[#D4D4D4]">
             {node.model}
           </p>
         </div>
@@ -224,35 +224,35 @@ function BlueprintCard({
             >
               {node.harness} · {node.model}
             </span>
-            <span className="rounded-full border border-black/14 bg-white/90 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#09090B] dark:border-white/18 dark:bg-white/10 dark:text-[#FAFAFA]">
+            <span className="rounded-full border border-black/14 bg-white/90 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#0A0A0A] dark:border-white/18 dark:bg-white/10 dark:text-[#FAFAFA]">
               {node.access}
             </span>
           </div>
 
-          <p className="text-xs font-medium leading-relaxed text-[#27272A] dark:text-[#D4D4D8]">
+          <p className="text-xs font-medium leading-relaxed text-[#262626] dark:text-[#D4D4D4]">
             {node.oneLiner}
           </p>
 
           <div className="flex flex-wrap items-center gap-1.5 text-[10.5px]">
-            <span className="font-mono font-bold uppercase text-[#52525B] dark:text-[#A1A1AA]">
+            <span className="font-mono font-bold uppercase text-[#525252] dark:text-[#A3A3A3]">
               From:
             </span>
             {node.handoffFrom.map((src) => (
               <span
                 key={src}
-                className="rounded-full border border-black/14 bg-white/90 px-2 py-0.5 font-mono font-semibold text-[#27272A] dark:border-white/16 dark:bg-white/10 dark:text-[#E4E4E7]"
+                className="rounded-full border border-black/14 bg-white/90 px-2 py-0.5 font-mono font-semibold text-[#262626] dark:border-white/16 dark:bg-white/10 dark:text-[#E5E5E5]"
               >
                 {src}
               </span>
             ))}
-            <ArrowRight className="h-3 w-3 text-[#09090B] dark:text-white" aria-hidden="true" />
-            <span className="font-mono font-bold uppercase text-[#52525B] dark:text-[#A1A1AA]">
+            <ArrowRight className="h-3 w-3 text-[#0A0A0A] dark:text-white" aria-hidden="true" />
+            <span className="font-mono font-bold uppercase text-[#525252] dark:text-[#A3A3A3]">
               To:
             </span>
             {node.handoffTo.map((dst) => (
               <span
                 key={dst}
-                className="rounded-full border border-black/18 bg-[#09090B] px-2 py-0.5 font-mono font-semibold text-white dark:border-white/25 dark:bg-white/16 dark:text-white"
+                className="rounded-full border border-black/18 bg-[#0A0A0A] px-2 py-0.5 font-mono font-semibold text-white dark:border-white/25 dark:bg-white/16 dark:text-white"
               >
                 {dst}
               </span>
@@ -619,17 +619,17 @@ export function ArchitectureDiagram() {
               <span className="inline-flex items-center gap-2">
                 <span className="relative flex h-2.5 w-2.5">
                   {!paused ? (
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#09090B]/45 dark:bg-white/55" />
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#0A0A0A]/45 dark:bg-white/55" />
                   ) : null}
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#09090B] dark:bg-white" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#0A0A0A] dark:bg-white" />
                 </span>
-                <span className="font-display text-sm font-bold text-[#09090B] dark:text-[#FAFAFA]">
+                <span className="font-display text-sm font-bold text-[#0A0A0A] dark:text-[#FAFAFA]">
                   System Blueprint
                 </span>
               </span>
 
-              <span className="glass-pill inline-flex items-center gap-1.5 rounded-full py-0.5 pr-2.5 pl-1 font-mono text-[10.5px] font-semibold text-[#09090B] dark:text-white">
-                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#09090B] text-white dark:bg-white dark:text-[#050506]">
+              <span className="glass-pill inline-flex items-center gap-1.5 rounded-full py-0.5 pr-2.5 pl-1 font-mono text-[10.5px] font-semibold text-[#0A0A0A] dark:text-white">
+                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#0A0A0A] text-white dark:bg-white dark:text-[#050505]">
                   <ZeronLogo className="h-2.5 w-2.5" />
                 </span>
                 <span>Zeron ADE</span>
@@ -640,7 +640,7 @@ export function ArchitectureDiagram() {
               type="button"
               onClick={() => setPaused((p) => !p)}
               aria-pressed={paused}
-              className="glass-pill btn-tactile inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-[#09090B] dark:text-white lg:hidden"
+              className="glass-pill btn-tactile inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-[#0A0A0A] dark:text-white lg:hidden"
             >
               {paused ? (
                 <>
@@ -681,8 +681,8 @@ export function ArchitectureDiagram() {
                   className={[
                     'snap-item shrink-0 whitespace-nowrap min-h-[36px] rounded-full border px-3.5 py-1 text-xs font-semibold transition-colors duration-150',
                     active
-                      ? 'border-[#09090B] bg-[#09090B] text-white shadow-sm dark:border-white dark:bg-white dark:text-[#050506]'
-                      : 'border-black/12 bg-white/75 text-[#27272A] hover:border-black/30 hover:bg-white hover:text-[#09090B] dark:border-white/18 dark:bg-white/8 dark:text-[#D4D4D8] dark:hover:border-white/40 dark:hover:bg-white/14 dark:hover:text-white',
+                      ? 'border-[#0A0A0A] bg-[#0A0A0A] text-white shadow-sm dark:border-white dark:bg-white dark:text-[#050505]'
+                      : 'border-black/12 bg-white/75 text-[#262626] hover:border-black/30 hover:bg-white hover:text-[#0A0A0A] dark:border-white/18 dark:bg-white/8 dark:text-[#D4D4D4] dark:hover:border-white/40 dark:hover:bg-white/14 dark:hover:text-white',
                   ].join(' ')}
                 >
                   {scenario.label}
@@ -694,14 +694,14 @@ export function ArchitectureDiagram() {
 
         {/* Desktop Pause/Play + Hint */}
         <div className="hidden items-center justify-end gap-2.5 lg:flex">
-          <span className="hidden text-xs font-medium text-[#52525B] dark:text-[#A1A1AA] xl:inline">
+          <span className="hidden text-xs font-medium text-[#525252] dark:text-[#A3A3A3] xl:inline">
             Click any node to inspect
           </span>
           <button
             type="button"
             onClick={() => setPaused((p) => !p)}
             aria-pressed={paused}
-            className="glass-pill btn-tactile inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#09090B] hover:border-black/30 dark:text-white dark:hover:border-white/45"
+            className="glass-pill btn-tactile inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#0A0A0A] hover:border-black/30 dark:text-white dark:hover:border-white/45"
           >
             {paused ? (
               <>
@@ -725,10 +725,10 @@ export function ArchitectureDiagram() {
         aria-labelledby={`scenario-tab-${scenarioId}`}
       >
         {/* Active Scenario Micro-Banner */}
-        <div className="mb-4 flex items-center gap-2 rounded-2xl border border-black/10 bg-white/70 px-3.5 py-2 text-xs font-medium text-[#27272A] backdrop-blur-md dark:border-white/14 dark:bg-white/6 dark:text-[#E4E4E7]">
-          <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#09090B] dark:text-white" aria-hidden="true" />
+        <div className="mb-4 flex items-center gap-2 rounded-2xl border border-black/10 bg-white/70 px-3.5 py-2 text-xs font-medium text-[#262626] backdrop-blur-md dark:border-white/14 dark:bg-white/6 dark:text-[#E5E5E5]">
+          <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#0A0A0A] dark:text-white" aria-hidden="true" />
           <span>
-            <strong className="font-semibold text-[#09090B] dark:text-white">
+            <strong className="font-semibold text-[#0A0A0A] dark:text-white">
               {activeScenario.label}:
             </strong>{' '}
             {activeScenario.summary}
@@ -762,7 +762,7 @@ export function ArchitectureDiagram() {
                 >
                   <path
                     d="M 0 1.2 L 8.5 5 L 0 8.8 z"
-                    fill={isDark ? '#FFFFFF' : '#09090B'}
+                    fill={isDark ? '#FFFFFF' : '#0A0A0A'}
                   />
                 </marker>
                 <marker
@@ -776,7 +776,7 @@ export function ArchitectureDiagram() {
                 >
                   <path
                     d="M 0 1.2 L 8.5 5 L 0 8.8 z"
-                    fill={isDark ? '#D4D4D8' : '#3F3F46'}
+                    fill={isDark ? '#D4D4D4' : '#404040'}
                   />
                 </marker>
                 <marker
@@ -790,7 +790,7 @@ export function ArchitectureDiagram() {
                 >
                   <path
                     d="M 0 1.2 L 8.5 5 L 0 8.8 z"
-                    fill={isDark ? '#E4E4E7' : '#27272A'}
+                    fill={isDark ? '#E5E5E5' : '#262626'}
                   />
                 </marker>
               </defs>
@@ -802,15 +802,15 @@ export function ArchitectureDiagram() {
                     ? 'rgba(255, 255, 255, 0.30)'
                     : 'rgba(255, 255, 255, 0.22)'
                   : edge.emphasis === 'primary'
-                    ? 'rgba(9, 9, 11, 0.26)'
-                    : 'rgba(9, 9, 11, 0.20)';
+                    ? 'rgba(10, 10, 10, 0.26)'
+                    : 'rgba(10, 10, 10, 0.20)';
                 const strokePulse = isDark
                   ? edge.emphasis === 'primary'
                     ? '#FFFFFF'
-                    : '#D4D4D8'
+                    : '#D4D4D4'
                   : edge.emphasis === 'primary'
-                    ? '#09090B'
-                    : '#3F3F46';
+                    ? '#0A0A0A'
+                    : '#404040';
                 const markerId =
                   edge.emphasis === 'primary'
                     ? 'url(#arrow-primary)'
@@ -818,7 +818,7 @@ export function ArchitectureDiagram() {
                       ? 'url(#arrow-secondary)'
                       : 'url(#arrow-dashed)';
                 const labelFill = isDark ? 'rgba(12, 12, 15, 0.94)' : 'rgba(255, 255, 255, 0.96)';
-                const labelText = isDark ? '#FAFAFA' : '#09090B';
+                const labelText = isDark ? '#FAFAFA' : '#0A0A0A';
                 const pulseClass = paused
                   ? 'flow-beam flow-beam-paused'
                   : edge.dashed
@@ -857,7 +857,7 @@ export function ArchitectureDiagram() {
                       cx={edge.start.x}
                       cy={edge.start.y}
                       r={isEdgeActive ? 3.2 : 2.2}
-                      fill={isDark ? '#050506' : '#FFFFFF'}
+                      fill={isDark ? '#050505' : '#FFFFFF'}
                       stroke={strokePulse}
                       strokeWidth="1.8"
                     />
@@ -900,10 +900,10 @@ export function ArchitectureDiagram() {
             {/* COL 1: 01 COMMAND */}
             <div className="flex min-w-0 flex-col">
               <div className="mb-3 flex items-center gap-1.5">
-                <span className="rounded-full bg-[#09090B] px-2 py-0.5 font-mono text-[10px] font-bold text-white dark:bg-white dark:text-[#050506]">
+                <span className="rounded-full bg-[#0A0A0A] px-2 py-0.5 font-mono text-[10px] font-bold text-white dark:bg-white dark:text-[#050505]">
                   01
                 </span>
-                <span className="font-mono text-[11px] font-bold tracking-wider text-[#27272A] uppercase dark:text-[#D4D4D8]">
+                <span className="font-mono text-[11px] font-bold tracking-wider text-[#262626] uppercase dark:text-[#D4D4D4]">
                   Command
                 </span>
               </div>
@@ -926,10 +926,10 @@ export function ArchitectureDiagram() {
                   setNodeRef={registerRef('chief')}
                 >
                   <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-black/10 pt-2 dark:border-white/12">
-                    <span className="rounded-full bg-[#09090B]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#09090B] dark:bg-white/16 dark:text-white">
+                    <span className="rounded-full bg-[#0A0A0A]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#0A0A0A] dark:bg-white/16 dark:text-white">
                       Dispatch Hub
                     </span>
-                    <span className="rounded-full bg-white/90 px-2 py-0.5 font-mono text-[10px] font-medium text-[#52525B] dark:bg-white/8 dark:text-[#D4D4D8]">
+                    <span className="rounded-full bg-white/90 px-2 py-0.5 font-mono text-[10px] font-medium text-[#525252] dark:bg-white/8 dark:text-[#D4D4D4]">
                       Codex never Chief
                     </span>
                   </div>
@@ -940,10 +940,10 @@ export function ArchitectureDiagram() {
             {/* COL 2: 02 PLAN & ROUTE */}
             <div className="flex min-w-0 flex-col">
               <div className="mb-3 flex items-center gap-1.5">
-                <span className="rounded-full bg-black/10 px-2 py-0.5 font-mono text-[10px] font-bold text-[#09090B] dark:bg-white/16 dark:text-white">
+                <span className="rounded-full bg-black/10 px-2 py-0.5 font-mono text-[10px] font-bold text-[#0A0A0A] dark:bg-white/16 dark:text-white">
                   02
                 </span>
-                <span className="font-mono text-[11px] font-bold tracking-wider text-[#27272A] uppercase dark:text-[#D4D4D8]">
+                <span className="font-mono text-[11px] font-bold tracking-wider text-[#262626] uppercase dark:text-[#D4D4D4]">
                   Plan &amp; Route
                 </span>
               </div>
@@ -956,9 +956,9 @@ export function ArchitectureDiagram() {
                   onSelect={setSelectedId}
                   setNodeRef={registerRef('ui-strategist')}
                 >
-                  <div className="mt-2.5 flex items-center gap-1.5 rounded-full border border-black/14 bg-[#F4F4F5] px-2.5 py-1 dark:border-white/20 dark:bg-white/10">
-                    <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#09090B] dark:text-white" aria-hidden="true" />
-                    <span className="truncate font-mono text-[10px] font-bold text-[#09090B] dark:text-[#FAFAFA]">
+                  <div className="mt-2.5 flex items-center gap-1.5 rounded-full border border-black/14 bg-[#F5F5F5] px-2.5 py-1 dark:border-white/20 dark:bg-white/10">
+                    <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#0A0A0A] dark:text-white" aria-hidden="true" />
+                    <span className="truncate font-mono text-[10px] font-bold text-[#0A0A0A] dark:text-[#FAFAFA]">
                       Owns Max 2 Skills Router
                     </span>
                   </div>
@@ -978,14 +978,14 @@ export function ArchitectureDiagram() {
             <div className="flex min-w-0 flex-col">
               <div className="mb-3 flex items-center justify-between gap-1.5">
                 <div className="flex items-center gap-1.5">
-                  <span className="rounded-full bg-black/10 px-2 py-0.5 font-mono text-[10px] font-bold text-[#09090B] dark:bg-white/16 dark:text-white">
+                  <span className="rounded-full bg-black/10 px-2 py-0.5 font-mono text-[10px] font-bold text-[#0A0A0A] dark:bg-white/16 dark:text-white">
                     03
                   </span>
-                  <span className="font-mono text-[11px] font-bold tracking-wider text-[#27272A] uppercase dark:text-[#D4D4D8]">
+                  <span className="font-mono text-[11px] font-bold tracking-wider text-[#262626] uppercase dark:text-[#D4D4D4]">
                     Build &amp; Verify
                   </span>
                 </div>
-                <span className="rounded-full border border-black/15 bg-white/85 px-2 py-0.5 font-mono text-[9.5px] font-semibold text-[#27272A] dark:border-white/22 dark:bg-white/10 dark:text-[#E4E4E7]">
+                <span className="rounded-full border border-black/15 bg-white/85 px-2 py-0.5 font-mono text-[9.5px] font-semibold text-[#262626] dark:border-white/22 dark:bg-white/10 dark:text-[#E5E5E5]">
                   access: full-access
                 </span>
               </div>
@@ -1022,14 +1022,14 @@ export function ArchitectureDiagram() {
             <div className="flex min-w-0 flex-col">
               <div className="mb-3 flex items-center justify-between gap-1.5">
                 <div className="flex items-center gap-1.5">
-                  <span className="rounded-full bg-[#09090B] px-2 py-0.5 font-mono text-[10px] font-bold text-white dark:bg-white dark:text-[#050506]">
+                  <span className="rounded-full bg-[#0A0A0A] px-2 py-0.5 font-mono text-[10px] font-bold text-white dark:bg-white dark:text-[#050505]">
                     04
                   </span>
-                  <span className="font-mono text-[11px] font-bold tracking-wider text-[#27272A] uppercase dark:text-[#D4D4D8]">
+                  <span className="font-mono text-[11px] font-bold tracking-wider text-[#262626] uppercase dark:text-[#D4D4D4]">
                     Gate &amp; Ship
                   </span>
                 </div>
-                <span className="rounded-full border border-black/18 bg-white/85 px-2 py-0.5 font-mono text-[9.5px] font-semibold text-[#09090B] dark:border-white/24 dark:bg-white/12 dark:text-white">
+                <span className="rounded-full border border-black/18 bg-white/85 px-2 py-0.5 font-mono text-[9.5px] font-semibold text-[#0A0A0A] dark:border-white/24 dark:bg-white/12 dark:text-white">
                   sandbox: read-only
                 </span>
               </div>
@@ -1042,9 +1042,9 @@ export function ArchitectureDiagram() {
                   onSelect={setSelectedId}
                   setNodeRef={registerRef('gatekeeper')}
                 >
-                  <div className="mt-2.5 flex items-center gap-1.5 rounded-full border border-black/14 bg-[#F4F4F5] px-2.5 py-1 dark:border-white/20 dark:bg-white/10">
-                    <Lock className="h-3 w-3 shrink-0 text-[#09090B] dark:text-white" aria-hidden="true" />
-                    <span className="truncate font-mono text-[9.5px] font-semibold text-[#27272A] dark:text-[#E4E4E7]">
+                  <div className="mt-2.5 flex items-center gap-1.5 rounded-full border border-black/14 bg-[#F5F5F5] px-2.5 py-1 dark:border-white/20 dark:bg-white/10">
+                    <Lock className="h-3 w-3 shrink-0 text-[#0A0A0A] dark:text-white" aria-hidden="true" />
+                    <span className="truncate font-mono text-[9.5px] font-semibold text-[#262626] dark:text-[#E5E5E5]">
                       Auth escalation: gpt-6.2-astra
                     </span>
                   </div>
@@ -1056,7 +1056,7 @@ export function ArchitectureDiagram() {
                     ref={registerRef('fail-pill')}
                     className={[
                       'flex items-center justify-center gap-1 rounded-full border border-dashed px-2 py-2 font-mono text-[10.5px] font-bold transition-opacity duration-200',
-                      'border-black/30 bg-white/90 text-[#27272A] dark:border-white/32 dark:bg-white/8 dark:text-[#D4D4D8]',
+                      'border-black/30 bg-white/90 text-[#262626] dark:border-white/32 dark:bg-white/8 dark:text-[#D4D4D4]',
                       failHighlighted ? 'opacity-100 shadow-xs' : 'opacity-35',
                     ].join(' ')}
                   >
@@ -1068,7 +1068,7 @@ export function ArchitectureDiagram() {
                     ref={registerRef('pass-pill')}
                     className={[
                       'flex items-center justify-center gap-1 rounded-full border px-2 py-2 font-mono text-[10.5px] font-bold transition-opacity duration-200',
-                      'border-[#09090B] bg-[#09090B] text-white dark:border-white dark:bg-white dark:text-[#050506]',
+                      'border-[#0A0A0A] bg-[#0A0A0A] text-white dark:border-white dark:bg-white dark:text-[#050505]',
                       passHighlighted ? 'opacity-100 shadow-xs' : 'opacity-35',
                     ].join(' ')}
                   >
@@ -1083,7 +1083,7 @@ export function ArchitectureDiagram() {
           {/* BOTTOM HORIZONTAL RAIL: ASYNC MEMORY & SAFETY RAILS */}
           <div className="relative z-10 mt-14 border-t border-dashed border-black/20 pt-5 dark:border-white/18">
             <div className="pointer-events-none absolute -top-3 left-56">
-              <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 font-mono text-[10px] font-bold tracking-wider text-[#27272A] uppercase dark:text-[#D4D4D8]">
+              <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 font-mono text-[10px] font-bold tracking-wider text-[#262626] uppercase dark:text-[#D4D4D4]">
                 Async Memory &amp; Safety Rails
               </span>
             </div>
@@ -1099,11 +1099,11 @@ export function ArchitectureDiagram() {
                   setNodeRef={registerRef('archivist')}
                 >
                   <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-black/10 pt-2 dark:border-white/12">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F4F4F5] px-2.5 py-1 font-mono text-[10px] font-semibold text-[#09090B] dark:bg-white/12 dark:text-white">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F5F5F5] px-2.5 py-1 font-mono text-[10px] font-semibold text-[#0A0A0A] dark:bg-white/12 dark:text-white">
                       <ArrowUpDown className="h-3 w-3 shrink-0" aria-hidden="true" />
                       <span>Chief reads Overview + Decisions on start</span>
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 font-mono text-[10px] font-semibold text-[#27272A] dark:bg-white/8 dark:text-[#D4D4D8]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 font-mono text-[10px] font-semibold text-[#262626] dark:bg-white/8 dark:text-[#D4D4D4]">
                       <BookMarked className="h-3 w-3 shrink-0" aria-hidden="true" />
                       <span>Archivist writes ~/Vault Lessons + Log async on Ship</span>
                     </span>
@@ -1122,10 +1122,10 @@ export function ArchitectureDiagram() {
                   setNodeRef={registerRef('fallback')}
                 >
                   <div className="mt-2.5 flex items-center justify-between gap-1.5 border-t border-dashed border-black/18 pt-2 dark:border-white/20">
-                    <span className="font-mono text-[10px] font-semibold text-[#52525B] dark:text-[#D4D4D8]">
+                    <span className="font-mono text-[10px] font-semibold text-[#525252] dark:text-[#D4D4D4]">
                       Quota / outage backup only
                     </span>
-                    <span className="rounded-full bg-[#F4F4F5] px-2 py-0.5 font-mono text-[9.5px] font-bold text-[#09090B] dark:bg-white/14 dark:text-white">
+                    <span className="rounded-full bg-[#F5F5F5] px-2 py-0.5 font-mono text-[9.5px] font-bold text-[#0A0A0A] dark:bg-white/14 dark:text-white">
                       Fast off
                     </span>
                   </div>
@@ -1137,17 +1137,17 @@ export function ArchitectureDiagram() {
 
         {/* MOBILE / TABLET (<lg): Compact, Breathable 4-Stage Flow with Inline Tap-to-Expand Inspector */}
         <div className="mono-blueprint-grid space-y-3 rounded-3xl border border-black/10 p-3 dark:border-white/16 sm:p-4 lg:hidden">
-          <p className="px-1 font-mono text-[10.5px] font-semibold text-[#52525B] dark:text-[#A1A1AA]">
+          <p className="px-1 font-mono text-[10.5px] font-semibold text-[#525252] dark:text-[#A3A3A3]">
             Tap any agent card to inspect model, permissions &amp; handoffs inline
           </p>
 
           {/* Stage 01: Command */}
           <div className="space-y-2">
             <div className="flex items-center gap-2 px-1">
-              <span className="rounded-full bg-[#09090B] px-2 py-0.5 font-mono text-[10px] font-bold text-white dark:bg-white dark:text-[#050506]">
+              <span className="rounded-full bg-[#0A0A0A] px-2 py-0.5 font-mono text-[10px] font-bold text-white dark:bg-white dark:text-[#050505]">
                 01
               </span>
-              <span className="font-mono text-[11px] font-bold tracking-wider text-[#27272A] uppercase dark:text-[#D4D4D8]">
+              <span className="font-mono text-[11px] font-bold tracking-wider text-[#262626] uppercase dark:text-[#D4D4D4]">
                 Command
               </span>
             </div>
@@ -1159,7 +1159,7 @@ export function ArchitectureDiagram() {
               onSelect={setSelectedId}
             />
             <div className="flex justify-center" aria-hidden="true">
-              <ArrowDown className="h-4 w-4 text-[#09090B] dark:text-white" />
+              <ArrowDown className="h-4 w-4 text-[#0A0A0A] dark:text-white" />
             </div>
             <BlueprintCard
               node={nodeMap.chief}
@@ -1172,16 +1172,16 @@ export function ArchitectureDiagram() {
           </div>
 
           <div className="flex justify-center" aria-hidden="true">
-            <ArrowDown className="h-4 w-4 text-[#52525B] dark:text-[#A1A1AA]" />
+            <ArrowDown className="h-4 w-4 text-[#525252] dark:text-[#A3A3A3]" />
           </div>
 
           {/* Stage 02: Plan & Route */}
           <div className="space-y-2">
             <div className="flex items-center gap-2 px-1">
-              <span className="rounded-full bg-black/10 px-2 py-0.5 font-mono text-[10px] font-bold text-[#09090B] dark:bg-white/16 dark:text-white">
+              <span className="rounded-full bg-black/10 px-2 py-0.5 font-mono text-[10px] font-bold text-[#0A0A0A] dark:bg-white/16 dark:text-white">
                 02
               </span>
-              <span className="font-mono text-[11px] font-bold tracking-wider text-[#27272A] uppercase dark:text-[#D4D4D8]">
+              <span className="font-mono text-[11px] font-bold tracking-wider text-[#262626] uppercase dark:text-[#D4D4D4]">
                 Plan &amp; Route
               </span>
             </div>
@@ -1193,9 +1193,9 @@ export function ArchitectureDiagram() {
                 inlineDetails
                 onSelect={setSelectedId}
               >
-                <div className="mt-2 flex items-center gap-1.5 rounded-full border border-black/14 bg-[#F4F4F5] px-2.5 py-1 dark:border-white/20 dark:bg-white/10">
-                  <Sparkles className="h-3 w-3 shrink-0 text-[#09090B] dark:text-white" aria-hidden="true" />
-                  <span className="truncate font-mono text-[10px] font-bold text-[#09090B] dark:text-white">
+                <div className="mt-2 flex items-center gap-1.5 rounded-full border border-black/14 bg-[#F5F5F5] px-2.5 py-1 dark:border-white/20 dark:bg-white/10">
+                  <Sparkles className="h-3 w-3 shrink-0 text-[#0A0A0A] dark:text-white" aria-hidden="true" />
+                  <span className="truncate font-mono text-[10px] font-bold text-[#0A0A0A] dark:text-white">
                     Owns Max 2 Skills Router
                   </span>
                 </div>
@@ -1211,21 +1211,21 @@ export function ArchitectureDiagram() {
           </div>
 
           <div className="flex justify-center" aria-hidden="true">
-            <ArrowDown className="h-4 w-4 text-[#52525B] dark:text-[#A1A1AA]" />
+            <ArrowDown className="h-4 w-4 text-[#525252] dark:text-[#A3A3A3]" />
           </div>
 
           {/* Stage 03: Build & Verify */}
           <div className="space-y-2 rounded-2xl border border-dashed border-black/22 bg-black/[0.03] p-2.5 dark:border-white/24 dark:bg-white/[0.03]">
             <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
               <div className="flex items-center gap-1.5">
-                <span className="rounded-full bg-white px-2 py-0.5 font-mono text-[10px] font-bold text-[#09090B] dark:bg-white/16 dark:text-white">
+                <span className="rounded-full bg-white px-2 py-0.5 font-mono text-[10px] font-bold text-[#0A0A0A] dark:bg-white/16 dark:text-white">
                   03
                 </span>
-                <span className="font-mono text-[11px] font-bold tracking-wider text-[#27272A] uppercase dark:text-[#D4D4D8]">
+                <span className="font-mono text-[11px] font-bold tracking-wider text-[#262626] uppercase dark:text-[#D4D4D4]">
                   Build &amp; Verify
                 </span>
               </div>
-              <span className="rounded-full border border-black/15 bg-white/90 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#27272A] dark:border-white/22 dark:bg-white/10 dark:text-[#E4E4E7]">
+              <span className="rounded-full border border-black/15 bg-white/90 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#262626] dark:border-white/22 dark:bg-white/10 dark:text-[#E5E5E5]">
                 access: full-access
               </span>
             </div>
@@ -1255,21 +1255,21 @@ export function ArchitectureDiagram() {
           </div>
 
           <div className="flex justify-center" aria-hidden="true">
-            <ArrowDown className="h-4 w-4 text-[#09090B] dark:text-white" />
+            <ArrowDown className="h-4 w-4 text-[#0A0A0A] dark:text-white" />
           </div>
 
           {/* Stage 04: Gate & Ship */}
           <div className="space-y-2 rounded-2xl border border-dashed border-black/28 bg-black/[0.04] p-2.5 dark:border-white/30 dark:bg-white/[0.04]">
             <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
               <div className="flex items-center gap-1.5">
-                <span className="rounded-full bg-[#09090B] px-2 py-0.5 font-mono text-[10px] font-bold text-white dark:bg-white dark:text-[#050506]">
+                <span className="rounded-full bg-[#0A0A0A] px-2 py-0.5 font-mono text-[10px] font-bold text-white dark:bg-white dark:text-[#050505]">
                   04
                 </span>
-                <span className="font-mono text-[11px] font-bold tracking-wider text-[#27272A] uppercase dark:text-[#D4D4D8]">
+                <span className="font-mono text-[11px] font-bold tracking-wider text-[#262626] uppercase dark:text-[#D4D4D4]">
                   Gate &amp; Ship
                 </span>
               </div>
-              <span className="rounded-full border border-black/18 bg-white/90 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#09090B] dark:border-white/24 dark:bg-white/12 dark:text-white">
+              <span className="rounded-full border border-black/18 bg-white/90 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#0A0A0A] dark:border-white/24 dark:bg-white/12 dark:text-white">
                 sandbox: read-only
               </span>
             </div>
@@ -1280,9 +1280,9 @@ export function ArchitectureDiagram() {
               inlineDetails
               onSelect={setSelectedId}
             >
-              <div className="mt-2 flex items-center gap-1.5 rounded-full border border-black/14 bg-[#F4F4F5] px-2.5 py-1 dark:border-white/20 dark:bg-white/10">
-                <Lock className="h-3 w-3 shrink-0 text-[#09090B] dark:text-white" aria-hidden="true" />
-                <span className="truncate font-mono text-[10px] font-semibold text-[#27272A] dark:text-[#E4E4E7]">
+              <div className="mt-2 flex items-center gap-1.5 rounded-full border border-black/14 bg-[#F5F5F5] px-2.5 py-1 dark:border-white/20 dark:bg-white/10">
+                <Lock className="h-3 w-3 shrink-0 text-[#0A0A0A] dark:text-white" aria-hidden="true" />
+                <span className="truncate font-mono text-[10px] font-semibold text-[#262626] dark:text-[#E5E5E5]">
                   Auth escalation: gpt-6.2-astra
                 </span>
               </div>
@@ -1290,7 +1290,7 @@ export function ArchitectureDiagram() {
             <div className="grid grid-cols-2 gap-2">
               <div
                 className={[
-                  'flex items-center justify-center gap-1.5 rounded-full border border-dashed border-black/30 bg-white/90 px-2.5 py-2 font-mono text-[11px] font-bold text-[#27272A] dark:border-white/32 dark:bg-white/8 dark:text-[#D4D4D8]',
+                  'flex items-center justify-center gap-1.5 rounded-full border border-dashed border-black/30 bg-white/90 px-2.5 py-2 font-mono text-[11px] font-bold text-[#262626] dark:border-white/32 dark:bg-white/8 dark:text-[#D4D4D4]',
                   failHighlighted ? 'opacity-100' : 'opacity-40',
                 ].join(' ')}
               >
@@ -1299,7 +1299,7 @@ export function ArchitectureDiagram() {
               </div>
               <div
                 className={[
-                  'flex items-center justify-center gap-1.5 rounded-full border border-[#09090B] bg-[#09090B] px-2.5 py-2 font-mono text-[11px] font-bold text-white dark:border-white dark:bg-white dark:text-[#050506]',
+                  'flex items-center justify-center gap-1.5 rounded-full border border-[#0A0A0A] bg-[#0A0A0A] px-2.5 py-2 font-mono text-[11px] font-bold text-white dark:border-white dark:bg-white dark:text-[#050505]',
                   passHighlighted ? 'opacity-100' : 'opacity-40',
                 ].join(' ')}
               >
@@ -1311,7 +1311,7 @@ export function ArchitectureDiagram() {
 
           {/* Support Rails */}
           <div className="space-y-2 border-t border-dashed border-black/20 pt-3 dark:border-white/18">
-            <span className="block px-1 font-mono text-[10.5px] font-bold tracking-wider text-[#27272A] uppercase dark:text-[#D4D4D8]">
+            <span className="block px-1 font-mono text-[10.5px] font-bold tracking-wider text-[#262626] uppercase dark:text-[#D4D4D4]">
               Async Memory &amp; Safety Rails
             </span>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -1322,7 +1322,7 @@ export function ArchitectureDiagram() {
                 inlineDetails
                 onSelect={setSelectedId}
               >
-                <p className="mt-2 font-mono text-[10px] font-semibold text-[#52525B] dark:text-[#D4D4D8]">
+                <p className="mt-2 font-mono text-[10px] font-semibold text-[#525252] dark:text-[#D4D4D4]">
                   Chief reads on start · Archivist writes async on Ship
                 </p>
               </BlueprintCard>
@@ -1334,7 +1334,7 @@ export function ArchitectureDiagram() {
                 inlineDetails
                 onSelect={setSelectedId}
               >
-                <p className="mt-2 font-mono text-[10px] font-semibold text-[#52525B] dark:text-[#D4D4D8]">
+                <p className="mt-2 font-mono text-[10px] font-semibold text-[#525252] dark:text-[#D4D4D4]">
                   Quota / outage backup only · Fast off
                 </p>
               </BlueprintCard>
@@ -1362,7 +1362,7 @@ export function ArchitectureDiagram() {
                   </span>
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-display text-sm font-bold text-[#09090B] dark:text-white">
+                      <span className="font-display text-sm font-bold text-[#0A0A0A] dark:text-white">
                         {activeNode.role}
                       </span>
                       <span
@@ -1371,38 +1371,38 @@ export function ArchitectureDiagram() {
                         {activeNode.harness} · {activeNode.model}
                       </span>
                     </div>
-                    <p className="mt-1 text-xs font-medium text-[#27272A] dark:text-[#D4D4D8] sm:text-sm">
+                    <p className="mt-1 text-xs font-medium text-[#262626] dark:text-[#D4D4D4] sm:text-sm">
                       {activeNode.oneLiner}
                     </p>
                   </div>
                 </div>
 
-                <span className="inline-flex w-fit shrink-0 items-center rounded-full border border-black/14 bg-white/90 px-3.5 py-1.5 font-mono text-xs font-semibold text-[#09090B] dark:border-white/20 dark:bg-white/10 dark:text-white">
+                <span className="inline-flex w-fit shrink-0 items-center rounded-full border border-black/14 bg-white/90 px-3.5 py-1.5 font-mono text-xs font-semibold text-[#0A0A0A] dark:border-white/20 dark:bg-white/10 dark:text-white">
                   {activeNode.access}
                 </span>
               </div>
 
               {/* Handoff Chips: From -> To */}
               <div className="flex flex-wrap items-center gap-2 border-t border-black/10 pt-2.5 text-xs dark:border-white/12">
-                <span className="font-mono text-[10.5px] font-bold uppercase tracking-wide text-[#52525B] dark:text-[#A1A1AA]">
+                <span className="font-mono text-[10.5px] font-bold uppercase tracking-wide text-[#525252] dark:text-[#A3A3A3]">
                   From:
                 </span>
                 {activeNode.handoffFrom.map((src) => (
                   <span
                     key={src}
-                    className="rounded-full border border-black/14 bg-white/90 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#27272A] dark:border-white/16 dark:bg-white/10 dark:text-[#E4E4E7]"
+                    className="rounded-full border border-black/14 bg-white/90 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#262626] dark:border-white/16 dark:bg-white/10 dark:text-[#E5E5E5]"
                   >
                     {src}
                   </span>
                 ))}
-                <ArrowRight className="h-3.5 w-3.5 text-[#09090B] dark:text-white" aria-hidden="true" />
-                <span className="font-mono text-[10.5px] font-bold uppercase tracking-wide text-[#52525B] dark:text-[#A1A1AA]">
+                <ArrowRight className="h-3.5 w-3.5 text-[#0A0A0A] dark:text-white" aria-hidden="true" />
+                <span className="font-mono text-[10.5px] font-bold uppercase tracking-wide text-[#525252] dark:text-[#A3A3A3]">
                   To:
                 </span>
                 {activeNode.handoffTo.map((dst) => (
                   <span
                     key={dst}
-                    className="rounded-full border border-black/18 bg-[#09090B] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-white dark:border-white/25 dark:bg-white/16 dark:text-white"
+                    className="rounded-full border border-black/18 bg-[#0A0A0A] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-white dark:border-white/25 dark:bg-white/16 dark:text-white"
                   >
                     {dst}
                   </span>

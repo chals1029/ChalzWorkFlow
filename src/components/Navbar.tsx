@@ -20,7 +20,7 @@ export function Navbar() {
     <header className="glass-nav safe-header sticky top-0 z-40">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-[#09090B] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg dark:focus:bg-white dark:focus:text-[#050506]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-[#0A0A0A] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg dark:focus:bg-white dark:focus:text-[#050505]"
       >
         Skip to content
       </a>
@@ -30,7 +30,7 @@ export function Navbar() {
           href="#architecture"
           className="group inline-flex min-h-[44px] items-center gap-2.5 rounded-full pr-2"
         >
-          <span className="glass-orb flex h-9 w-9 items-center justify-center rounded-full border border-black/12 bg-gradient-to-br from-white via-[#F4F4F5] to-[#E4E4E7] dark:border-white/25 dark:from-white/18 dark:via-white/8 dark:to-white/4">
+          <span className="glass-orb flex h-9 w-9 items-center justify-center rounded-full border border-black/12 bg-gradient-to-br from-white via-[#F5F5F5] to-[#E5E5E5] dark:border-white/25 dark:from-white/18 dark:via-white/8 dark:to-white/4">
             <svg
               viewBox="0 0 32 32"
               className="h-5 w-5"
@@ -42,15 +42,15 @@ export function Navbar() {
                 stroke="currentColor"
                 strokeWidth="2.1"
                 strokeLinecap="round"
-                className="text-[#09090B] dark:text-white"
+                className="text-[#0A0A0A] dark:text-white"
               />
-              <circle cx="16" cy="7.5" r="3.2" className="fill-[#09090B] dark:fill-white" />
-              <circle cx="8.5" cy="22.5" r="3" className="fill-[#3F3F46] dark:fill-[#D4D4D8]" />
-              <circle cx="23.5" cy="22.5" r="3" className="fill-[#71717A] dark:fill-[#A1A1AA]" />
+              <circle cx="16" cy="7.5" r="3.2" className="fill-[#0A0A0A] dark:fill-white" />
+              <circle cx="8.5" cy="22.5" r="3" className="fill-[#404040] dark:fill-[#D4D4D4]" />
+              <circle cx="23.5" cy="22.5" r="3" className="fill-[#737373] dark:fill-[#A3A3A3]" />
             </svg>
           </span>
-          <span className="font-display text-lg font-bold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
-            Chalz<span className="text-[#52525B] dark:text-[#A1A1AA]">WorkFlow</span>
+          <span className="font-display text-lg font-bold tracking-tight text-[#0A0A0A] dark:text-[#FAFAFA]">
+            Chalz<span className="text-[#525252] dark:text-[#A3A3A3]">WorkFlow</span>
           </span>
         </a>
 
@@ -59,11 +59,11 @@ export function Navbar() {
             <a
               key={item.href}
               href={item.href}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold text-[#27272A] transition-colors duration-150 hover:bg-black/6 hover:text-[#09090B] dark:text-[#D4D4D8] dark:hover:bg-white/10 dark:hover:text-white"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold text-[#262626] transition-colors duration-150 hover:bg-black/6 hover:text-[#0A0A0A] dark:text-[#D4D4D4] dark:hover:bg-white/10 dark:hover:text-white"
             >
               <span>{item.label}</span>
               {item.badge ? (
-                <span className="rounded-full border border-black/14 bg-white/90 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#09090B] dark:border-white/22 dark:bg-white/12 dark:text-white">
+                <span className="rounded-full border border-black/14 bg-white/90 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#0A0A0A] dark:border-white/22 dark:bg-white/12 dark:text-white">
                   {item.badge}
                 </span>
               ) : null}
@@ -79,7 +79,7 @@ export function Navbar() {
             rel="noopener noreferrer"
             aria-label="GitHub @chals1029"
             title="GitHub @chals1029"
-            className="glass-pill glass-orb btn-tactile inline-flex h-10 w-10 items-center justify-center rounded-full text-[#09090B] hover:border-black/30 dark:text-white dark:hover:border-white/45"
+            className="glass-pill glass-orb btn-tactile inline-flex h-10 w-10 items-center justify-center rounded-full text-[#0A0A0A] hover:border-black/30 dark:text-white dark:hover:border-white/45"
           >
             <GitHubLogo className="h-4.5 w-4.5" />
           </a>
@@ -90,7 +90,7 @@ export function Navbar() {
             rel="noopener noreferrer"
             aria-label="Instagram @imnotchalz"
             title="Instagram @imnotchalz"
-            className="glass-pill glass-orb btn-tactile inline-flex h-10 w-10 items-center justify-center rounded-full text-[#09090B] hover:border-black/30 dark:text-white dark:hover:border-white/45"
+            className="glass-pill glass-orb btn-tactile inline-flex h-10 w-10 items-center justify-center rounded-full text-[#0A0A0A] hover:border-black/30 dark:text-white dark:hover:border-white/45"
           >
             <InstagramLogo className="h-4.5 w-4.5" />
           </a>
@@ -100,7 +100,7 @@ export function Navbar() {
             onClick={toggleTheme}
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
             title={isDark ? 'Switch to Alabaster Light Mode' : 'Switch to Obsidian Dark Mode'}
-            className="glass-pill glass-orb btn-tactile inline-flex h-10 w-10 items-center justify-center rounded-full text-[#09090B] hover:border-black/30 dark:text-white dark:hover:border-white/45"
+            className="glass-pill glass-orb btn-tactile inline-flex h-10 w-10 items-center justify-center rounded-full text-[#0A0A0A] hover:border-black/30 dark:text-white dark:hover:border-white/45"
           >
             {isDark ? (
               <Sun className="h-4.5 w-4.5" aria-hidden="true" />
@@ -111,7 +111,7 @@ export function Navbar() {
 
           <a
             href="#templates"
-            className="btn-tactile ml-1 inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#09090B] px-4.5 py-2 text-sm font-semibold text-white shadow-md shadow-black/20 hover:bg-[#27272A] dark:bg-white dark:text-[#050506] dark:shadow-white/15 dark:hover:bg-[#E4E4E7]"
+            className="btn-tactile ml-1 inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#0A0A0A] px-4.5 py-2 text-sm font-semibold text-white shadow-md shadow-black/20 hover:bg-[#262626] dark:bg-white dark:text-[#050505] dark:shadow-white/15 dark:hover:bg-[#E5E5E5]"
           >
             <span>Get Templates</span>
             <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
@@ -124,7 +124,7 @@ export function Navbar() {
             type="button"
             onClick={toggleTheme}
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="glass-pill glass-orb btn-tactile inline-flex h-11 w-11 items-center justify-center rounded-full text-[#09090B] dark:text-white"
+            className="glass-pill glass-orb btn-tactile inline-flex h-11 w-11 items-center justify-center rounded-full text-[#0A0A0A] dark:text-white"
           >
             {isDark ? (
               <Sun className="h-4.5 w-4.5" aria-hidden="true" />
@@ -139,7 +139,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-menu"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="glass-pill glass-orb btn-tactile inline-flex h-11 w-11 items-center justify-center rounded-full text-[#09090B] dark:text-white"
+            className="glass-pill glass-orb btn-tactile inline-flex h-11 w-11 items-center justify-center rounded-full text-[#0A0A0A] dark:text-white"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -150,7 +150,7 @@ export function Navbar() {
         <nav
           id="mobile-nav-menu"
           aria-label="Mobile navigation"
-          className="border-t border-black/10 bg-white/92 px-4 pb-4 pt-3 shadow-xl shadow-black/10 backdrop-blur-2xl dark:border-white/14 dark:bg-[#09090B]/94 dark:shadow-black/80 lg:hidden"
+          className="border-t border-black/10 bg-white/92 px-4 pb-4 pt-3 shadow-xl shadow-black/10 backdrop-blur-2xl dark:border-white/14 dark:bg-[#0A0A0A]/94 dark:shadow-black/80 lg:hidden"
         >
           <div className="flex flex-col gap-1.5">
             {NAV_LINKS.map((item) => (
@@ -158,11 +158,11 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="flex min-h-[46px] items-center justify-between rounded-2xl px-4 py-2.5 text-sm font-semibold text-[#09090B] active:bg-black/6 dark:text-[#FAFAFA] dark:active:bg-white/10"
+                className="flex min-h-[46px] items-center justify-between rounded-2xl px-4 py-2.5 text-sm font-semibold text-[#0A0A0A] active:bg-black/6 dark:text-[#FAFAFA] dark:active:bg-white/10"
               >
                 <span>{item.label}</span>
                 {item.badge ? (
-                  <span className="rounded-full border border-black/14 bg-[#F4F4F5] px-2.5 py-0.5 font-mono text-xs font-semibold text-[#09090B] dark:border-white/22 dark:bg-white/12 dark:text-white">
+                  <span className="rounded-full border border-black/14 bg-[#F5F5F5] px-2.5 py-0.5 font-mono text-xs font-semibold text-[#0A0A0A] dark:border-white/22 dark:bg-white/12 dark:text-white">
                     {item.badge}
                   </span>
                 ) : null}
@@ -175,7 +175,7 @@ export function Navbar() {
                 type="button"
                 onClick={toggleTheme}
                 aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-                className="glass-pill btn-tactile flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-[#09090B] dark:text-white"
+                className="glass-pill btn-tactile flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-[#0A0A0A] dark:text-white"
               >
                 {isDark ? (
                   <>
@@ -184,7 +184,7 @@ export function Navbar() {
                   </>
                 ) : (
                   <>
-                    <Moon className="h-4 w-4 text-[#09090B]" aria-hidden="true" />
+                    <Moon className="h-4 w-4 text-[#0A0A0A]" aria-hidden="true" />
                     <span>Switch to Obsidian Dark</span>
                   </>
                 )}
@@ -195,7 +195,7 @@ export function Navbar() {
                   href="https://github.com/chals1029"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="glass-pill btn-tactile flex min-h-[44px] items-center justify-center gap-2 rounded-full px-3 py-2 text-xs font-semibold text-[#09090B] dark:text-white"
+                  className="glass-pill btn-tactile flex min-h-[44px] items-center justify-center gap-2 rounded-full px-3 py-2 text-xs font-semibold text-[#0A0A0A] dark:text-white"
                 >
                   <GitHubLogo className="h-4 w-4" />
                   <span>@chals1029</span>
@@ -204,7 +204,7 @@ export function Navbar() {
                   href="https://instagram.com/imnotchalz"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="glass-pill btn-tactile flex min-h-[44px] items-center justify-center gap-2 rounded-full px-3 py-2 text-xs font-semibold text-[#09090B] dark:text-white"
+                  className="glass-pill btn-tactile flex min-h-[44px] items-center justify-center gap-2 rounded-full px-3 py-2 text-xs font-semibold text-[#0A0A0A] dark:text-white"
                 >
                   <InstagramLogo className="h-4 w-4" />
                   <span>@imnotchalz</span>
@@ -215,7 +215,7 @@ export function Navbar() {
             <a
               href="#templates"
               onClick={() => setMobileOpen(false)}
-              className="btn-tactile mt-2 flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#09090B] px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-black/20 dark:bg-white dark:text-[#050506]"
+              className="btn-tactile mt-2 flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#0A0A0A] px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-black/20 dark:bg-white dark:text-[#050505]"
             >
               <span>Get Templates</span>
               <ArrowDownRight className="h-4 w-4" aria-hidden="true" />

@@ -14,7 +14,7 @@
     <meta name="page-type" content="software" />
     <meta name="site-kind" content="software" />
     <meta name="color-scheme" content="dark light" />
-    <meta id="theme-color-meta" name="theme-color" content="#050506" />
+    <meta id="theme-color-meta" name="theme-color" content="#050505" />
     <script>
       (function () {
         try {
@@ -24,7 +24,7 @@
           document.documentElement.classList.toggle('dark', isDark);
           document.documentElement.style.colorScheme = theme;
           var meta = document.getElementById('theme-color-meta');
-          if (meta) meta.setAttribute('content', isDark ? '#050506' : '#F4F4F5');
+          if (meta) meta.setAttribute('content', isDark ? '#050505' : '#F5F5F5');
         } catch (e) {
           document.documentElement.classList.add('dark');
         }
@@ -42,7 +42,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#F4F4F5] text-[#09090B] dark:bg-[#050506] dark:text-[#FAFAFA] font-sans antialiased selection:bg-[#09090B]/15 selection:text-[#09090B] dark:selection:bg-white/25 dark:selection:text-white">
+  <body class="bg-[#F5F5F5] text-[#0A0A0A] dark:bg-[#050505] dark:text-[#FAFAFA] font-sans antialiased selection:bg-[#0A0A0A]/15 selection:text-[#0A0A0A] dark:selection:bg-white/25 dark:selection:text-white">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

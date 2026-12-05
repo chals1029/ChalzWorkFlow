@@ -217,20 +217,20 @@ function renderInline(text: string): ReactNode[] {
       tokens.push(
         <code
           key={keyIdx++}
-          className="rounded-md border border-black/12 bg-[#F4F4F5] px-1.5 py-0.5 font-mono text-[0.82em] font-medium text-[#09090B] dark:border-white/18 dark:bg-white/12 dark:text-white"
+          className="rounded-md border border-black/12 bg-[#F5F5F5] px-1.5 py-0.5 font-mono text-[0.82em] font-medium text-[#0A0A0A] dark:border-white/18 dark:bg-white/12 dark:text-white"
         >
           {token.slice(1, -1)}
         </code>,
       );
     } else if (token.startsWith('**') && token.endsWith('**')) {
       tokens.push(
-        <strong key={keyIdx++} className="font-semibold text-[#09090B] dark:text-white">
+        <strong key={keyIdx++} className="font-semibold text-[#0A0A0A] dark:text-white">
           {renderInline(token.slice(2, -2))}
         </strong>,
       );
     } else if (token.startsWith('*') && token.endsWith('*')) {
       tokens.push(
-        <em key={keyIdx++} className="italic text-[#27272A] dark:text-[#E4E4E7]">
+        <em key={keyIdx++} className="italic text-[#262626] dark:text-[#E5E5E5]">
           {token.slice(1, -1)}
         </em>,
       );
@@ -244,14 +244,14 @@ function renderInline(text: string): ReactNode[] {
             href={href}
             target={href.startsWith('#') ? undefined : '_blank'}
             rel={href.startsWith('#') ? undefined : 'noopener noreferrer'}
-            className="font-semibold text-[#09090B] underline decoration-black/35 underline-offset-2 hover:decoration-[#09090B] dark:text-white dark:decoration-white/45 dark:hover:decoration-white"
+            className="font-semibold text-[#0A0A0A] underline decoration-black/35 underline-offset-2 hover:decoration-[#0A0A0A] dark:text-white dark:decoration-white/45 dark:hover:decoration-white"
           >
             {label}
           </a>,
         );
       } else {
         tokens.push(
-          <span key={keyIdx++} className="font-mono text-[0.85em] text-[#52525B] dark:text-[#A1A1AA]">
+          <span key={keyIdx++} className="font-mono text-[0.85em] text-[#525252] dark:text-[#A3A3A3]">
             {label}
           </span>,
         );
@@ -281,15 +281,15 @@ function CodeBlock({ lang, code }: { lang: string; code: string }) {
   }
 
   return (
-    <div className="my-3.5 overflow-hidden rounded-2xl border border-black/12 bg-[#F4F4F5] dark:border-white/14 dark:bg-black/50">
+    <div className="my-3.5 overflow-hidden rounded-2xl border border-black/12 bg-[#F5F5F5] dark:border-white/14 dark:bg-black/50">
       <div className="flex items-center justify-between border-b border-black/10 bg-white/85 px-3.5 py-2 dark:border-white/10 dark:bg-white/6">
-        <span className="font-mono text-[11px] font-semibold uppercase tracking-wide text-[#52525B] dark:text-[#A1A1AA]">
+        <span className="font-mono text-[11px] font-semibold uppercase tracking-wide text-[#525252] dark:text-[#A3A3A3]">
           {lang || 'code'}
         </span>
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#09090B] hover:bg-black/6 dark:text-white dark:hover:bg-white/12"
+          className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#0A0A0A] hover:bg-black/6 dark:text-white dark:hover:bg-white/12"
         >
           {copied ? (
             <>
@@ -304,7 +304,7 @@ function CodeBlock({ lang, code }: { lang: string; code: string }) {
           )}
         </button>
       </div>
-      <pre className="mono-scroll overflow-x-auto p-3.5 font-mono text-xs leading-relaxed text-[#09090B] dark:text-[#FAFAFA]">
+      <pre className="mono-scroll overflow-x-auto p-3.5 font-mono text-xs leading-relaxed text-[#0A0A0A] dark:text-[#FAFAFA]">
         <code>{code}</code>
       </pre>
     </div>
@@ -316,22 +316,22 @@ export function MarkdownView({ markdown }: { markdown: string }) {
   const blocks = parseBlocks(body);
 
   return (
-    <div className="space-y-3 text-sm leading-relaxed text-[#27272A] dark:text-[#D4D4D8]">
+    <div className="space-y-3 text-sm leading-relaxed text-[#262626] dark:text-[#D4D4D4]">
       {frontmatter && (frontmatter.name || frontmatter.description) ? (
-        <div className="mb-5 rounded-2xl border border-black/14 bg-[#F4F4F5] p-4 dark:border-white/18 dark:bg-white/6">
+        <div className="mb-5 rounded-2xl border border-black/14 bg-[#F5F5F5] p-4 dark:border-white/18 dark:bg-white/6">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#09090B] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-white dark:bg-white dark:text-[#050506]">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#0A0A0A] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-white dark:bg-white dark:text-[#050505]">
               <Tag className="h-3 w-3" aria-hidden="true" />
               <span>Frontmatter</span>
             </span>
             {frontmatter.name ? (
-              <span className="font-mono text-xs font-bold text-[#09090B] dark:text-white">
+              <span className="font-mono text-xs font-bold text-[#0A0A0A] dark:text-white">
                 name: {frontmatter.name}
               </span>
             ) : null}
           </div>
           {frontmatter.description ? (
-            <p className="mt-2 text-xs leading-relaxed font-medium text-[#27272A] dark:text-[#D4D4D8]">
+            <p className="mt-2 text-xs leading-relaxed font-medium text-[#262626] dark:text-[#D4D4D4]">
               {frontmatter.description}
             </p>
           ) : null}
@@ -345,7 +345,7 @@ export function MarkdownView({ markdown }: { markdown: string }) {
               return (
                 <h2
                   key={index}
-                  className="pt-2 font-display text-xl font-bold tracking-tight text-[#09090B] dark:text-white"
+                  className="pt-2 font-display text-xl font-bold tracking-tight text-[#0A0A0A] dark:text-white"
                 >
                   {renderInline(block.text)}
                 </h2>
@@ -355,7 +355,7 @@ export function MarkdownView({ markdown }: { markdown: string }) {
               return (
                 <h3
                   key={index}
-                  className="border-b border-black/10 pt-3 pb-1.5 font-display text-base font-bold text-[#09090B] dark:border-white/12 dark:text-white"
+                  className="border-b border-black/10 pt-3 pb-1.5 font-display text-base font-bold text-[#0A0A0A] dark:border-white/12 dark:text-white"
                 >
                   {renderInline(block.text)}
                 </h3>
@@ -365,7 +365,7 @@ export function MarkdownView({ markdown }: { markdown: string }) {
               return (
                 <h4
                   key={index}
-                  className="pt-2 font-display text-sm font-bold text-[#09090B] dark:text-[#FAFAFA]"
+                  className="pt-2 font-display text-sm font-bold text-[#0A0A0A] dark:text-[#FAFAFA]"
                 >
                   {renderInline(block.text)}
                 </h4>
@@ -374,7 +374,7 @@ export function MarkdownView({ markdown }: { markdown: string }) {
             return (
               <h5
                 key={index}
-                className="pt-1 text-xs font-bold uppercase tracking-wide text-[#52525B] dark:text-[#A1A1AA]"
+                className="pt-1 text-xs font-bold uppercase tracking-wide text-[#525252] dark:text-[#A3A3A3]"
               >
                 {renderInline(block.text)}
               </h5>
@@ -383,7 +383,7 @@ export function MarkdownView({ markdown }: { markdown: string }) {
 
           case 'paragraph':
             return (
-              <p key={index} className="text-sm leading-relaxed text-[#27272A] dark:text-[#D4D4D8]">
+              <p key={index} className="text-sm leading-relaxed text-[#262626] dark:text-[#D4D4D4]">
                 {renderInline(block.text)}
               </p>
             );
@@ -395,7 +395,7 @@ export function MarkdownView({ markdown }: { markdown: string }) {
             return (
               <blockquote
                 key={index}
-                className="rounded-r-2xl border-l-3 border-[#09090B] bg-[#F4F4F5] px-4 py-2.5 text-sm font-medium text-[#09090B] dark:border-white dark:bg-white/8 dark:text-[#FAFAFA]"
+                className="rounded-r-2xl border-l-3 border-[#0A0A0A] bg-[#F5F5F5] px-4 py-2.5 text-sm font-medium text-[#0A0A0A] dark:border-white dark:bg-white/8 dark:text-[#FAFAFA]"
               >
                 {block.lines.map((line, li) => (
                   <p key={li} className={li > 0 ? 'mt-1' : ''}>
@@ -412,8 +412,8 @@ export function MarkdownView({ markdown }: { markdown: string }) {
                 key={index}
                 className={
                   block.ordered
-                    ? 'list-decimal space-y-1.5 pl-5 text-sm text-[#27272A] dark:text-[#D4D4D8]'
-                    : 'list-disc space-y-1.5 pl-5 text-sm text-[#27272A] dark:text-[#D4D4D8]'
+                    ? 'list-decimal space-y-1.5 pl-5 text-sm text-[#262626] dark:text-[#D4D4D4]'
+                    : 'list-disc space-y-1.5 pl-5 text-sm text-[#262626] dark:text-[#D4D4D4]'
                 }
               >
                 {block.items.map((item, li) => (
@@ -432,12 +432,12 @@ export function MarkdownView({ markdown }: { markdown: string }) {
                 className="mono-scroll my-3 overflow-x-auto rounded-2xl border border-black/12 bg-white dark:border-white/14 dark:bg-white/5"
               >
                 <table className="min-w-full border-collapse text-left text-xs">
-                  <thead className="bg-[#F4F4F5] dark:bg-white/8">
+                  <thead className="bg-[#F5F5F5] dark:bg-white/8">
                     <tr>
                       {block.headers.map((header, hi) => (
                         <th
                           key={hi}
-                          className="border-b border-black/10 px-3.5 py-2.5 font-display font-bold text-[#09090B] dark:border-white/12 dark:text-white"
+                          className="border-b border-black/10 px-3.5 py-2.5 font-display font-bold text-[#0A0A0A] dark:border-white/12 dark:text-white"
                         >
                           {renderInline(header)}
                         </th>
@@ -450,7 +450,7 @@ export function MarkdownView({ markdown }: { markdown: string }) {
                         {row.map((cell, ci) => (
                           <td
                             key={ci}
-                            className="px-3.5 py-2.5 align-top text-[#27272A] dark:text-[#D4D4D8]"
+                            className="px-3.5 py-2.5 align-top text-[#262626] dark:text-[#D4D4D4]"
                           >
                             {renderInline(cell)}
                           </td>

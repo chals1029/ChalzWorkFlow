@@ -19,28 +19,28 @@ const VAULT_FILES = [
     name: 'Overview.md',
     actor: 'Chief reads on start',
     actorTone:
-      'bg-[#09090B] text-white border-[#09090B] dark:bg-white dark:text-[#050506] dark:border-white',
+      'bg-[#0A0A0A] text-white border-[#0A0A0A] dark:bg-white dark:text-[#050505] dark:border-white',
     icon: BookOpen,
   },
   {
     name: 'Decisions.md',
     actor: 'Chief reads on start',
     actorTone:
-      'bg-[#09090B] text-white border-[#09090B] dark:bg-white dark:text-[#050506] dark:border-white',
+      'bg-[#0A0A0A] text-white border-[#0A0A0A] dark:bg-white dark:text-[#050505] dark:border-white',
     icon: Scale,
   },
   {
     name: 'Lessons.md',
     actor: 'Archivist writes async',
     actorTone:
-      'bg-[#F4F4F5] text-[#27272A] border-black/14 dark:bg-white/12 dark:text-[#E4E4E7] dark:border-white/20',
+      'bg-[#F5F5F5] text-[#262626] border-black/14 dark:bg-white/12 dark:text-[#E5E5E5] dark:border-white/20',
     icon: Sparkles,
   },
   {
     name: 'Session-Log.md',
     actor: 'Archivist writes async',
     actorTone:
-      'bg-[#F4F4F5] text-[#27272A] border-black/14 dark:bg-white/12 dark:text-[#E4E4E7] dark:border-white/20',
+      'bg-[#F5F5F5] text-[#262626] border-black/14 dark:bg-white/12 dark:text-[#E5E5E5] dark:border-white/20',
     icon: History,
   },
 ];
@@ -51,21 +51,21 @@ const DECISION_STATUSES = [
     note: 'Locked operator call',
     icon: CheckCircle2,
     classes:
-      'border-[#09090B] bg-[#09090B] text-white dark:border-white dark:bg-white dark:text-[#050506]',
+      'border-[#0A0A0A] bg-[#0A0A0A] text-white dark:border-white dark:bg-white dark:text-[#050505]',
   },
   {
     label: 'Delegated',
     note: 'Owned by agent tier',
     icon: UserCheck,
     classes:
-      'border-black/16 bg-white/85 text-[#09090B] dark:border-white/22 dark:bg-white/12 dark:text-white',
+      'border-black/16 bg-white/85 text-[#0A0A0A] dark:border-white/22 dark:bg-white/12 dark:text-white',
   },
   {
     label: 'Unresolved',
     note: 'Needs operator choice',
     icon: HelpCircle,
     classes:
-      'border-dashed border-black/26 bg-[#F4F4F5]/90 text-[#27272A] dark:border-white/28 dark:bg-white/6 dark:text-[#D4D4D8]',
+      'border-dashed border-black/26 bg-[#F5F5F5]/90 text-[#262626] dark:border-white/28 dark:bg-white/6 dark:text-[#D4D4D4]',
   },
 ];
 
@@ -77,14 +77,14 @@ export function VaultSection() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div>
-          <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 font-mono text-xs font-semibold text-[#09090B] dark:text-white">
+          <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 font-mono text-xs font-semibold text-[#0A0A0A] dark:text-white">
             <BookMarked className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Obsidian Vault Memory</span>
           </span>
-          <h2 className="mt-2.5 font-display text-3xl font-bold tracking-tight text-[#09090B] dark:text-white sm:text-4xl">
+          <h2 className="mt-2.5 font-display text-3xl font-bold tracking-tight text-[#0A0A0A] dark:text-white sm:text-4xl">
             Persistent Memory Without Bloat
           </h2>
-          <p className="mt-1.5 text-sm font-medium text-[#52525B] dark:text-[#D4D4D8] sm:text-base">
+          <p className="mt-1.5 text-sm font-medium text-[#525252] dark:text-[#D4D4D4] sm:text-base">
             Chief reads context at start; Archivist writes milestones in the background.
           </p>
         </div>
@@ -94,14 +94,14 @@ export function VaultSection() {
           <div className="glass-panel rounded-[28px] p-5 sm:rounded-[32px] sm:p-6 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/10 pb-3.5 dark:border-white/12">
               <div className="flex items-center gap-2.5">
-                <span className="glass-orb flex h-10 w-10 items-center justify-center rounded-full border border-black/12 bg-white text-[#09090B] dark:border-white/24 dark:bg-white/14 dark:text-white">
+                <span className="glass-orb flex h-10 w-10 items-center justify-center rounded-full border border-black/12 bg-white text-[#0A0A0A] dark:border-white/24 dark:bg-white/14 dark:text-white">
                   <Folder className="h-4.5 w-4.5" aria-hidden="true" />
                 </span>
-                <span className="font-mono text-sm font-bold text-[#09090B] dark:text-white">
+                <span className="font-mono text-sm font-bold text-[#0A0A0A] dark:text-white">
                   ~/Vault/
                 </span>
               </div>
-              <span className="rounded-full border border-black/14 bg-white/90 px-3 py-0.5 font-mono text-[11px] font-semibold text-[#27272A] dark:border-white/20 dark:bg-white/10 dark:text-[#E4E4E7]">
+              <span className="rounded-full border border-black/14 bg-white/90 px-3 py-0.5 font-mono text-[11px] font-semibold text-[#262626] dark:border-white/20 dark:bg-white/10 dark:text-[#E5E5E5]">
                 [[wikilinks]] · #tags
               </span>
             </div>
@@ -110,12 +110,12 @@ export function VaultSection() {
               {/* Root Home.md */}
               <div className="flex items-center justify-between gap-2 rounded-2xl border border-black/10 bg-white/85 px-3.5 py-2.5 shadow-2xs dark:border-white/14 dark:bg-white/7">
                 <div className="flex items-center gap-2.5">
-                  <Home className="h-4 w-4 text-[#09090B] dark:text-white" aria-hidden="true" />
-                  <span className="font-mono text-xs font-bold text-[#09090B] dark:text-white">
+                  <Home className="h-4 w-4 text-[#0A0A0A] dark:text-white" aria-hidden="true" />
+                  <span className="font-mono text-xs font-bold text-[#0A0A0A] dark:text-white">
                     Home.md
                   </span>
                 </div>
-                <span className="rounded-full bg-[#F4F4F5] px-2.5 py-0.5 text-[11px] font-semibold text-[#27272A] dark:bg-white/12 dark:text-[#E4E4E7]">
+                <span className="rounded-full bg-[#F5F5F5] px-2.5 py-0.5 text-[11px] font-semibold text-[#262626] dark:bg-white/12 dark:text-[#E5E5E5]">
                   Global Vault Index
                 </span>
               </div>
@@ -123,8 +123,8 @@ export function VaultSection() {
               {/* Projects/<AppName>/ Branch */}
               <div className="rounded-3xl border border-black/10 bg-white/60 p-3.5 backdrop-blur-sm dark:border-white/14 dark:bg-white/[0.04]">
                 <div className="flex items-center gap-2">
-                  <Folder className="h-4 w-4 text-[#09090B] dark:text-white" aria-hidden="true" />
-                  <span className="font-mono text-xs font-bold text-[#09090B] dark:text-white">
+                  <Folder className="h-4 w-4 text-[#0A0A0A] dark:text-white" aria-hidden="true" />
+                  <span className="font-mono text-xs font-bold text-[#0A0A0A] dark:text-white">
                     Projects/&lt;AppName&gt;/
                   </span>
                 </div>
@@ -138,8 +138,8 @@ export function VaultSection() {
                         className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-black/10 bg-white/90 px-3 py-2 shadow-2xs dark:border-white/14 dark:bg-white/8"
                       >
                         <div className="flex items-center gap-2">
-                          <Icon className="h-4 w-4 text-[#09090B] dark:text-white" aria-hidden="true" />
-                          <span className="font-mono text-xs font-semibold text-[#09090B] dark:text-white">
+                          <Icon className="h-4 w-4 text-[#0A0A0A] dark:text-white" aria-hidden="true" />
+                          <span className="font-mono text-xs font-semibold text-[#0A0A0A] dark:text-white">
                             {file.name}
                           </span>
                         </div>
@@ -162,28 +162,28 @@ export function VaultSection() {
             <div className="glass-card rounded-3xl p-4">
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
                 <div className="flex items-center gap-3 rounded-2xl border border-black/10 bg-white/85 p-3 shadow-2xs dark:border-white/14 dark:bg-white/7">
-                  <span className="glass-orb flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/14 bg-white text-[#09090B] dark:border-white/24 dark:bg-white/14 dark:text-white">
+                  <span className="glass-orb flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/14 bg-white text-[#0A0A0A] dark:border-white/24 dark:bg-white/14 dark:text-white">
                     <Crown className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <span className="block font-display text-sm font-bold text-[#09090B] dark:text-white">
+                    <span className="block font-display text-sm font-bold text-[#0A0A0A] dark:text-white">
                       Chief Reads on Start
                     </span>
-                    <span className="block truncate font-mono text-[11px] text-[#52525B] dark:text-[#D4D4D8]">
+                    <span className="block truncate font-mono text-[11px] text-[#525252] dark:text-[#D4D4D4]">
                       gemini-4-neon → Overview + Decisions
                     </span>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3 rounded-2xl border border-black/10 bg-white/85 p-3 shadow-2xs dark:border-white/14 dark:bg-white/7">
-                  <span className="glass-orb flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/14 bg-[#F4F4F5] text-[#09090B] dark:border-white/22 dark:bg-white/12 dark:text-white">
+                  <span className="glass-orb flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/14 bg-[#F5F5F5] text-[#0A0A0A] dark:border-white/22 dark:bg-white/12 dark:text-white">
                     <FileText className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <span className="block font-display text-sm font-bold text-[#09090B] dark:text-white">
+                    <span className="block font-display text-sm font-bold text-[#0A0A0A] dark:text-white">
                       Archivist Writes Async
                     </span>
-                    <span className="block truncate font-mono text-[11px] text-[#52525B] dark:text-[#D4D4D8]">
+                    <span className="block truncate font-mono text-[11px] text-[#525252] dark:text-[#D4D4D4]">
                       flash high / sol med → background sync
                     </span>
                   </div>
@@ -193,7 +193,7 @@ export function VaultSection() {
 
             {/* Decision Status Chips */}
             <div className="glass-card rounded-3xl p-4">
-              <span className="font-display text-xs font-bold uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA]">
+              <span className="font-display text-xs font-bold uppercase tracking-wider text-[#525252] dark:text-[#A3A3A3]">
                 Decision Status Tags
               </span>
               <div className="mt-3 flex flex-col gap-2">
@@ -217,14 +217,14 @@ export function VaultSection() {
 
             {/* Zero-Secrets Shield */}
             <div className="glass-card flex items-center gap-3 rounded-3xl px-4 py-3.5">
-              <span className="glass-orb flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#09090B] text-white dark:bg-white dark:text-[#050506]">
+              <span className="glass-orb flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0A0A0A] text-white dark:bg-white dark:text-[#050505]">
                 <ShieldCheck className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
-                <span className="block font-display text-sm font-bold text-[#09090B] dark:text-white">
+                <span className="block font-display text-sm font-bold text-[#0A0A0A] dark:text-white">
                   Zero-Secrets Vault Shield
                 </span>
-                <span className="block text-xs font-medium text-[#52525B] dark:text-[#D4D4D8]">
+                <span className="block text-xs font-medium text-[#525252] dark:text-[#D4D4D4]">
                   No API keys · No OAuth tokens · No personal paths
                 </span>
               </div>

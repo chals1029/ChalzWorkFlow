@@ -228,7 +228,7 @@ export function SkillDocModal({ skill, onClose }: SkillDocModalProps) {
                     <div className="flex flex-wrap items-center gap-2">
                       <h2
                         id="skill-modal-title"
-                        className="truncate font-mono text-base font-bold text-[#09090B] dark:text-white sm:text-xl"
+                        className="truncate font-mono text-base font-bold text-[#0A0A0A] dark:text-white sm:text-xl"
                       >
                         {skill.slug}
                       </h2>
@@ -238,7 +238,7 @@ export function SkillDocModal({ skill, onClose }: SkillDocModalProps) {
                         {categoryMeta.label}
                       </span>
                     </div>
-                    <p className="mt-0.5 text-xs font-medium text-[#52525B] dark:text-[#D4D4D8]">
+                    <p className="mt-0.5 text-xs font-medium text-[#525252] dark:text-[#D4D4D4]">
                       Full sanitized SKILL.md instruction file
                     </p>
                   </div>
@@ -249,7 +249,7 @@ export function SkillDocModal({ skill, onClose }: SkillDocModalProps) {
                   type="button"
                   onClick={onClose}
                   aria-label="Close skill viewer"
-                  className="glass-pill btn-tactile inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#09090B] hover:border-black/30 dark:text-white dark:hover:border-white/45"
+                  className="glass-pill btn-tactile inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#0A0A0A] hover:border-black/30 dark:text-white dark:hover:border-white/45"
                 >
                   <X className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -257,18 +257,18 @@ export function SkillDocModal({ skill, onClose }: SkillDocModalProps) {
 
               {/* Install Path + Primary Thumb-Friendly Actions */}
               <div className="mt-3.5 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex min-w-0 items-center gap-2 rounded-full border border-black/12 bg-[#F4F4F5]/90 px-3.5 py-1.5 shadow-2xs dark:border-white/16 dark:bg-white/8">
+                <div className="flex min-w-0 items-center gap-2 rounded-full border border-black/12 bg-[#F5F5F5]/90 px-3.5 py-1.5 shadow-2xs dark:border-white/16 dark:bg-white/8">
                   <FolderOpen
-                    className="h-4 w-4 shrink-0 text-[#09090B] dark:text-white"
+                    className="h-4 w-4 shrink-0 text-[#0A0A0A] dark:text-white"
                     aria-hidden="true"
                   />
-                  <code className="truncate font-mono text-xs font-medium text-[#09090B] dark:text-[#FAFAFA]">
+                  <code className="truncate font-mono text-xs font-medium text-[#0A0A0A] dark:text-[#FAFAFA]">
                     {skill.installPath}
                   </code>
                   <button
                     type="button"
                     onClick={handleCopyPath}
-                    className="btn-tactile ml-auto inline-flex min-h-[30px] shrink-0 items-center gap-1 rounded-full bg-[#09090B] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#27272A] dark:bg-white/16 dark:text-white dark:hover:bg-white/24"
+                    className="btn-tactile ml-auto inline-flex min-h-[30px] shrink-0 items-center gap-1 rounded-full bg-[#0A0A0A] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#262626] dark:bg-white/16 dark:text-white dark:hover:bg-white/24"
                   >
                     {pathCopyStatus === 'copied' ? (
                       <>
@@ -293,7 +293,7 @@ export function SkillDocModal({ skill, onClose }: SkillDocModalProps) {
                   <button
                     type="button"
                     onClick={handleCopyMarkdown}
-                    className="btn-tactile inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-[#09090B] px-4 py-2 text-xs font-semibold text-white shadow-md shadow-black/20 hover:bg-[#27272A] dark:bg-white dark:text-[#050506] dark:shadow-white/15 dark:hover:bg-[#E4E4E7] sm:min-h-[40px]"
+                    className="btn-tactile inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-[#0A0A0A] px-4 py-2 text-xs font-semibold text-white shadow-md shadow-black/20 hover:bg-[#262626] dark:bg-white dark:text-[#050505] dark:shadow-white/15 dark:hover:bg-[#E5E5E5] sm:min-h-[40px]"
                   >
                     {docCopyStatus === 'copied' ? (
                       <>
@@ -316,9 +316,9 @@ export function SkillDocModal({ skill, onClose }: SkillDocModalProps) {
                   <button
                     type="button"
                     onClick={handleDownload}
-                    className="glass-pill btn-tactile inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-[#09090B] hover:border-black/30 dark:text-white dark:hover:border-white/45 sm:min-h-[40px]"
+                    className="glass-pill btn-tactile inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-[#0A0A0A] hover:border-black/30 dark:text-white dark:hover:border-white/45 sm:min-h-[40px]"
                   >
-                    <Download className="h-4 w-4 text-[#09090B] dark:text-white" aria-hidden="true" />
+                    <Download className="h-4 w-4 text-[#0A0A0A] dark:text-white" aria-hidden="true" />
                     <span>Download</span>
                   </button>
                 </div>
