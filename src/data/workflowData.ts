@@ -38,7 +38,7 @@ export const TONE_STYLES: Record<AccentTone, ToneStyle> = {
     tileBg: 'bg-[#F5F5F5] dark:bg-white/12',
     tileBorder: 'border-black/14 dark:border-white/24',
     tileIcon: 'text-[#0A0A0A] dark:text-white',
-    pillBg: 'bg-[#EFEFF1] dark:bg-white/10',
+    pillBg: 'bg-[#F0F0F0] dark:bg-white/10',
     pillBorder: 'border-black/14 dark:border-white/20',
     pillText: 'text-[#181818] dark:text-[#E5E5E5]',
     ring: 'ring-black/24 dark:ring-white/38',

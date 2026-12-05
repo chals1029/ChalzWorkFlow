@@ -102,23 +102,23 @@ button,
   background-color: #F5F5F5;
   background-image:
     radial-gradient(56% 52% at 14% 12%, rgba(255, 255, 255, 0.96) 0%, rgba(250, 250, 250, 0.45) 48%, transparent 78%),
-    radial-gradient(52% 48% at 86% 16%, rgba(212, 212, 216, 0.52) 0%, rgba(229, 229, 229, 0.22) 52%, transparent 78%),
+    radial-gradient(52% 48% at 86% 16%, rgba(212, 212, 212, 0.52) 0%, rgba(229, 229, 229, 0.22) 52%, transparent 78%),
     radial-gradient(58% 46% at 50% 56%, rgba(255, 255, 255, 0.85) 0%, rgba(245, 245, 245, 0.25) 46%, transparent 76%),
-    radial-gradient(46% 42% at 22% 88%, rgba(212, 212, 216, 0.42) 0%, transparent 74%),
-    linear-gradient(180deg, #FAFAFA 0%, #F5F5F5 52%, #EFEFF1 100%);
+    radial-gradient(46% 42% at 22% 88%, rgba(212, 212, 212, 0.42) 0%, transparent 74%),
+    linear-gradient(180deg, #FAFAFA 0%, #F5F5F5 52%, #F0F0F0 100%);
 }
 
 .mono-band {
   background-color: #F5F5F5;
   background-image:
     radial-gradient(54% 58% at 10% 20%, rgba(255, 255, 255, 0.88) 0%, transparent 74%),
-    radial-gradient(50% 54% at 90% 76%, rgba(212, 212, 216, 0.46) 0%, transparent 76%);
+    radial-gradient(50% 54% at 90% 76%, rgba(212, 212, 212, 0.46) 0%, transparent 76%);
 }
 
 .mono-band-alt {
   background-color: #FAFAFA;
   background-image:
-    radial-gradient(54% 56% at 86% 18%, rgba(212, 212, 216, 0.42) 0%, transparent 74%),
+    radial-gradient(54% 56% at 86% 18%, rgba(212, 212, 212, 0.42) 0%, transparent 74%),
     radial-gradient(52% 54% at 14% 82%, rgba(255, 255, 255, 0.92) 0%, transparent 74%);
 }
 
@@ -212,7 +212,7 @@ button,
   background-color: rgba(250, 250, 250, 0.62);
   background-image:
     radial-gradient(circle at 14% 16%, rgba(255, 255, 255, 0.85), transparent 46%),
-    radial-gradient(circle at 86% 20%, rgba(212, 212, 216, 0.34), transparent 46%),
+    radial-gradient(circle at 86% 20%, rgba(212, 212, 212, 0.34), transparent 46%),
     radial-gradient(rgba(10, 10, 10, 0.13) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 20px 20px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
@@ -317,7 +317,7 @@ button,
     158deg,
     rgba(16, 16, 16, 0.92) 0%,
     rgba(10, 10, 10, 0.90) 58%,
-    rgba(14, 14, 17, 0.93) 100%
+    rgba(14, 14, 14, 0.93) 100%
   );
   -webkit-backdrop-filter: blur(32px) saturate(110%);
   backdrop-filter: blur(32px) saturate(110%);
@@ -332,8 +332,8 @@ button,
 .dark .glass-nav {
   background: linear-gradient(
     180deg,
-    rgba(14, 14, 16, 0.82) 0%,
-    rgba(5, 5, 6, 0.76) 100%
+    rgba(14, 14, 14, 0.82) 0%,
+    rgba(5, 5, 5, 0.76) 100%
   );
   -webkit-backdrop-filter: blur(28px) saturate(110%);
   backdrop-filter: blur(28px) saturate(110%);
@@ -344,7 +344,7 @@ button,
 }
 
 .dark .mono-blueprint-grid {
-  background-color: rgba(8, 8, 10, 0.58);
+  background-color: rgba(8, 8, 8, 0.58);
   background-image:
     radial-gradient(circle at 14% 16%, rgba(255, 255, 255, 0.095), transparent 44%),
     radial-gradient(circle at 86% 20%, rgba(229, 229, 229, 0.075), transparent 44%),

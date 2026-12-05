@@ -817,7 +817,7 @@ export function ArchitectureDiagram() {
                     : edge.emphasis === 'secondary'
                       ? 'url(#arrow-secondary)'
                       : 'url(#arrow-dashed)';
-                const labelFill = isDark ? 'rgba(12, 12, 15, 0.94)' : 'rgba(255, 255, 255, 0.96)';
+                const labelFill = isDark ? 'rgba(12, 12, 12, 0.94)' : 'rgba(255, 255, 255, 0.96)';
                 const labelText = isDark ? '#FAFAFA' : '#0A0A0A';
                 const pulseClass = paused
                   ? 'flow-beam flow-beam-paused'
