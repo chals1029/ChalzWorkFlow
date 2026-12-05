@@ -15,64 +15,64 @@ export interface ToneStyle {
 
 export const TONE_STYLES: Record<AccentTone, ToneStyle> = {
   cobalt: {
-    tileBg: 'bg-[#EEF3FF] dark:bg-[#2861FF]/22',
-    tileBorder: 'border-[#2861FF]/20 dark:border-[#7EE6FF]/30',
-    tileIcon: 'text-[#2861FF] dark:text-[#7EE6FF]',
-    pillBg: 'bg-[#EEF3FF] dark:bg-[#2861FF]/22',
-    pillBorder: 'border-[#2861FF]/25 dark:border-[#7EE6FF]/30',
-    pillText: 'text-[#1E4ED8] dark:text-[#BFD7FF]',
-    ring: 'ring-[#2861FF]/35 dark:ring-[#7EE6FF]/45',
-    dot: 'bg-[#2861FF] dark:bg-[#7EE6FF]',
+    tileBg: 'bg-white dark:bg-white/14',
+    tileBorder: 'border-black/12 dark:border-white/25',
+    tileIcon: 'text-[#09090B] dark:text-white',
+    pillBg: 'bg-[#F4F4F5] dark:bg-white/12',
+    pillBorder: 'border-black/14 dark:border-white/22',
+    pillText: 'text-[#09090B] dark:text-[#FAFAFA]',
+    ring: 'ring-black/25 dark:ring-white/40',
+    dot: 'bg-[#09090B] dark:bg-white',
   },
   cyan: {
-    tileBg: 'bg-[#E6FBFF] dark:bg-[#7EE6FF]/16',
-    tileBorder: 'border-[#7EE6FF]/80 dark:border-[#7EE6FF]/35',
-    tileIcon: 'text-[#0284C7] dark:text-[#7EE6FF]',
-    pillBg: 'bg-[#E6FBFF] dark:bg-[#7EE6FF]/16',
-    pillBorder: 'border-[#7EE6FF] dark:border-[#7EE6FF]/35',
-    pillText: 'text-[#0369A1] dark:text-[#E6FBFF]',
-    ring: 'ring-[#0EA5E9]/35 dark:ring-[#7EE6FF]/45',
-    dot: 'bg-[#0EA5E9] dark:bg-[#7EE6FF]',
+    tileBg: 'bg-[#F4F4F5] dark:bg-white/12',
+    tileBorder: 'border-black/12 dark:border-white/22',
+    tileIcon: 'text-[#18181B] dark:text-[#F4F4F5]',
+    pillBg: 'bg-[#F4F4F5] dark:bg-white/10',
+    pillBorder: 'border-black/12 dark:border-white/20',
+    pillText: 'text-[#18181B] dark:text-[#E4E4E7]',
+    ring: 'ring-black/22 dark:ring-white/38',
+    dot: 'bg-[#27272A] dark:bg-[#E4E4E7]',
   },
   violet: {
-    tileBg: 'bg-[#F5F0FF] dark:bg-[#C9A6FF]/18',
-    tileBorder: 'border-[#C9A6FF]/75 dark:border-[#C9A6FF]/38',
-    tileIcon: 'text-[#7C3AED] dark:text-[#D8BFFF]',
-    pillBg: 'bg-[#F5F0FF] dark:bg-[#C9A6FF]/18',
-    pillBorder: 'border-[#C9A6FF]/85 dark:border-[#C9A6FF]/35',
-    pillText: 'text-[#6D28D9] dark:text-[#E5D4FF]',
-    ring: 'ring-[#8B5CF6]/35 dark:ring-[#C9A6FF]/45',
-    dot: 'bg-[#8B5CF6] dark:bg-[#C9A6FF]',
+    tileBg: 'bg-[#F4F4F5] dark:bg-white/12',
+    tileBorder: 'border-black/14 dark:border-white/24',
+    tileIcon: 'text-[#09090B] dark:text-white',
+    pillBg: 'bg-[#EFEFF1] dark:bg-white/10',
+    pillBorder: 'border-black/14 dark:border-white/20',
+    pillText: 'text-[#18181B] dark:text-[#E4E4E7]',
+    ring: 'ring-black/24 dark:ring-white/38',
+    dot: 'bg-[#3F3F46] dark:bg-[#D4D4D8]',
   },
   emerald: {
-    tileBg: 'bg-[#ECFDF5] dark:bg-[#10B981]/18',
-    tileBorder: 'border-[#10B981]/25 dark:border-[#34D399]/35',
-    tileIcon: 'text-[#059669] dark:text-[#6EE7B7]',
-    pillBg: 'bg-[#ECFDF5] dark:bg-[#10B981]/18',
-    pillBorder: 'border-[#10B981]/30 dark:border-[#34D399]/35',
-    pillText: 'text-[#047857] dark:text-[#A7F3D0]',
-    ring: 'ring-[#10B981]/35 dark:ring-[#34D399]/45',
-    dot: 'bg-[#10B981] dark:bg-[#34D399]',
+    tileBg: 'bg-white dark:bg-white/14',
+    tileBorder: 'border-black/14 dark:border-white/26',
+    tileIcon: 'text-[#09090B] dark:text-white',
+    pillBg: 'bg-white dark:bg-white/12',
+    pillBorder: 'border-black/16 dark:border-white/24',
+    pillText: 'text-[#09090B] dark:text-[#FAFAFA]',
+    ring: 'ring-black/25 dark:ring-white/40',
+    dot: 'bg-[#09090B] dark:bg-white',
   },
   amber: {
-    tileBg: 'bg-[#FFFBEB] dark:bg-[#F59E0B]/18',
-    tileBorder: 'border-[#F59E0B]/30 dark:border-[#FBBF24]/35',
-    tileIcon: 'text-[#D97706] dark:text-[#FCD34D]',
-    pillBg: 'bg-[#FFFBEB] dark:bg-[#F59E0B]/18',
-    pillBorder: 'border-[#F59E0B]/35 dark:border-[#FBBF24]/35',
-    pillText: 'text-[#B45309] dark:text-[#FDE68A]',
-    ring: 'ring-[#F59E0B]/35 dark:ring-[#FBBF24]/45',
-    dot: 'bg-[#F59E0B] dark:bg-[#FBBF24]',
+    tileBg: 'bg-[#F4F4F5] dark:bg-white/10',
+    tileBorder: 'border-black/14 dark:border-white/22',
+    tileIcon: 'text-[#27272A] dark:text-[#E4E4E7]',
+    pillBg: 'bg-[#F4F4F5] dark:bg-white/10',
+    pillBorder: 'border-black/14 dark:border-white/20',
+    pillText: 'text-[#27272A] dark:text-[#D4D4D8]',
+    ring: 'ring-black/20 dark:ring-white/35',
+    dot: 'bg-[#52525B] dark:bg-[#A1A1AA]',
   },
   slate: {
-    tileBg: 'bg-[#F1F5F9] dark:bg-white/12',
-    tileBorder: 'border-[#CBD5E1] dark:border-white/25',
-    tileIcon: 'text-[#334155] dark:text-[#E6FBFF]',
-    pillBg: 'bg-[#F1F5F9] dark:bg-white/12',
-    pillBorder: 'border-[#CBD5E1] dark:border-white/25',
-    pillText: 'text-[#334155] dark:text-[#E2E8F0]',
-    ring: 'ring-[#64748B]/30 dark:ring-white/35',
-    dot: 'bg-[#475569] dark:bg-[#CBD5E1]',
+    tileBg: 'bg-[#F4F4F5] dark:bg-white/10',
+    tileBorder: 'border-black/12 dark:border-white/20',
+    tileIcon: 'text-[#27272A] dark:text-[#E4E4E7]',
+    pillBg: 'bg-[#F4F4F5] dark:bg-white/10',
+    pillBorder: 'border-black/12 dark:border-white/20',
+    pillText: 'text-[#27272A] dark:text-[#E4E4E7]',
+    ring: 'ring-black/20 dark:ring-white/35',
+    dot: 'bg-[#52525B] dark:bg-[#A1A1AA]',
   },
 };
 
@@ -355,6 +355,53 @@ export const ARCHITECTURE_SCENARIOS: ArchScenario[] = [
 ];
 
 export type HarnessFilter = 'all' | 'antigravity' | 'codex' | 'cursor';
+
+export interface SubscriptionPlan {
+  id: 'gemini-pro' | 'gpt-plus' | 'cursor-pro';
+  seats: number;
+  seatsLabel: string;
+  planName: string;
+  harnessLabel: 'Antigravity' | 'Codex' | 'Cursor';
+  filterKey: Exclude<HarnessFilter, 'all'>;
+  provider: 'gemini' | 'openai' | 'cursor';
+  summary: string;
+}
+
+export const SUBSCRIPTIONS: SubscriptionPlan[] = [
+  {
+    id: 'gemini-pro',
+    seats: 4,
+    seatsLabel: '4×',
+    planName: 'Gemini Pro',
+    harnessLabel: 'Antigravity',
+    filterKey: 'antigravity',
+    provider: 'gemini',
+    summary:
+      'Parallel quota pool for Chief, UI Strategist, UI Builder, Flash Runners & Archivist.',
+  },
+  {
+    id: 'gpt-plus',
+    seats: 1,
+    seatsLabel: '1×',
+    planName: 'GPT Plus',
+    harnessLabel: 'Codex',
+    filterKey: 'codex',
+    provider: 'openai',
+    summary:
+      'Powers Systems Strategist (xhigh), Systems Builder, Read-Only Gatekeeper & Luna Runners.',
+  },
+  {
+    id: 'cursor-pro',
+    seats: 1,
+    seatsLabel: '1×',
+    planName: 'Cursor Pro',
+    harnessLabel: 'Cursor',
+    filterKey: 'cursor',
+    provider: 'cursor',
+    summary:
+      'Standby safety rail for Fallback (claude-opus-5-5 medium, Fast off) on quota limits.',
+  },
+];
 
 export interface ModelTaskAssignment {
   id: string;

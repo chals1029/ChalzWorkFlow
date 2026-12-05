@@ -4,6 +4,7 @@ import {
   Compass,
   Cpu,
   Crown,
+  Layers,
   LifeBuoy,
   Lock,
   Palette,
@@ -14,10 +15,13 @@ import {
 } from 'lucide-react';
 import {
   MODEL_TASK_ASSIGNMENTS,
+  SUBSCRIPTIONS,
   TONE_STYLES,
   type HarnessFilter,
   type ModelTaskAssignment,
+  type SubscriptionPlan,
 } from '../data/workflowData';
+import { CursorLogo, GeminiLogo, OpenAILogo } from './BrandIcons';
 
 function TaskIcon({
   icon,
@@ -50,12 +54,31 @@ function TaskIcon({
   }
 }
 
+function ProviderIcon({
+  provider,
+  className,
+}: {
+  provider: SubscriptionPlan['provider'];
+  className?: string;
+}) {
+  switch (provider) {
+    case 'gemini':
+      return <GeminiLogo className={className} />;
+    case 'openai':
+      return <OpenAILogo className={className} />;
+    case 'cursor':
+      return <CursorLogo className={className} />;
+  }
+}
+
 const HARNESS_FILTERS: Array<{ id: HarnessFilter; label: string }> = [
   { id: 'all', label: 'All Tasks (10)' },
   { id: 'antigravity', label: 'Antigravity' },
   { id: 'codex', label: 'Codex' },
   { id: 'cursor', label: 'Cursor' },
 ];
+
+const TOTAL_SEATS = SUBSCRIPTIONS.reduce((sum, s) => sum + s.seats, 0);
 
 export function ModelsSection() {
   const [filter, setFilter] = useState<HarnessFilter>('all');
@@ -65,22 +88,32 @@ export function ModelsSection() {
       ? MODEL_TASK_ASSIGNMENTS
       : MODEL_TASK_ASSIGNMENTS.filter((item) => item.harnessFilter.includes(filter));
 
+  function handleToggleSubFilter(key: Exclude<HarnessFilter, 'all'>) {
+    setFilter((prev) => (prev === key ? 'all' : key));
+  }
+
   return (
     <section
       id="models"
-      className="arctic-bloom-band-alt border-t border-white/70 py-14 dark:border-white/10 sm:py-20"
+      className="mono-band-alt border-t border-black/8 py-14 dark:border-white/10 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 font-mono text-xs font-semibold text-[#2861FF] dark:text-[#7EE6FF]">
-              <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Model Matrix</span>
-            </span>
-            <h2 className="mt-2.5 font-display text-3xl font-bold tracking-tight text-[#0B132B] dark:text-[#F8FAFC] sm:text-4xl">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 font-mono text-xs font-semibold text-[#09090B] dark:text-white">
+                <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Model Matrix</span>
+              </span>
+              <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-xs font-semibold text-[#52525B] dark:text-[#D4D4D8]">
+                <Layers className="h-3.5 w-3.5 text-[#09090B] dark:text-white" aria-hidden="true" />
+                <span>4× Gemini · 1× GPT · 1× Cursor</span>
+              </span>
+            </div>
+            <h2 className="mt-2.5 font-display text-3xl font-bold tracking-tight text-[#09090B] dark:text-white sm:text-4xl">
               Models by Specific Task
             </h2>
-            <p className="mt-1.5 text-sm font-medium text-[#334155] dark:text-[#CBD5E1] sm:text-base">
+            <p className="mt-1.5 text-sm font-medium text-[#52525B] dark:text-[#D4D4D8] sm:text-base">
               Exact harness, model, reasoning level, and guardrail for every role.
             </p>
           </div>
@@ -102,8 +135,8 @@ export function ModelsSection() {
                   className={[
                     'snap-item shrink-0 whitespace-nowrap min-h-[38px] rounded-full px-4 py-1.5 text-xs font-semibold transition-colors duration-150',
                     active
-                      ? 'bg-[#2861FF] text-white shadow-sm shadow-[#2861FF]/30'
-                      : 'text-[#1E293B] hover:bg-white/80 hover:text-[#0B132B] dark:text-[#CBD5E1] dark:hover:bg-white/12 dark:hover:text-white',
+                      ? 'bg-[#09090B] text-white shadow-sm dark:bg-white dark:text-[#050506]'
+                      : 'text-[#27272A] hover:bg-black/6 hover:text-[#09090B] dark:text-[#D4D4D8] dark:hover:bg-white/12 dark:hover:text-white',
                   ].join(' ')}
                 >
                   {item.label}
@@ -113,6 +146,77 @@ export function ModelsSection() {
           </div>
         </div>
 
+        {/* Active AI Subscriptions Strip (6 Seats) — clickable to toggle harness filter */}
+        <div className="mt-7">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono text-xs font-bold tracking-wider text-[#27272A] uppercase dark:text-[#D4D4D8]">
+              Active Subscriptions ({TOTAL_SEATS} Seats)
+            </span>
+            <span className="font-mono text-[11px] font-medium text-[#52525B] dark:text-[#A1A1AA]">
+              Click a subscription to filter roles below
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-3">
+            {SUBSCRIPTIONS.map((sub) => {
+              const selected = filter === sub.filterKey;
+              return (
+                <button
+                  key={sub.id}
+                  type="button"
+                  onClick={() => handleToggleSubFilter(sub.filterKey)}
+                  aria-pressed={selected}
+                  className={[
+                    'glass-card card-interactive group flex w-full flex-col justify-between rounded-3xl p-4.5 text-left',
+                    selected
+                      ? 'border-[#09090B] ring-2 ring-black/25 dark:border-white/80 dark:ring-white/35'
+                      : '',
+                  ].join(' ')}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        <span className="glass-orb flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/14 bg-white text-[#09090B] dark:border-white/25 dark:bg-white/14 dark:text-white">
+                          <ProviderIcon provider={sub.provider} className="h-5 w-5" />
+                        </span>
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <span className="rounded-full bg-[#09090B] px-2.5 py-0.5 font-mono text-xs font-bold text-white dark:bg-white dark:text-[#050506]">
+                              {sub.seatsLabel}
+                            </span>
+                            <h3 className="font-display text-base font-bold text-[#09090B] dark:text-white">
+                              {sub.planName}
+                            </h3>
+                          </div>
+                          <span className="mt-0.5 block font-mono text-[11px] font-medium text-[#52525B] dark:text-[#A1A1AA]">
+                            Harness: {sub.harnessLabel}
+                          </span>
+                        </div>
+                      </div>
+
+                      <span
+                        className={[
+                          'shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[10.5px] font-semibold',
+                          selected
+                            ? 'border-[#09090B] bg-[#09090B] text-white dark:border-white dark:bg-white dark:text-[#050506]'
+                            : 'border-black/14 bg-white/80 text-[#52525B] dark:border-white/20 dark:bg-white/10 dark:text-[#D4D4D8]',
+                        ].join(' ')}
+                      >
+                        {selected ? 'Active' : 'Filter'}
+                      </span>
+                    </div>
+
+                    <p className="mt-3 text-xs leading-relaxed font-medium text-[#27272A] dark:text-[#D4D4D8]">
+                      {sub.summary}
+                    </p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* 10-Card Model Matrix */}
         <div className="mt-7 grid grid-cols-1 gap-4 sm:mt-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {visibleItems.map((item) => {
             const tone = TONE_STYLES[item.tone];
@@ -135,30 +239,30 @@ export function ModelsSection() {
                     </span>
                   </div>
 
-                  <h3 className="mt-3.5 font-display text-[15px] font-bold leading-snug text-[#0B132B] dark:text-[#F8FAFC]">
+                  <h3 className="mt-3.5 font-display text-[15px] font-bold leading-snug text-[#09090B] dark:text-[#FAFAFA]">
                     {item.task}
                   </h3>
-                  <p className="mt-0.5 text-xs font-medium text-[#475569] dark:text-[#94A3B8]">
+                  <p className="mt-0.5 text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
                     {item.role}
                   </p>
 
-                  <div className="mt-3 rounded-2xl border border-white/80 bg-white/75 px-3 py-2 font-mono text-xs font-semibold text-[#0B132B] shadow-2xs dark:border-white/14 dark:bg-white/8 dark:text-[#E6FBFF]">
+                  <div className="mt-3 rounded-2xl border border-black/10 bg-white/80 px-3 py-2 font-mono text-xs font-semibold text-[#09090B] shadow-2xs dark:border-white/14 dark:bg-white/8 dark:text-white">
                     {item.model}
                   </div>
                 </div>
 
-                <div className="mt-3.5 space-y-2 border-t border-[#2861FF]/10 pt-3 dark:border-white/10">
+                <div className="mt-3.5 space-y-2 border-t border-black/8 pt-3 dark:border-white/10">
                   <div className="flex flex-wrap gap-1.5">
-                    <span className="rounded-full bg-[#E6FBFF] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#0369A1] dark:bg-[#7EE6FF]/16 dark:text-[#7EE6FF]">
+                    <span className="rounded-full bg-[#09090B]/8 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#09090B] dark:bg-white/14 dark:text-white">
                       {item.reasoning}
                     </span>
-                    <span className="rounded-full bg-white/85 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#1E293B] dark:bg-white/10 dark:text-[#E2E8F0]">
+                    <span className="rounded-full bg-white/85 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#27272A] dark:bg-white/8 dark:text-[#D4D4D8]">
                       {item.permission}
                     </span>
                   </div>
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#1E293B] dark:text-[#CBD5E1]">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#27272A] dark:text-[#D4D4D8]">
                     <ShieldAlert
-                      className="h-3.5 w-3.5 shrink-0 text-[#2861FF] dark:text-[#7EE6FF]"
+                      className="h-3.5 w-3.5 shrink-0 text-[#09090B] dark:text-white"
                       aria-hidden="true"
                     />
                     <span className="truncate">{item.guardrail}</span>

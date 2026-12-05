@@ -19,7 +19,7 @@ function applyThemeToDom(mode: ThemeMode) {
   document.documentElement.style.colorScheme = mode;
   const meta = document.getElementById('theme-color-meta');
   if (meta) {
-    meta.setAttribute('content', isDark ? '#050608' : '#E6FBFF');
+    meta.setAttribute('content', isDark ? '#050506' : '#F4F4F5');
   }
 }
 
