@@ -1,39 +1,39 @@
 <!doctype html>
-<html lang="en" data-type="software" class="dark scroll-smooth">
+<html lang="en" data-type="software" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
     />
-    <title>ChalzWorkFlow — 7 AI Agent Tiers &amp; 38 Curated Skills</title>
+    <title>ChalzWorkFlow | 7 AI Agent Roles &amp; 38 Curated Skills</title>
     <meta
       name="description"
-      content="How one operator runs 7 specialized AI agents, 6 gated delivery checkpoints, 38 curated skills, and async Obsidian vault memory."
+      content="How one developer runs 7 specialized AI roles, 6 review gates, 38 curated skills, and Graphify plus Obsidian Vault memory."
     />
     <meta name="page-type" content="software" />
     <meta name="site-kind" content="software" />
-    <meta name="color-scheme" content="dark light" />
-    <meta id="theme-color-meta" name="theme-color" content="#050505" />
+    <meta name="color-scheme" content="light dark" />
+    <meta id="theme-color-meta" name="theme-color" content="#FFFFFF" />
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('chalzworkflow-theme');
-          var theme = saved === 'light' ? 'light' : 'dark';
+          var saved = localStorage.getItem('chalzworkflow-theme-v2');
+          var theme = saved === 'dark' ? 'dark' : 'light';
           var isDark = theme === 'dark';
           document.documentElement.classList.toggle('dark', isDark);
           document.documentElement.style.colorScheme = theme;
           var meta = document.getElementById('theme-color-meta');
-          if (meta) meta.setAttribute('content', isDark ? '#050505' : '#F5F5F5');
+          if (meta) meta.setAttribute('content', isDark ? '#09090B' : '#FFFFFF');
         } catch (e) {
-          document.documentElement.classList.add('dark');
+          document.documentElement.classList.remove('dark');
         }
       })();
     </script>
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050505'/%3E%3Crect x='4' y='4' width='56' height='56' rx='13' fill='%23FFFFFF' fill-opacity='0.08' stroke='%23FFFFFF' stroke-opacity='0.45' stroke-width='2.2'/%3E%3Ccircle cx='32' cy='21' r='5.5' fill='%23FFFFFF'/%3E%3Ccircle cx='20' cy='42' r='5' fill='%23D4D4D4'/%3E%3Ccircle cx='44' cy='42' r='5' fill='%23A3A3A3'/%3E%3Cpath d='M32 26.5 L20 37 M32 26.5 L44 37 M25 42 L39 42' stroke='%23FFFFFF' stroke-opacity='0.85' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090B'/%3E%3Ccircle cx='32' cy='21' r='5.5' fill='%23FFFFFF'/%3E%3Ccircle cx='20' cy='42' r='5' fill='%23D4D4D8'/%3E%3Ccircle cx='44' cy='42' r='5' fill='%23A1A1AA'/%3E%3Cpath d='M32 26.5 L20 37 M32 26.5 L44 37 M25 42 L39 42' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -42,7 +42,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#F5F5F5] text-[#0A0A0A] dark:bg-[#050505] dark:text-[#FAFAFA] font-sans antialiased selection:bg-[#0A0A0A]/15 selection:text-[#0A0A0A] dark:selection:bg-white/25 dark:selection:text-white">
+  <body class="bg-[#FFFFFF] text-[#09090B] dark:bg-[#09090B] dark:text-[#FAFAFA] font-sans antialiased selection:bg-[#09090B] selection:text-white dark:selection:bg-white dark:selection:text-[#09090B]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

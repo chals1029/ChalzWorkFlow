@@ -15,64 +15,64 @@ export interface ToneStyle {
 
 export const TONE_STYLES: Record<AccentTone, ToneStyle> = {
   cobalt: {
-    tileBg: 'bg-white dark:bg-white/14',
-    tileBorder: 'border-black/12 dark:border-white/25',
+    tileBg: 'bg-[#FAFAFA] dark:bg-[#18181B]',
+    tileBorder: 'border-[#E4E4E7] dark:border-[#27272A]',
     tileIcon: 'text-[#2563EB] dark:text-[#60A5FA]',
-    pillBg: 'bg-[#F5F5F5] dark:bg-white/12',
-    pillBorder: 'border-black/14 dark:border-white/22',
-    pillText: 'text-[#0A0A0A] dark:text-[#FAFAFA]',
-    ring: 'ring-black/25 dark:ring-white/40',
-    dot: 'bg-[#0A0A0A] dark:bg-white',
+    pillBg: 'bg-[#F4F4F5] dark:bg-[#18181B]',
+    pillBorder: 'border-[#E4E4E7] dark:border-[#27272A]',
+    pillText: 'text-[#09090B] dark:text-[#FAFAFA]',
+    ring: 'ring-[#09090B] dark:ring-[#FAFAFA]',
+    dot: 'bg-[#2563EB] dark:bg-[#60A5FA]',
   },
   cyan: {
-    tileBg: 'bg-[#F5F5F5] dark:bg-white/12',
-    tileBorder: 'border-black/12 dark:border-white/22',
+    tileBg: 'bg-[#FAFAFA] dark:bg-[#18181B]',
+    tileBorder: 'border-[#E4E4E7] dark:border-[#27272A]',
     tileIcon: 'text-[#0284C7] dark:text-[#38BDF8]',
-    pillBg: 'bg-[#F5F5F5] dark:bg-white/10',
-    pillBorder: 'border-black/12 dark:border-white/20',
-    pillText: 'text-[#181818] dark:text-[#E5E5E5]',
-    ring: 'ring-black/22 dark:ring-white/38',
-    dot: 'bg-[#262626] dark:bg-[#E5E5E5]',
+    pillBg: 'bg-[#F4F4F5] dark:bg-[#18181B]',
+    pillBorder: 'border-[#E4E4E7] dark:border-[#27272A]',
+    pillText: 'text-[#09090B] dark:text-[#FAFAFA]',
+    ring: 'ring-[#09090B] dark:ring-[#FAFAFA]',
+    dot: 'bg-[#0284C7] dark:bg-[#38BDF8]',
   },
   violet: {
-    tileBg: 'bg-[#F5F5F5] dark:bg-white/12',
-    tileBorder: 'border-black/14 dark:border-white/24',
+    tileBg: 'bg-[#FAFAFA] dark:bg-[#18181B]',
+    tileBorder: 'border-[#E4E4E7] dark:border-[#27272A]',
     tileIcon: 'text-[#7C3AED] dark:text-[#A78BFA]',
-    pillBg: 'bg-[#F0F0F0] dark:bg-white/10',
-    pillBorder: 'border-black/14 dark:border-white/20',
-    pillText: 'text-[#181818] dark:text-[#E5E5E5]',
-    ring: 'ring-black/24 dark:ring-white/38',
-    dot: 'bg-[#404040] dark:bg-[#D4D4D4]',
+    pillBg: 'bg-[#F4F4F5] dark:bg-[#18181B]',
+    pillBorder: 'border-[#E4E4E7] dark:border-[#27272A]',
+    pillText: 'text-[#09090B] dark:text-[#FAFAFA]',
+    ring: 'ring-[#09090B] dark:ring-[#FAFAFA]',
+    dot: 'bg-[#7C3AED] dark:bg-[#A78BFA]',
   },
   emerald: {
-    tileBg: 'bg-white dark:bg-white/14',
-    tileBorder: 'border-black/14 dark:border-white/26',
+    tileBg: 'bg-[#FAFAFA] dark:bg-[#18181B]',
+    tileBorder: 'border-[#E4E4E7] dark:border-[#27272A]',
     tileIcon: 'text-[#059669] dark:text-[#34D399]',
-    pillBg: 'bg-white dark:bg-white/12',
-    pillBorder: 'border-black/16 dark:border-white/24',
-    pillText: 'text-[#0A0A0A] dark:text-[#FAFAFA]',
-    ring: 'ring-black/25 dark:ring-white/40',
-    dot: 'bg-[#0A0A0A] dark:bg-white',
+    pillBg: 'bg-[#F4F4F5] dark:bg-[#18181B]',
+    pillBorder: 'border-[#E4E4E7] dark:border-[#27272A]',
+    pillText: 'text-[#09090B] dark:text-[#FAFAFA]',
+    ring: 'ring-[#09090B] dark:ring-[#FAFAFA]',
+    dot: 'bg-[#059669] dark:bg-[#34D399]',
   },
   amber: {
-    tileBg: 'bg-[#F5F5F5] dark:bg-white/10',
-    tileBorder: 'border-black/14 dark:border-white/22',
+    tileBg: 'bg-[#FAFAFA] dark:bg-[#18181B]',
+    tileBorder: 'border-[#E4E4E7] dark:border-[#27272A]',
     tileIcon: 'text-[#D97706] dark:text-[#FBBF24]',
-    pillBg: 'bg-[#F5F5F5] dark:bg-white/10',
-    pillBorder: 'border-black/14 dark:border-white/20',
-    pillText: 'text-[#262626] dark:text-[#D4D4D4]',
-    ring: 'ring-black/20 dark:ring-white/35',
-    dot: 'bg-[#525252] dark:bg-[#A3A3A3]',
+    pillBg: 'bg-[#F4F4F5] dark:bg-[#18181B]',
+    pillBorder: 'border-[#E4E4E7] dark:border-[#27272A]',
+    pillText: 'text-[#09090B] dark:text-[#FAFAFA]',
+    ring: 'ring-[#09090B] dark:ring-[#FAFAFA]',
+    dot: 'bg-[#D97706] dark:bg-[#FBBF24]',
   },
   slate: {
-    tileBg: 'bg-[#F5F5F5] dark:bg-white/10',
-    tileBorder: 'border-black/12 dark:border-white/20',
+    tileBg: 'bg-[#FAFAFA] dark:bg-[#18181B]',
+    tileBorder: 'border-[#E4E4E7] dark:border-[#27272A]',
     tileIcon: 'text-[#4F46E5] dark:text-[#818CF8]',
-    pillBg: 'bg-[#F5F5F5] dark:bg-white/10',
-    pillBorder: 'border-black/12 dark:border-white/20',
-    pillText: 'text-[#262626] dark:text-[#E5E5E5]',
-    ring: 'ring-black/20 dark:ring-white/35',
-    dot: 'bg-[#525252] dark:bg-[#A3A3A3]',
+    pillBg: 'bg-[#F4F4F5] dark:bg-[#18181B]',
+    pillBorder: 'border-[#E4E4E7] dark:border-[#27272A]',
+    pillText: 'text-[#09090B] dark:text-[#FAFAFA]',
+    ring: 'ring-[#09090B] dark:ring-[#FAFAFA]',
+    dot: 'bg-[#4F46E5] dark:bg-[#818CF8]',
   },
 };
 
@@ -130,13 +130,13 @@ export const ARCHITECTURE_NODES: ArchNode[] = [
     id: 'operator',
     stage: 'command',
     role: 'You (Operator)',
-    shortTag: 'Human-in-the-loop',
+    shortTag: 'Human Decision Maker',
     model: 'Decision Maker',
     harness: 'Direct',
     access: 'Approves scope & specs',
     tone: 'slate',
     icon: 'user',
-    oneLiner: 'Sets direction, signs off on specs, and owns every ship call.',
+    oneLiner: 'Sets direction, approves plain English specs, and owns every release call.',
     handoffFrom: ['Goals & prompts'],
     handoffTo: ['Chief'],
   },
@@ -151,7 +151,7 @@ export const ARCHITECTURE_NODES: ArchNode[] = [
     subBadge: 'Dispatch Hub',
     tone: 'cobalt',
     icon: 'crown',
-    oneLiner: 'Reads Vault at start, dispatches every tier, and synthesizes results.',
+    oneLiner: 'Reads memory at start, delegates work to each specialist tier, and summarizes results.',
     handoffFrom: ['You (Operator)', '~/Vault on start'],
     handoffTo: ['UI Strategist', 'Systems Strategist', 'Runners'],
   },
@@ -166,7 +166,7 @@ export const ARCHITECTURE_NODES: ArchNode[] = [
     subBadge: 'Owns Max 2 Skills Router',
     tone: 'cyan',
     icon: 'compass',
-    oneLiner: 'Shapes UI, motion, and video architecture and picks at most 2 matching skills.',
+    oneLiner: 'Plans UI, motion, and video specs and picks at most 2 matching skills for the build.',
     handoffFrom: ['Chief'],
     handoffTo: ['UI Builder'],
   },
@@ -175,12 +175,12 @@ export const ARCHITECTURE_NODES: ArchNode[] = [
     stage: 'plan',
     role: 'Systems Strategist',
     shortTag: 'Backend & Invariants',
-    model: 'gpt-6.2-astra / sol xhigh',
+    model: 'gpt-6.3-astra high',
     harness: 'codex',
-    access: 'full-access · xhigh reasoning',
+    access: 'full-access · high reasoning',
     tone: 'cobalt',
     icon: 'server',
-    oneLiner: 'Designs backend architecture, API contracts, and concurrency invariants.',
+    oneLiner: 'Designs backend architecture, API contracts, data models, and safety invariants.',
     handoffFrom: ['Chief'],
     handoffTo: ['Systems Builder'],
   },
@@ -191,10 +191,10 @@ export const ARCHITECTURE_NODES: ArchNode[] = [
     shortTag: 'Frontend & Motion',
     model: 'gemini-4-hydrogen',
     harness: 'antigravity',
-    access: 'access: full-access · UI always Antigravity',
+    access: 'full-access · UI always Antigravity',
     tone: 'violet',
     icon: 'palette',
-    oneLiner: 'Builds React, Tailwind, and choreographed interfaces strictly on Antigravity.',
+    oneLiner: 'Builds React, Tailwind, and animated interfaces strictly on Antigravity.',
     handoffFrom: ['UI / Motion Strategist', 'Gate FAIL Fix'],
     handoffTo: ['Release Gatekeeper'],
   },
@@ -203,12 +203,12 @@ export const ARCHITECTURE_NODES: ArchNode[] = [
     stage: 'build',
     role: 'Systems Builder',
     shortTag: 'Backend & Rust',
-    model: 'gpt-6.2-sol high',
+    model: 'gpt-6.3-astra high',
     harness: 'codex',
-    access: 'access: full-access · workspace-write',
+    access: 'full-access · workspace-write',
     tone: 'cobalt',
     icon: 'cpu',
-    oneLiner: 'Implements APIs, Rust crates, compilers, and typed test suites.',
+    oneLiner: 'Implements APIs, Rust crates, build tools, and automated test suites.',
     handoffFrom: ['Systems Strategist', 'Gate FAIL Fix'],
     handoffTo: ['Release Gatekeeper'],
   },
@@ -217,12 +217,12 @@ export const ARCHITECTURE_NODES: ArchNode[] = [
     stage: 'build',
     role: 'Runners',
     shortTag: 'Parallel Sweeps',
-    model: 'gemini-3.8-flash / gpt-6-luna',
+    model: 'gemini-3.8-flash / gpt-6.2-sol',
     harness: 'antigravity / codex',
-    access: 'access: full-access · parallel bursts',
+    access: 'full-access · parallel bursts',
     tone: 'amber',
     icon: 'zap',
-    oneLiner: 'Run fast repo sweeps, verification commands, and parallel read checks.',
+    oneLiner: 'Run fast codebase sweeps, build verification commands, and parallel read checks.',
     handoffFrom: ['Chief'],
     handoffTo: ['Release Gatekeeper'],
   },
@@ -231,13 +231,13 @@ export const ARCHITECTURE_NODES: ArchNode[] = [
     stage: 'gate',
     role: 'Release Gatekeeper',
     shortTag: 'Independent Audit',
-    model: 'gpt-6.2-sol high',
+    model: 'gpt-6.3-astra high',
     harness: 'codex',
     access: 'full-access · sandbox: read-only',
-    subBadge: 'Auth escalation: gpt-6.2-astra',
+    subBadge: 'Read only · gpt-6.3-astra high',
     tone: 'emerald',
     icon: 'shield',
-    oneLiner: 'Read-only findings audit: PASS ships and logs Vault; FAIL loops back to Builders.',
+    oneLiner: 'Runs an independent read only audit. PASS ships and logs memory; FAIL sends fixes back to Builders.',
     handoffFrom: ['UI Builder', 'Systems Builder', 'Runners'],
     handoffTo: ['PASS → Ship + Archivist', 'FAIL ↺ Builders'],
   },
@@ -245,14 +245,14 @@ export const ARCHITECTURE_NODES: ArchNode[] = [
     id: 'archivist',
     stage: 'rail',
     role: 'Dedicated Archivist',
-    shortTag: 'Graphify × ~/Vault',
-    model: 'gemini-3.8-flash high / gpt-6.2-sol med',
+    shortTag: 'Graphify + ~/Vault',
+    model: 'gemini-3.8-flash high / gpt-6.3-astra high',
     harness: 'antigravity / codex',
     access: 'full-access · async background',
     subBadge: 'Graphify + Obsidian Combo',
     tone: 'cyan',
     icon: 'book',
-    oneLiner: 'Chief reads Graphify report + Vault Overview on start; Archivist updates both async on Ship.',
+    oneLiner: 'Updates the Graphify code report and Obsidian Vault notes asynchronously after milestones.',
     handoffFrom: ['PASS → Ship (async sync)'],
     handoffTo: ['Chief (read on start)'],
   },
@@ -267,7 +267,7 @@ export const ARCHITECTURE_NODES: ArchNode[] = [
     subBadge: 'Quota / outage backup only',
     tone: 'amber',
     icon: 'life-buoy',
-    oneLiner: 'Dormant standby harness activated only if primary model quotas or routes degrade.',
+    oneLiner: 'Stays dormant until primary model quotas or routes hit a limit.',
     handoffFrom: ['Chief (quota / outage)'],
     handoffTo: ['Standby Continuity'],
   },
@@ -276,8 +276,8 @@ export const ARCHITECTURE_NODES: ArchNode[] = [
 export const ARCHITECTURE_SCENARIOS: ArchScenario[] = [
   {
     id: 'all',
-    label: 'All Flow',
-    summary: 'Complete prompt-to-ship pipeline, read-only gate verdict, async Vault loop, and standby rail.',
+    label: 'Full System',
+    summary: 'Complete prompt to ship flow, read only release review, async memory sync, and backup rail.',
     activeNodes: [
       'operator',
       'chief',
@@ -324,7 +324,7 @@ export const ARCHITECTURE_SCENARIOS: ArchScenario[] = [
   {
     id: 'systems',
     label: 'Systems / Rust',
-    summary: 'Operator → Chief → Systems Strategist (xhigh) → Systems Builder (+ Runners) → Release Gatekeeper.',
+    summary: 'Operator → Chief → Systems Strategist (high) → Systems Builder (+ Runners) → Release Gatekeeper.',
     activeNodes: ['operator', 'chief', 'systems-strategist', 'systems-builder', 'runners', 'gatekeeper'],
     activeEdges: [
       'op-chief',
@@ -339,7 +339,7 @@ export const ARCHITECTURE_SCENARIOS: ArchScenario[] = [
   {
     id: 'gate',
     label: 'Release Gate',
-    summary: 'Read-only Gatekeeper verifies Builders & Runners: PASS triggers Ship + Archivist; FAIL loops back to Builders.',
+    summary: 'Read only Gatekeeper reviews Builders & Runners. PASS triggers Ship + Archivist; FAIL loops back for fixes.',
     activeNodes: ['ui-builder', 'systems-builder', 'runners', 'gatekeeper', 'archivist'],
     activeEdges: ['ui-gate', 'sys-gate', 'runners-gate', 'fail-loop', 'pass-archivist'],
     highlightVerdict: ['pass', 'fail'],
@@ -347,7 +347,7 @@ export const ARCHITECTURE_SCENARIOS: ArchScenario[] = [
   {
     id: 'vault',
     label: 'Memory Sync',
-    summary: 'Graphify × Obsidian combo: Chief reads GRAPH_REPORT.md + Vault on start; Archivist updates both async on Ship.',
+    summary: 'Chief reads GRAPH_REPORT.md + Vault at start; Archivist updates both in the background on Ship.',
     activeNodes: ['chief', 'gatekeeper', 'archivist'],
     activeEdges: ['pass-archivist', 'archivist-chief'],
     highlightVerdict: ['pass'],
@@ -377,7 +377,7 @@ export const SUBSCRIPTIONS: SubscriptionPlan[] = [
     filterKey: 'antigravity',
     provider: 'gemini',
     summary:
-      'Parallel quota pool for Chief, UI Strategist, UI Builder, Flash Runners & Archivist.',
+      'Parallel pool powering Chief, UI Strategist, UI Builder, Flash Runners, and Archivist.',
   },
   {
     id: 'gpt-plus',
@@ -388,7 +388,7 @@ export const SUBSCRIPTIONS: SubscriptionPlan[] = [
     filterKey: 'codex',
     provider: 'openai',
     summary:
-      'Powers Systems Strategist (xhigh), Systems Builder, Read-Only Gatekeeper & Luna Runners.',
+      'Powers Systems Strategist, Systems Builder, Read Only Gatekeeper (gpt-6.3-astra high), and Sol Runners.',
   },
   {
     id: 'cursor-pro',
@@ -399,7 +399,7 @@ export const SUBSCRIPTIONS: SubscriptionPlan[] = [
     filterKey: 'cursor',
     provider: 'cursor',
     summary:
-      'Standby safety rail for Fallback (claude-opus-5-5 medium, Fast off) on quota limits.',
+      'Standby backup rail for Fallback (claude-opus-5-5 medium, Fast off) whenever primary limits hit.',
   },
 ];
 
@@ -437,33 +437,33 @@ export const MODEL_TASK_ASSIGNMENTS: ModelTaskAssignment[] = [
     model: 'gemini-4-neon',
     reasoning: 'adaptive',
     permission: 'full-access',
-    guardrail: 'Codex never Chief',
+    guardrail: 'Codex never runs as Chief',
     tone: 'cobalt',
     icon: 'crown',
   },
   {
     id: 'ui-strategy',
-    task: 'UI / Motion / Video Strategy',
+    task: 'UI, Motion & Video Strategy',
     role: 'Strategist',
     harness: 'antigravity',
     harnessFilter: ['antigravity'],
     model: 'gemini-4-neon',
     reasoning: 'high',
     permission: 'full-access',
-    guardrail: 'Never gemini-4-carbon',
+    guardrail: 'Never use gemini-4-carbon',
     tone: 'cyan',
     icon: 'compass',
   },
   {
     id: 'backend-strategy',
-    task: 'Backend / Systems Strategy',
+    task: 'Backend & Systems Strategy',
     role: 'Strategist',
     harness: 'codex',
     harnessFilter: ['codex'],
-    model: 'gpt-6.2-astra / gpt-6.2-sol',
-    reasoning: 'xhigh',
+    model: 'gpt-6.3-astra',
+    reasoning: 'high',
     permission: 'full-access',
-    guardrail: 'Architecture & invariants',
+    guardrail: 'Owns invariants & GPT backup',
     tone: 'cobalt',
     icon: 'server',
   },
@@ -476,20 +476,20 @@ export const MODEL_TASK_ASSIGNMENTS: ModelTaskAssignment[] = [
     model: 'gemini-4-hydrogen',
     reasoning: 'default',
     permission: 'full-access',
-    guardrail: 'UI always Antigravity',
+    guardrail: 'UI always stays on Antigravity',
     tone: 'violet',
     icon: 'palette',
   },
   {
     id: 'systems-building',
-    task: 'Backend / Rust / Systems',
+    task: 'Backend, Rust & Systems',
     role: 'Systems Builder',
     harness: 'codex',
     harnessFilter: ['codex'],
-    model: 'gpt-6.2-sol',
+    model: 'gpt-6.3-astra',
     reasoning: 'high',
     permission: 'full-access',
-    guardrail: 'Typed & tested builds',
+    guardrail: 'Typed, verified builds required',
     tone: 'cobalt',
     icon: 'cpu',
   },
@@ -499,10 +499,10 @@ export const MODEL_TASK_ASSIGNMENTS: ModelTaskAssignment[] = [
     role: 'Runners',
     harness: 'antigravity / codex',
     harnessFilter: ['antigravity', 'codex'],
-    model: 'gemini-3.8-flash / gpt-6-luna',
-    reasoning: 'fast',
+    model: 'gemini-3.8-flash / gpt-6.2-sol',
+    reasoning: 'fast / low to med',
     permission: 'full-access',
-    guardrail: 'Parallel read & test runs',
+    guardrail: 'Parallel reads and test runs',
     tone: 'amber',
     icon: 'zap',
   },
@@ -512,8 +512,8 @@ export const MODEL_TASK_ASSIGNMENTS: ModelTaskAssignment[] = [
     role: 'Dedicated Archivist',
     harness: 'antigravity / codex',
     harnessFilter: ['antigravity', 'codex'],
-    model: 'gemini-3.8-flash / gpt-6.2-sol',
-    reasoning: 'high / medium',
+    model: 'gemini-3.8-flash / gpt-6.3-astra',
+    reasoning: 'high',
     permission: 'async background',
     guardrail: 'Zero secrets in Vault or graph',
     tone: 'cyan',
@@ -521,27 +521,27 @@ export const MODEL_TASK_ASSIGNMENTS: ModelTaskAssignment[] = [
   },
   {
     id: 'release-audit',
-    task: 'Pre-Ship Release Audit',
+    task: 'Pre Ship Release Audit',
     role: 'Release Gatekeeper',
     harness: 'codex',
     harnessFilter: ['codex'],
-    model: 'gpt-6.2-sol',
+    model: 'gpt-6.3-astra',
     reasoning: 'high',
     permission: 'sandbox: read-only',
-    guardrail: 'Findings only, no edits',
+    guardrail: 'Findings only, zero code edits',
     tone: 'emerald',
     icon: 'shield',
   },
   {
     id: 'security-audit',
-    task: 'Deep Security / Auth Audit',
-    role: 'Security Escalation',
+    task: 'Deep Security & Auth Audit',
+    role: 'Security Gate',
     harness: 'codex',
     harnessFilter: ['codex'],
-    model: 'gpt-6.2-astra',
+    model: 'gpt-6.3-astra',
     reasoning: 'high',
     permission: 'sandbox: read-only',
-    guardrail: 'Auth & boundary threats',
+    guardrail: 'Auth & boundary threat review',
     tone: 'emerald',
     icon: 'lock',
   },
@@ -554,7 +554,7 @@ export const MODEL_TASK_ASSIGNMENTS: ModelTaskAssignment[] = [
     model: 'claude-opus-5-5',
     reasoning: 'medium',
     permission: 'standby',
-    guardrail: 'Fast off',
+    guardrail: 'Fast off, used only on limits',
     tone: 'amber',
     icon: 'life-buoy',
   },
@@ -575,7 +575,7 @@ export const SIZING_OPTIONS: SizingOption[] = [
   {
     id: 'lean',
     label: 'Lean',
-    eta: '15–30 min',
+    eta: '15 to 30 min',
     badge: 'Quick fix',
     activeGates: [1, 2, 4, 6],
     checks: ['Direct Builder', 'Build proof', 'Fast ship'],
@@ -583,18 +583,18 @@ export const SIZING_OPTIONS: SizingOption[] = [
   {
     id: 'standard',
     label: 'Standard',
-    eta: '1–3 hrs',
+    eta: '1 to 3 hrs',
     badge: 'Default',
     activeGates: [1, 2, 3, 4, 5, 6],
-    checks: ['Strategist + 2 Skills', 'Spec sign-off', 'Read-only Gatekeeper', 'Async Vault'],
+    checks: ['Strategist + 2 Skills', 'Spec sign off', 'Read only Gatekeeper', 'Async Vault'],
   },
   {
     id: 'thorough',
     label: 'Thorough',
     eta: 'Half day+',
-    badge: 'High-stakes',
+    badge: 'High stakes',
     activeGates: [1, 2, 3, 4, 5, 6],
-    checks: ['Domain benchmarks', 'Astra security escalation', 'Stress tests', 'Full Vault log'],
+    checks: ['Domain benchmarks', 'GPT-6.3-Astra security audit', 'Stress tests', 'Full Vault log'],
   },
 ];
 
@@ -619,7 +619,7 @@ export const DELIVERY_GATES: DeliveryGate[] = [
     model: 'gemini-4-neon',
     tone: 'cyan',
     icon: 'compass',
-    checkpoints: ['Read AGENTS.md & Vault', 'One question at a time', 'Flag unknowns early'],
+    checkpoints: ['Read AGENTS.md & Vault notes', 'Ask one clarifying question at a time', 'Flag unknowns openly'],
     exitProof: 'Confirmed intent',
   },
   {
@@ -630,7 +630,7 @@ export const DELIVERY_GATES: DeliveryGate[] = [
     model: 'Sizing Gate',
     tone: 'cobalt',
     icon: 'sliders',
-    checkpoints: ['Pick Lean / Standard / Thorough', 'Set scope & ETA', 'Cite domain benchmarks'],
+    checkpoints: ['Pick Lean, Standard, or Thorough', 'Lock scope and time estimate', 'Cite real domain benchmarks'],
     exitProof: 'Locked tier & scope',
   },
   {
@@ -638,10 +638,10 @@ export const DELIVERY_GATES: DeliveryGate[] = [
     code: '03',
     title: 'Spec',
     owner: 'Strategist',
-    model: 'neon high / astra xhigh',
+    model: 'neon high / astra high',
     tone: 'violet',
     icon: 'file-check',
-    checkpoints: ['Route max 2 skills', 'Plain-English spec', 'Explicit operator go-ahead'],
+    checkpoints: ['Select at most 2 specialist skills', 'Write a plain English build spec', 'Get explicit operator go ahead'],
     exitProof: 'Approved build spec',
   },
   {
@@ -649,10 +649,10 @@ export const DELIVERY_GATES: DeliveryGate[] = [
     code: '04',
     title: 'Build',
     owner: 'UI / Systems Builders',
-    model: 'hydrogen / gpt-6.2-sol',
+    model: 'hydrogen / gpt-6.3-astra',
     tone: 'cobalt',
     icon: 'blocks',
-    checkpoints: ['UI on Antigravity only', 'Parallel Runner sweeps', 'Real command output'],
+    checkpoints: ['Keep UI work on Antigravity', 'Run parallel Runner verification sweeps', 'Paste real command output as proof'],
     exitProof: 'Green build + tests',
   },
   {
@@ -660,10 +660,10 @@ export const DELIVERY_GATES: DeliveryGate[] = [
     code: '05',
     title: 'Gate',
     owner: 'Release Gatekeeper',
-    model: 'gpt-6.2-sol read-only',
+    model: 'gpt-6.3-astra read-only',
     tone: 'emerald',
     icon: 'shield-check',
-    checkpoints: ['Secrets & paths scan', 'Live visual & diff check', 'Escalate auth to astra'],
+    checkpoints: ['Scan secrets, tokens, and personal paths', 'Verify visual layout and diff accuracy', 'Review auth and boundary threats'],
     exitProof: 'Zero blocker findings',
   },
   {
@@ -674,7 +674,7 @@ export const DELIVERY_GATES: DeliveryGate[] = [
     model: 'flash high (async)',
     tone: 'amber',
     icon: 'rocket',
-    checkpoints: ['Deploy / push on request', 'Verify live URL & hashes', 'Sync ~/Vault async'],
+    checkpoints: ['Deploy or push when requested', 'Verify live URLs and release hashes', 'Sync ~/Vault in the background'],
     exitProof: 'Verified release + Vault',
   },
 ];
@@ -730,7 +730,7 @@ export const SKILL_ROUTING_RULES: SkillRouteRule[] = [
     icon: 'activity',
   },
   {
-    task: 'Pre-Ship Audit',
+    task: 'Pre Ship Audit',
     skills: ['web-design-guidelines', 'break-ui'],
     tone: 'emerald',
     icon: 'shield',
@@ -761,19 +761,19 @@ export const STARTER_TEMPLATES: Record<
 
 ## Communication
 - Keep responses concise (under 150 words unless detail is requested).
-- Answer what was asked, then stop. Never build without explicit go-ahead.
+- Answer what was asked, then stop. Never build without explicit go ahead.
 - Pair options with clear tradeoffs and a recommendation; the operator decides.
 - Read files before describing them; flag unknowns openly.
 
 ## Agent Tiers (Zeron)
-- Always spawn subagents with \`access: full-access\` (pair read-only roles with \`sandbox: read-only\`).
+- Always spawn subagents with \`access: full-access\` (pair read only roles with \`sandbox: read-only\`).
 - Chief: \`antigravity / gemini-4-neon\` (Codex never runs as Chief).
-- Strategist (+ Skill Routing): \`antigravity / gemini-4-neon\` (\`high\`, UI/motion/video) or \`codex / gpt-6.2-astra\` / \`gpt-6.2-sol\` (\`xhigh\`, backend/systems). Never \`gemini-4-carbon\`.
+- Strategist (+ Skill Routing): \`antigravity / gemini-4-neon\` (\`high\`, UI/motion/video) or \`codex / gpt-6.3-astra\` (\`high\`, backend/systems & GPT backup). Never \`gemini-4-carbon\`.
 - UI Builder: \`antigravity / gemini-4-hydrogen\` (UI stays on Antigravity).
-- Systems Builder: \`codex / gpt-6.2-sol\` (\`high\`).
-- Runners: \`antigravity / gemini-3.8-flash\` or \`codex / gpt-6-luna\`.
-- Dedicated Archivist: \`antigravity / gemini-3.8-flash\` (\`high\`) or \`codex / gpt-6.2-sol\` (\`medium\`).
-- Release Gatekeeper: \`codex / gpt-6.2-sol\` (\`high\`, \`sandbox: read-only\`; escalate auth/security to \`gpt-6.2-astra\`).
+- Systems Builder: \`codex / gpt-6.3-astra\` (\`high\`).
+- Runners: \`antigravity / gemini-3.8-flash\` or \`codex / gpt-6.2-sol\`.
+- Dedicated Archivist: \`antigravity / gemini-3.8-flash\` (\`high\`) or \`codex / gpt-6.3-astra\` (\`high\`).
+- Release Gatekeeper: \`codex / gpt-6.3-astra\` (\`high\`, \`sandbox: read-only\`).
 - Fallback: \`cursor / claude-opus-5-5\` (\`medium\`, Fast off).
 
 ## Skill Routing (Max 2 Per Task)
@@ -781,7 +781,7 @@ export const STARTER_TEMPLATES: Record<
 - Product UI & finish gate: \`anti-ui-slop\`.
 - Component polish: \`emil-design-eng\`.
 - Motion: narrowest match (\`animate\`, \`choreograph\`, \`gestures\`, \`animation-performance\`, \`remove-animations\`).
-- Pre-ship audit: \`web-design-guidelines\` + \`break-ui\`.
+- Pre ship audit: \`web-design-guidelines\` + \`break-ui\`.
 - Mobile / native: \`mobile-native\`, \`apple-design\`, or \`animate-expo\`.
 - Video: \`hyperframes\` + \`media-use\`.
 
@@ -795,7 +795,7 @@ export const STARTER_TEMPLATES: Record<
   },
   agents: {
     filename: 'AGENTS.md',
-    subtitle: 'Per-Project Rules Template',
+    subtitle: 'Per Project Rules Template',
     location: '<repo-root>/AGENTS.md',
     content: `# <AppName> Project Rules
 
@@ -804,14 +804,14 @@ export const STARTER_TEMPLATES: Record<
 - Design tokens live in \`src/index.css\`; keep visual hierarchy crisp and consistent.
 
 ## Scope & Guardrails
-- Keep repo public-safe: zero local usernames, OS drive paths, secrets, or tokens.
+- Keep repo public safe: zero local usernames, OS drive paths, secrets, or tokens.
 - Use portable paths (\`~/Vault\`, \`~/.gemini/config/skills\`, \`~/.gemini/skills\`).
 - Mark every key call as \`Fixed by Operator\`, \`Delegated\`, or \`Unresolved\`.
 
 ## Required Verification Before Ship
 1. Run \`npm run build\` (\`tsc -b && vite build\`) and paste real output.
 2. Inspect desktop and mobile layouts visually; confirm zero overflow or broken contrast.
-3. Run Independent Release Gatekeeper (\`codex / gpt-6.2-sol\`, \`sandbox: read-only\`) before any public push or deploy.
+3. Run Independent Release Gatekeeper (\`codex / gpt-6.3-astra\` \`high\`, \`sandbox: read-only\`) before any public push or deploy.
 4. Dispatch Archivist to update \`~/Vault/Projects/<AppName>/\` and refresh \`graphify-out/\` asynchronously.
 `,
   },

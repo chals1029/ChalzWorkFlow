@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   Bug,
   Check,
@@ -53,6 +53,7 @@ interface SkillDocModalProps {
 }
 
 export function SkillDocModal({ skill, onClose }: SkillDocModalProps) {
+  const shouldReduceMotion = useReducedMotion();
   const [docCopyStatus, setDocCopyStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
   const [pathCopyStatus, setPathCopyStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
   const docTimerRef = useRef<number | null>(null);
@@ -181,64 +182,47 @@ export function SkillDocModal({ skill, onClose }: SkillDocModalProps) {
           aria-modal="true"
           aria-labelledby="skill-modal-title"
         >
-          {/* Frosted backdrop */}
+          {/* Solid dimmed backdrop (zero backdrop-blur) */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.16, ease: 'easeOut' }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/35 backdrop-blur-md dark:bg-black/74"
+            className="fixed inset-0 bg-black/55 dark:bg-black/75"
             aria-hidden="true"
           />
 
-          {/* Mobile frosted bottom sheet (<sm) / Desktop centered frosted modal (sm+) */}
+          {/* Solid High-Contrast Modal Panel */}
           <motion.div
             ref={dialogPanelRef}
-            initial={{ opacity: 0, scale: 0.97, y: 20 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.98, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.98, y: 16 }}
-            transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-            className="glass-sheet relative z-10 flex max-h-[90dvh] w-full max-w-4xl flex-col overflow-hidden rounded-t-[28px] sm:max-h-[88dvh] sm:rounded-[32px]"
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.98, y: 10 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.18, ease: 'easeOut' }}
+            className="relative z-10 flex max-h-[90dvh] w-full max-w-4xl flex-col overflow-hidden rounded-t-2xl border border-[#E4E4E7] bg-[#FFFFFF] shadow-xl dark:border-[#27272A] dark:bg-[#111114] sm:max-h-[88dvh] sm:rounded-2xl"
           >
-            {/* Top specular hairline */}
-            <div
-              className="h-px w-full bg-gradient-to-r from-transparent via-black/30 to-transparent dark:via-white/55"
-              aria-hidden="true"
-            />
-
-            {/* Native sheet handle pill on mobile */}
-            <div
-              className="flex justify-center bg-white/85 pt-2.5 dark:bg-white/[0.04] sm:hidden"
-              aria-hidden="true"
-            >
-              <span className="h-1.5 w-11 rounded-full bg-black/20 dark:bg-white/25" />
-            </div>
-
-            {/* Header */}
-            <div className="border-b border-black/10 bg-white/85 px-4 py-3.5 dark:border-white/12 dark:bg-white/[0.04] sm:px-6 sm:py-4">
+            <div className="border-b border-[#E4E4E7] bg-[#FAFAFA] px-4 py-4 dark:border-[#27272A] dark:bg-[#18181B] sm:px-6">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-3">
                   <span
-                    className={`glass-orb flex h-11 w-11 shrink-0 items-center justify-center rounded-full border ${tone.tileBg} ${tone.tileBorder}`}
+                    className={`flex size-10 shrink-0 items-center justify-center rounded-xl border ${tone.tileBg} ${tone.tileBorder}`}
                   >
-                    <CategoryGlyph icon={categoryMeta.icon} className={`h-5 w-5 ${tone.tileIcon}`} />
+                    <CategoryGlyph icon={categoryMeta.icon} className={`size-5 ${tone.tileIcon}`} />
                   </span>
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <h2
                         id="skill-modal-title"
-                        className="truncate font-mono text-base font-bold text-[#0A0A0A] dark:text-white sm:text-xl"
+                        className="truncate font-mono text-base font-bold text-[#09090B] dark:text-[#FAFAFA] sm:text-xl"
                       >
                         {skill.slug}
                       </h2>
-                      <span
-                        className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${tone.pillBg} ${tone.pillBorder} ${tone.pillText}`}
-                      >
+                      <span className="rounded-md border border-[#E4E4E7] bg-[#FFFFFF] px-2 py-0.5 text-[11px] font-semibold text-[#3F3F46] dark:border-[#27272A] dark:bg-[#111114] dark:text-[#D4D4D8]">
                         {categoryMeta.label}
                       </span>
                     </div>
-                    <p className="mt-0.5 text-xs font-medium text-[#525252] dark:text-[#D4D4D4]">
+                    <p className="mt-0.5 text-xs text-[#52525B] dark:text-[#A1A1AA]">
                       Full sanitized SKILL.md instruction file
                     </p>
                   </div>
@@ -249,40 +233,39 @@ export function SkillDocModal({ skill, onClose }: SkillDocModalProps) {
                   type="button"
                   onClick={onClose}
                   aria-label="Close skill viewer"
-                  className="glass-pill btn-tactile inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#0A0A0A] hover:border-black/30 dark:text-white dark:hover:border-white/45"
+                  className="btn-tactile inline-flex size-10 shrink-0 items-center justify-center rounded-lg border border-[#E4E4E7] bg-[#FFFFFF] text-[#09090B] hover:border-[#A1A1AA] dark:border-[#27272A] dark:bg-[#111114] dark:text-[#FAFAFA]"
                 >
-                  <X className="h-5 w-5" aria-hidden="true" />
+                  <X className="size-5" aria-hidden="true" />
                 </button>
               </div>
 
-              {/* Install Path + Primary Thumb-Friendly Actions */}
-              <div className="mt-3.5 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex min-w-0 items-center gap-2 rounded-full border border-black/12 bg-[#F5F5F5]/90 px-3.5 py-1.5 shadow-2xs dark:border-white/16 dark:bg-white/8">
+              <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex min-w-0 items-center gap-2 rounded-lg border border-[#E4E4E7] bg-[#FFFFFF] px-3 py-1.5 dark:border-[#27272A] dark:bg-[#111114]">
                   <FolderOpen
-                    className="h-4 w-4 shrink-0 text-[#0A0A0A] dark:text-white"
+                    className="size-4 shrink-0 text-[#09090B] dark:text-[#FAFAFA]"
                     aria-hidden="true"
                   />
-                  <code className="truncate font-mono text-xs font-medium text-[#0A0A0A] dark:text-[#FAFAFA]">
+                  <code className="truncate font-mono text-xs text-[#09090B] dark:text-[#FAFAFA]">
                     {skill.installPath}
                   </code>
                   <button
                     type="button"
                     onClick={handleCopyPath}
-                    className="btn-tactile ml-auto inline-flex min-h-[30px] shrink-0 items-center gap-1 rounded-full bg-[#0A0A0A] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#262626] dark:bg-white/16 dark:text-white dark:hover:bg-white/24"
+                    className="btn-tactile ml-auto inline-flex min-h-[28px] shrink-0 items-center gap-1 rounded-md bg-[#09090B] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#27272A] dark:bg-[#FAFAFA] dark:text-[#09090B]"
                   >
                     {pathCopyStatus === 'copied' ? (
                       <>
-                        <Check className="h-3 w-3" aria-hidden="true" />
+                        <Check className="size-3" aria-hidden="true" />
                         <span>Copied</span>
                       </>
                     ) : pathCopyStatus === 'failed' ? (
                       <>
-                        <Copy className="h-3 w-3" aria-hidden="true" />
+                        <Copy className="size-3" aria-hidden="true" />
                         <span>Unavailable</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="h-3 w-3" aria-hidden="true" />
+                        <Copy className="size-3" aria-hidden="true" />
                         <span>Copy Path</span>
                       </>
                     )}
@@ -293,22 +276,22 @@ export function SkillDocModal({ skill, onClose }: SkillDocModalProps) {
                   <button
                     type="button"
                     onClick={handleCopyMarkdown}
-                    className="btn-tactile inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-[#0A0A0A] px-4 py-2 text-xs font-semibold text-white shadow-md shadow-black/20 hover:bg-[#262626] dark:bg-white dark:text-[#050505] dark:shadow-white/15 dark:hover:bg-[#E5E5E5] sm:min-h-[40px]"
+                    className="btn-tactile inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg bg-[#09090B] px-4 py-2 text-xs font-semibold text-white hover:bg-[#27272A] dark:bg-[#FAFAFA] dark:text-[#09090B] dark:hover:bg-[#E4E4E7]"
                   >
                     {docCopyStatus === 'copied' ? (
                       <>
-                        <Check className="h-4 w-4" aria-hidden="true" />
+                        <Check className="size-4" aria-hidden="true" />
                         <span>Copied SKILL.md</span>
                       </>
                     ) : docCopyStatus === 'failed' ? (
                       <>
-                        <Copy className="h-4 w-4" aria-hidden="true" />
+                        <Copy className="size-4" aria-hidden="true" />
                         <span>Copy unavailable</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="h-4 w-4" aria-hidden="true" />
-                        <span>Copy Full SKILL.md</span>
+                        <Copy className="size-4" aria-hidden="true" />
+                        <span>Copy SKILL.md</span>
                       </>
                     )}
                   </button>
@@ -316,17 +299,16 @@ export function SkillDocModal({ skill, onClose }: SkillDocModalProps) {
                   <button
                     type="button"
                     onClick={handleDownload}
-                    className="glass-pill btn-tactile inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-[#0A0A0A] hover:border-black/30 dark:text-white dark:hover:border-white/45 sm:min-h-[40px]"
+                    className="btn-tactile inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-[#E4E4E7] bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#09090B] hover:border-[#A1A1AA] dark:border-[#27272A] dark:bg-[#111114] dark:text-[#FAFAFA]"
                   >
-                    <Download className="h-4 w-4 text-[#0A0A0A] dark:text-white" aria-hidden="true" />
+                    <Download className="size-4" aria-hidden="true" />
                     <span>Download</span>
                   </button>
                 </div>
               </div>
             </div>
 
-            {/* Rendered Markdown Body with safe-area bottom inset */}
-            <div className="mono-scroll safe-bottom flex-1 overflow-y-auto px-4 pt-5 sm:px-6">
+            <div className="mono-scroll safe-bottom flex-1 overflow-y-auto bg-[#FFFFFF] px-4 pt-5 dark:bg-[#111114] sm:px-6">
               <MarkdownView markdown={skill.markdown} />
             </div>
           </motion.div>

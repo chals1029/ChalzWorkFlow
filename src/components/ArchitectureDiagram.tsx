@@ -158,56 +158,56 @@ function BlueprintCard({
       aria-pressed={selected}
       aria-expanded={inlineDetails ? selected : undefined}
       className={[
-        'blueprint-node-glass card-interactive group relative z-10 flex w-full flex-col rounded-2xl p-3 text-left transition-opacity duration-200',
+        'card-interactive group relative z-10 flex w-full flex-col rounded-xl bg-[#FFFFFF] p-3 text-left transition-opacity duration-200 dark:bg-[#111114]',
         dashedStandby ? 'border border-dashed' : 'border',
         featured
           ? selected
-            ? 'border-[#0A0A0A] ring-2 ring-black/25 dark:border-white/75 dark:ring-white/35'
-            : 'border-black/35 dark:border-white/40'
+            ? 'border-[#09090B] ring-1 ring-[#09090B] dark:border-[#FAFAFA] dark:ring-[#FAFAFA]'
+            : 'border-[#71717A] dark:border-[#52525B]'
           : dashedStandby
             ? selected
-              ? 'border-[#0A0A0A] ring-2 ring-black/20 dark:border-white/65 dark:ring-white/30'
-              : 'border-black/28 dark:border-white/28'
+              ? 'border-[#09090B] ring-1 ring-[#09090B] dark:border-[#FAFAFA] dark:ring-[#FAFAFA]'
+              : 'border-[#A1A1AA] dark:border-[#3F3F46]'
             : selected
-              ? 'border-[#0A0A0A] ring-2 ring-black/22 dark:border-white/70 dark:ring-white/35'
-              : 'border-white/85 dark:border-white/18',
-        dimmed ? 'opacity-35' : 'opacity-100',
+              ? 'border-[#09090B] ring-1 ring-[#09090B] dark:border-[#FAFAFA] dark:ring-[#FAFAFA]'
+              : 'border-[#E4E4E7] dark:border-[#27272A]',
+        dimmed ? 'opacity-30' : 'opacity-100',
       ].join(' ')}
     >
       <div className="flex items-center gap-2.5">
         <span
-          className={`glass-orb flex h-9 w-9 shrink-0 items-center justify-center rounded-full border ${tone.tileBg} ${tone.tileBorder}`}
+          className={`flex size-9 shrink-0 items-center justify-center rounded-lg border ${tone.tileBg} ${tone.tileBorder}`}
         >
-          <NodeIcon icon={node.icon} className={`h-4.5 w-4.5 ${tone.tileIcon}`} />
+          <NodeIcon icon={node.icon} className={`size-4.5 ${tone.tileIcon}`} />
         </span>
 
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-1.5">
-            <span className="truncate font-display text-[13px] font-bold leading-tight text-[#0A0A0A] dark:text-[#FAFAFA]">
+            <span className="truncate font-display text-[13px] font-bold leading-tight text-[#09090B] dark:text-[#FAFAFA]">
               {node.role}
             </span>
             {featured ? (
-              <span className="shrink-0 rounded-full bg-[#0A0A0A] px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wide text-white dark:bg-white dark:text-[#050505]">
+              <span className="shrink-0 rounded bg-[#09090B] px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-white dark:bg-[#FAFAFA] dark:text-[#09090B]">
                 Hub
               </span>
             ) : inlineDetails ? (
               <ChevronDown
                 className={[
-                  'h-4 w-4 shrink-0 text-[#525252] transition-transform duration-150 dark:text-[#A3A3A3]',
-                  selected ? 'rotate-180 text-[#0A0A0A] dark:text-white' : '',
+                  'size-4 shrink-0 text-[#52525B] transition-transform duration-150 dark:text-[#A1A1AA]',
+                  selected ? 'rotate-180 text-[#09090B] dark:text-[#FAFAFA]' : '',
                 ].join(' ')}
                 aria-hidden="true"
               />
             ) : (
               <span
-                className={`h-2 w-2 shrink-0 rounded-full ${
-                  selected ? 'bg-[#0A0A0A] dark:bg-white' : tone.dot
+                className={`size-2 shrink-0 rounded-full ${
+                  selected ? 'bg-[#09090B] dark:bg-[#FAFAFA]' : tone.dot
                 }`}
                 aria-hidden="true"
               />
             )}
           </div>
-          <p className="mt-0.5 truncate font-mono text-[10.5px] font-medium text-[#525252] dark:text-[#D4D4D4]">
+          <p className="mt-0.5 break-words font-mono text-[11px] leading-snug font-medium text-[#52525B] dark:text-[#A1A1AA]">
             {node.model}
           </p>
         </div>
@@ -215,44 +215,44 @@ function BlueprintCard({
 
       {children}
 
-      {/* Mobile-only inline inspector accordion so users inspect right where they tap */}
+      {/* Mobile-only inline inspector accordion */}
       {inlineDetails && selected ? (
-        <div className="mt-3 space-y-2.5 border-t border-black/10 pt-2.5 dark:border-white/12">
+        <div className="mt-3 space-y-2.5 border-t border-[#E4E4E7] pt-2.5 dark:border-[#27272A]">
           <div className="flex flex-wrap items-center gap-1.5">
             <span
-              className={`rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold ${tone.pillBg} ${tone.pillBorder} ${tone.pillText}`}
+              className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold ${tone.pillBg} ${tone.pillBorder} ${tone.pillText}`}
             >
               {node.harness} · {node.model}
             </span>
-            <span className="rounded-full border border-black/14 bg-white/90 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#0A0A0A] dark:border-white/18 dark:bg-white/10 dark:text-[#FAFAFA]">
+            <span className="rounded-md border border-[#E4E4E7] bg-[#FAFAFA] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#09090B] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]">
               {node.access}
             </span>
           </div>
 
-          <p className="text-xs font-medium leading-relaxed text-[#262626] dark:text-[#D4D4D4]">
+          <p className="text-xs leading-relaxed text-[#3F3F46] dark:text-[#D4D4D8]">
             {node.oneLiner}
           </p>
 
           <div className="flex flex-wrap items-center gap-1.5 text-[10.5px]">
-            <span className="font-mono font-bold uppercase text-[#525252] dark:text-[#A3A3A3]">
+            <span className="font-mono font-bold uppercase text-[#52525B] dark:text-[#A1A1AA]">
               From:
             </span>
             {node.handoffFrom.map((src) => (
               <span
                 key={src}
-                className="rounded-full border border-black/14 bg-white/90 px-2 py-0.5 font-mono font-semibold text-[#262626] dark:border-white/16 dark:bg-white/10 dark:text-[#E5E5E5]"
+                className="rounded-md border border-[#E4E4E7] bg-[#FAFAFA] px-2 py-0.5 font-mono font-semibold text-[#3F3F46] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#D4D4D8]"
               >
                 {src}
               </span>
             ))}
-            <ArrowRight className="h-3 w-3 text-[#0A0A0A] dark:text-white" aria-hidden="true" />
-            <span className="font-mono font-bold uppercase text-[#525252] dark:text-[#A3A3A3]">
+            <ArrowRight className="size-3 text-[#09090B] dark:text-[#FAFAFA]" aria-hidden="true" />
+            <span className="font-mono font-bold uppercase text-[#52525B] dark:text-[#A1A1AA]">
               To:
             </span>
             {node.handoffTo.map((dst) => (
               <span
                 key={dst}
-                className="rounded-full border border-black/18 bg-[#0A0A0A] px-2 py-0.5 font-mono font-semibold text-white dark:border-white/25 dark:bg-white/16 dark:text-white"
+                className="rounded-md bg-[#09090B] px-2 py-0.5 font-mono font-semibold text-white dark:bg-[#FAFAFA] dark:text-[#09090B]"
               >
                 {dst}
               </span>
@@ -603,34 +603,22 @@ export function ArchitectureDiagram() {
   const failHighlighted = activeScenario.highlightVerdict?.includes('fail') ?? true;
 
   return (
-    <div className="glass-panel relative overflow-hidden rounded-[28px] p-4 sm:rounded-[32px] sm:p-6">
-      {/* Subtle monochrome specular top hairline */}
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-black/35 to-transparent dark:via-white/55"
-        aria-hidden="true"
-      />
-
+    <div className="relative overflow-hidden rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-4 dark:border-[#27272A] dark:bg-[#111114] sm:p-6">
       {/* Top Header: Title + Zeron ADE pill + Scenario Tabs + Pause/Play */}
-      <div className="mb-4 flex flex-col gap-3 border-b border-black/10 pb-3.5 dark:border-white/12 lg:flex-row lg:items-center lg:justify-between">
+      <div className="mb-4 flex flex-col gap-3 border-b border-[#E4E4E7] pb-4 dark:border-[#27272A] lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:gap-3">
-          {/* Mobile row 1: Title + Zeron ADE + Pause/Play side-by-side */}
           <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5">
               <span className="inline-flex items-center gap-2">
-                <span className="relative flex h-2.5 w-2.5">
-                  {!paused ? (
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#0A0A0A]/45 dark:bg-white/55" />
-                  ) : null}
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#0A0A0A] dark:bg-white" />
-                </span>
-                <span className="font-display text-sm font-bold text-[#0A0A0A] dark:text-[#FAFAFA]">
+                <span className="size-2.5 rounded-full bg-[#10B981]" aria-hidden="true" />
+                <span className="font-display text-sm font-bold text-[#09090B] dark:text-[#FAFAFA]">
                   System Blueprint
                 </span>
               </span>
 
-              <span className="glass-pill inline-flex items-center gap-1.5 rounded-full py-0.5 pr-2.5 pl-1 font-mono text-[10.5px] font-semibold text-[#0A0A0A] dark:text-white">
-                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#0A0A0A] text-white dark:bg-white dark:text-[#050505]">
-                  <ZeronLogo className="h-2.5 w-2.5" />
+              <span className="inline-flex items-center gap-1.5 rounded-md border border-[#E4E4E7] bg-[#FAFAFA] py-0.5 pr-2 pl-1 font-mono text-[11px] font-semibold text-[#09090B] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]">
+                <span className="flex size-4 items-center justify-center rounded bg-[#09090B] text-white dark:bg-[#FAFAFA] dark:text-[#09090B]">
+                  <ZeronLogo className="size-2.5" />
                 </span>
                 <span>Zeron ADE</span>
               </span>
@@ -640,23 +628,22 @@ export function ArchitectureDiagram() {
               type="button"
               onClick={() => setPaused((p) => !p)}
               aria-pressed={paused}
-              className="glass-pill btn-tactile inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-[#0A0A0A] dark:text-white lg:hidden"
+              className="btn-tactile inline-flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] px-3 py-1 text-xs font-semibold text-[#09090B] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA] lg:hidden"
             >
               {paused ? (
                 <>
-                  <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Play className="size-3.5" aria-hidden="true" />
                   <span>Play</span>
                 </>
               ) : (
                 <>
-                  <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Pause className="size-3.5" aria-hidden="true" />
                   <span>Pause</span>
                 </>
               )}
             </button>
           </div>
 
-          {/* Scenario Tracer Tabs: Single-row snap-scroll glass rail on mobile, clean inline row on lg+ */}
           <div
             className="no-scrollbar snap-rail -mx-1 flex flex-nowrap gap-1.5 overflow-x-auto px-1 py-0.5 lg:mx-0 lg:overflow-visible lg:p-0"
             role="tablist"
@@ -679,10 +666,10 @@ export function ArchitectureDiagram() {
                   onClick={() => handleSelectScenario(scenario.id)}
                   onKeyDown={(e) => handleScenarioKeyDown(e, idx)}
                   className={[
-                    'snap-item shrink-0 whitespace-nowrap min-h-[36px] rounded-full border px-3.5 py-1 text-xs font-semibold transition-colors duration-150',
+                    'snap-item shrink-0 whitespace-nowrap min-h-[34px] rounded-lg border px-3 py-1 text-xs font-semibold transition-colors duration-150',
                     active
-                      ? 'border-[#0A0A0A] bg-[#0A0A0A] text-white shadow-sm dark:border-white dark:bg-white dark:text-[#050505]'
-                      : 'border-black/12 bg-white/75 text-[#262626] hover:border-black/30 hover:bg-white hover:text-[#0A0A0A] dark:border-white/18 dark:bg-white/8 dark:text-[#D4D4D4] dark:hover:border-white/40 dark:hover:bg-white/14 dark:hover:text-white',
+                      ? 'border-[#09090B] bg-[#09090B] text-white dark:border-[#FAFAFA] dark:bg-[#FAFAFA] dark:text-[#09090B]'
+                      : 'border-[#E4E4E7] bg-[#FAFAFA] text-[#3F3F46] hover:border-[#A1A1AA] hover:text-[#09090B] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#D4D4D8] dark:hover:border-[#52525B] dark:hover:text-[#FAFAFA]',
                   ].join(' ')}
                 >
                   {scenario.label}
@@ -692,25 +679,24 @@ export function ArchitectureDiagram() {
           </div>
         </div>
 
-        {/* Desktop Pause/Play + Hint */}
         <div className="hidden items-center justify-end gap-2.5 lg:flex">
-          <span className="hidden text-xs font-medium text-[#525252] dark:text-[#A3A3A3] xl:inline">
-            Click any node to inspect
+          <span className="hidden text-xs text-[#52525B] dark:text-[#A1A1AA] xl:inline">
+            Click any role to inspect
           </span>
           <button
             type="button"
             onClick={() => setPaused((p) => !p)}
             aria-pressed={paused}
-            className="glass-pill btn-tactile inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#0A0A0A] hover:border-black/30 dark:text-white dark:hover:border-white/45"
+            className="btn-tactile inline-flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] px-3 py-1 text-xs font-semibold text-[#09090B] hover:border-[#A1A1AA] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]"
           >
             {paused ? (
               <>
-                <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                <Play className="size-3.5" aria-hidden="true" />
                 <span>Play Flow</span>
               </>
             ) : (
               <>
-                <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                <Pause className="size-3.5" aria-hidden="true" />
                 <span>Pause Flow</span>
               </>
             )}
@@ -724,21 +710,21 @@ export function ArchitectureDiagram() {
         role="tabpanel"
         aria-labelledby={`scenario-tab-${scenarioId}`}
       >
-        {/* Active Scenario Micro-Banner */}
-        <div className="mb-4 flex items-center gap-2 rounded-2xl border border-black/10 bg-white/70 px-3.5 py-2 text-xs font-medium text-[#262626] backdrop-blur-md dark:border-white/14 dark:bg-white/6 dark:text-[#E5E5E5]">
-          <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#0A0A0A] dark:text-white" aria-hidden="true" />
+        {/* Active Scenario Banner */}
+        <div className="mb-4 flex items-center gap-2 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] px-3.5 py-2.5 text-xs text-[#3F3F46] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#D4D4D8]">
+          <Sparkles className="size-3.5 shrink-0 text-[#09090B] dark:text-[#FAFAFA]" aria-hidden="true" />
           <span>
-            <strong className="font-semibold text-[#0A0A0A] dark:text-white">
+            <strong className="font-semibold text-[#09090B] dark:text-[#FAFAFA]">
               {activeScenario.label}:
             </strong>{' '}
             {activeScenario.summary}
           </span>
         </div>
 
-        {/* DESKTOP (lg+): True Left-to-Right Spatial Blueprint on Dot-Grid Canvas */}
+        {/* DESKTOP (lg+): Clean Flat Spatial Blueprint on Dot-Grid Canvas */}
         <div
           ref={canvasRef}
-          className="mono-blueprint-grid relative hidden rounded-3xl border border-black/10 p-5 dark:border-white/16 lg:block xl:p-6"
+          className="blueprint-grid relative hidden rounded-2xl border border-[#E4E4E7] p-5 dark:border-[#27272A] lg:block xl:p-6"
         >
           {/* Pixel-Accurate Monochrome SVG Bezier Connector Layer */}
           {canvasSize.width > 0 && canvasSize.height > 0 ? (
@@ -992,7 +978,7 @@ export function ArchitectureDiagram() {
 
               <div
                 ref={registerRef('build-zone')}
-                className="flex flex-1 flex-col justify-between gap-3 rounded-3xl border border-dashed border-black/22 bg-black/[0.03] p-3 backdrop-blur-sm dark:border-white/24 dark:bg-white/[0.03]"
+                className="flex flex-1 flex-col justify-between gap-3 rounded-2xl border border-dashed border-[#A1A1AA] bg-[#FFFFFF]/80 p-3 dark:border-[#3F3F46] dark:bg-[#111114]/70"
               >
                 <BlueprintCard
                   node={nodeMap['ui-builder']}
@@ -1034,7 +1020,7 @@ export function ArchitectureDiagram() {
                 </span>
               </div>
 
-              <div className="flex flex-1 flex-col justify-center gap-3 rounded-3xl border border-dashed border-black/28 bg-black/[0.04] p-3 backdrop-blur-sm dark:border-white/30 dark:bg-white/[0.04]">
+              <div className="flex flex-1 flex-col justify-center gap-3 rounded-2xl border border-dashed border-[#71717A] bg-[#FFFFFF]/85 p-3 dark:border-[#52525B] dark:bg-[#111114]/80">
                 <BlueprintCard
                   node={nodeMap.gatekeeper}
                   selected={selectedId === 'gatekeeper'}
@@ -1044,8 +1030,8 @@ export function ArchitectureDiagram() {
                 >
                   <div className="mt-2.5 flex items-center gap-1.5 rounded-full border border-black/14 bg-[#F5F5F5] px-2.5 py-1 dark:border-white/20 dark:bg-white/10">
                     <Lock className="h-3 w-3 shrink-0 text-[#0A0A0A] dark:text-white" aria-hidden="true" />
-                    <span className="truncate font-mono text-[9.5px] font-semibold text-[#262626] dark:text-[#E5E5E5]">
-                      Auth escalation: gpt-6.2-astra
+                    <span className="break-words font-mono text-[9.5px] leading-snug font-semibold text-[#262626] dark:text-[#E5E5E5]">
+                      Read-only · gpt-6.3-astra high
                     </span>
                   </div>
                 </BlueprintCard>
@@ -1081,9 +1067,9 @@ export function ArchitectureDiagram() {
           </div>
 
           {/* BOTTOM HORIZONTAL RAIL: ASYNC MEMORY & SAFETY RAILS */}
-          <div className="relative z-10 mt-14 border-t border-dashed border-black/20 pt-5 dark:border-white/18">
+          <div className="relative z-10 mt-14 border-t border-dashed border-[#D4D4D8] pt-5 dark:border-[#27272A]">
             <div className="pointer-events-none absolute -top-3 left-56">
-              <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 font-mono text-[10px] font-bold tracking-wider text-[#262626] uppercase dark:text-[#D4D4D4]">
+              <span className="inline-flex items-center gap-1.5 rounded-md border border-[#E4E4E7] bg-[#FFFFFF] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-[#3F3F46] dark:border-[#27272A] dark:bg-[#111114] dark:text-[#D4D4D8]">
                 Async Memory &amp; Safety Rails
               </span>
             </div>
@@ -1135,8 +1121,8 @@ export function ArchitectureDiagram() {
           </div>
         </div>
 
-        {/* MOBILE / TABLET (<lg): Compact, Breathable 4-Stage Flow with Inline Tap-to-Expand Inspector */}
-        <div className="mono-blueprint-grid space-y-3 rounded-3xl border border-black/10 p-3 dark:border-white/16 sm:p-4 lg:hidden">
+        {/* MOBILE / TABLET (<lg): Compact, Breathable 4-Stage Flow */}
+        <div className="blueprint-grid space-y-3 rounded-2xl border border-[#E4E4E7] p-3 dark:border-[#27272A] sm:p-4 lg:hidden">
           <p className="px-1 font-mono text-[10.5px] font-semibold text-[#525252] dark:text-[#A3A3A3]">
             Tap any agent card to inspect model, permissions &amp; handoffs inline
           </p>
@@ -1282,8 +1268,8 @@ export function ArchitectureDiagram() {
             >
               <div className="mt-2 flex items-center gap-1.5 rounded-full border border-black/14 bg-[#F5F5F5] px-2.5 py-1 dark:border-white/20 dark:bg-white/10">
                 <Lock className="h-3 w-3 shrink-0 text-[#0A0A0A] dark:text-white" aria-hidden="true" />
-                <span className="truncate font-mono text-[10px] font-semibold text-[#262626] dark:text-[#E5E5E5]">
-                  Auth escalation: gpt-6.2-astra
+                <span className="break-words font-mono text-[10px] leading-snug font-semibold text-[#262626] dark:text-[#E5E5E5]">
+                  Read-only · gpt-6.3-astra high
                 </span>
               </div>
             </BlueprintCard>
@@ -1342,67 +1328,64 @@ export function ArchitectureDiagram() {
           </div>
         </div>
 
-        {/* Desktop (lg+) Enhanced Bottom Inspector Bar (AnimatePresence mode="popLayout") */}
-        <div className="glass-card mt-4 hidden rounded-3xl p-4 lg:block">
+        {/* Desktop (lg+) Bottom Inspector Bar */}
+        <div className="mt-4 hidden rounded-2xl border border-[#E4E4E7] bg-[#FAFAFA] p-4 dark:border-[#27272A] dark:bg-[#18181B] lg:block">
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.div
               key={activeNode.id}
               initial={{ opacity: 0, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+              transition={{ duration: 0.16, ease: 'easeOut' }}
               className="flex flex-col gap-3.5"
             >
               <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                 <div className="flex items-start gap-3">
                   <span
-                    className={`glass-orb flex h-11 w-11 shrink-0 items-center justify-center rounded-full border ${activeTone.tileBg} ${activeTone.tileBorder}`}
+                    className={`flex size-10 shrink-0 items-center justify-center rounded-xl border bg-[#FFFFFF] dark:bg-[#111114] ${activeTone.tileBorder}`}
                   >
-                    <NodeIcon icon={activeNode.icon} className={`h-5 w-5 ${activeTone.tileIcon}`} />
+                    <NodeIcon icon={activeNode.icon} className={`size-5 ${activeTone.tileIcon}`} />
                   </span>
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-display text-sm font-bold text-[#0A0A0A] dark:text-white">
+                      <span className="font-display text-sm font-bold text-[#09090B] dark:text-[#FAFAFA]">
                         {activeNode.role}
                       </span>
-                      <span
-                        className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold ${activeTone.pillBg} ${activeTone.pillBorder} ${activeTone.pillText}`}
-                      >
+                      <span className="rounded-md border border-[#E4E4E7] bg-[#FFFFFF] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#09090B] dark:border-[#27272A] dark:bg-[#111114] dark:text-[#FAFAFA]">
                         {activeNode.harness} · {activeNode.model}
                       </span>
                     </div>
-                    <p className="mt-1 text-xs font-medium text-[#262626] dark:text-[#D4D4D4] sm:text-sm">
+                    <p className="mt-1 text-sm text-[#3F3F46] dark:text-[#D4D4D8]">
                       {activeNode.oneLiner}
                     </p>
                   </div>
                 </div>
 
-                <span className="inline-flex w-fit shrink-0 items-center rounded-full border border-black/14 bg-white/90 px-3.5 py-1.5 font-mono text-xs font-semibold text-[#0A0A0A] dark:border-white/20 dark:bg-white/10 dark:text-white">
+                <span className="inline-flex w-fit shrink-0 items-center rounded-lg border border-[#E4E4E7] bg-[#FFFFFF] px-3 py-1.5 font-mono text-xs font-semibold text-[#09090B] dark:border-[#27272A] dark:bg-[#111114] dark:text-[#FAFAFA]">
                   {activeNode.access}
                 </span>
               </div>
 
-              {/* Handoff Chips: From -> To */}
-              <div className="flex flex-wrap items-center gap-2 border-t border-black/10 pt-2.5 text-xs dark:border-white/12">
-                <span className="font-mono text-[10.5px] font-bold uppercase tracking-wide text-[#525252] dark:text-[#A3A3A3]">
+              <div className="flex flex-wrap items-center gap-2 border-t border-[#E4E4E7] pt-3 text-xs dark:border-[#27272A]">
+                <span className="font-mono text-[11px] font-bold uppercase text-[#52525B] dark:text-[#A1A1AA]">
                   From:
                 </span>
                 {activeNode.handoffFrom.map((src) => (
                   <span
                     key={src}
-                    className="rounded-full border border-black/14 bg-white/90 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#262626] dark:border-white/16 dark:bg-white/10 dark:text-[#E5E5E5]"
+                    className="rounded-md border border-[#E4E4E7] bg-[#FFFFFF] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#3F3F46] dark:border-[#27272A] dark:bg-[#111114] dark:text-[#D4D4D8]"
                   >
                     {src}
                   </span>
                 ))}
-                <ArrowRight className="h-3.5 w-3.5 text-[#0A0A0A] dark:text-white" aria-hidden="true" />
-                <span className="font-mono text-[10.5px] font-bold uppercase tracking-wide text-[#525252] dark:text-[#A3A3A3]">
+                <ArrowRight className="size-3.5 text-[#09090B] dark:text-[#FAFAFA]" aria-hidden="true" />
+                <span className="font-mono text-[11px] font-bold uppercase text-[#52525B] dark:text-[#A1A1AA]">
                   To:
                 </span>
                 {activeNode.handoffTo.map((dst) => (
                   <span
                     key={dst}
-                    className="rounded-full border border-black/18 bg-[#0A0A0A] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-white dark:border-white/25 dark:bg-white/16 dark:text-white"
+                    className="rounded-md bg-[#09090B] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-white dark:bg-[#FAFAFA] dark:text-[#09090B]"
                   >
                     {dst}
                   </span>

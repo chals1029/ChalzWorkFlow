@@ -132,27 +132,27 @@ export function SkillsSection() {
   return (
     <section
       id="skills"
-      className="mono-band-alt border-t border-black/8 py-14 dark:border-white/10 sm:py-20"
+      className="border-t border-[#E4E4E7] bg-[#FAFAFA] py-16 dark:border-[#27272A] dark:bg-[#0D0D10] sm:py-20"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Header + Search */}
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 font-mono text-xs font-semibold text-[#0A0A0A] dark:text-white">
-              <Sparkles className="h-3.5 w-3.5 text-[#7C3AED] dark:text-[#A78BFA]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-[#E4E4E7] bg-[#FFFFFF] px-2.5 py-1 font-mono text-xs font-semibold text-[#09090B] dark:border-[#27272A] dark:bg-[#111114] dark:text-[#FAFAFA]">
+              <Sparkles className="size-3.5 text-[#7C3AED] dark:text-[#A78BFA]" aria-hidden="true" />
               <span>Real SKILL.md Library</span>
             </span>
-            <h2 className="mt-2.5 font-display text-3xl font-bold tracking-tight text-[#0A0A0A] dark:text-white sm:text-4xl">
+            <h2 className="text-balance mt-3 font-display text-3xl font-bold tracking-tight text-[#09090B] dark:text-[#FAFAFA] sm:text-4xl">
               {FULL_SKILLS.length} Curated Skills
             </h2>
-            <p className="mt-1.5 text-sm font-medium text-[#525252] dark:text-[#D4D4D4] sm:text-base">
-              Tap any card to read, copy, or download the full sanitized SKILL.md.
+            <p className="text-pretty mt-2 max-w-2xl text-sm leading-relaxed text-[#3F3F46] dark:text-[#D4D4D8] sm:text-base">
+              Click any card to read, copy, or download the full sanitized SKILL.md instruction file.
             </p>
           </div>
 
           <div className="relative w-full lg:w-80">
             <Search
-              className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#525252] dark:text-[#A3A3A3]"
+              className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-[#52525B] dark:text-[#A1A1AA]"
               aria-hidden="true"
             />
             <input
@@ -162,71 +162,74 @@ export function SkillsSection() {
               enterKeyHint="search"
               autoCapitalize="none"
               autoCorrect="off"
-              placeholder="Filter skills (e.g. animate, swift)..."
+              placeholder="Search skills (e.g. animate, swift)..."
               aria-label="Filter skills"
-              className="glass-pill h-12 w-full rounded-full pr-11 pl-11 text-base text-[#0A0A0A] placeholder:text-[#525252] focus:border-[#0A0A0A] focus:outline-none dark:text-white dark:placeholder:text-[#A3A3A3] dark:focus:border-white sm:h-11 sm:text-sm"
+              className="h-11 w-full rounded-xl border border-[#E4E4E7] bg-[#FFFFFF] pr-10 pl-10 text-base text-[#09090B] placeholder:text-[#52525B] focus:border-[#09090B] focus:outline-none dark:border-[#27272A] dark:bg-[#111114] dark:text-[#FAFAFA] dark:placeholder:text-[#A1A1AA] dark:focus:border-[#FAFAFA] sm:text-sm"
             />
             {query ? (
               <button
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label="Clear search"
-                className="absolute top-1/2 right-2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-[#525252] hover:bg-black/6 hover:text-[#0A0A0A] dark:text-[#A3A3A3] dark:hover:bg-white/12 dark:hover:text-white"
+                className="absolute top-1/2 right-2 flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-[#52525B] hover:bg-[#F4F4F5] hover:text-[#09090B] dark:text-[#A1A1AA] dark:hover:bg-[#18181B] dark:hover:text-[#FAFAFA]"
               >
-                <X className="h-4 w-4" aria-hidden="true" />
+                <X className="size-4" aria-hidden="true" />
               </button>
             ) : null}
           </div>
         </div>
 
-        {/* Max 2 Skills Routing Strip */}
-        <div className="glass-card mt-6 rounded-3xl p-4">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <span className="rounded-full bg-[#0A0A0A] px-2.5 py-0.5 font-mono text-[11px] font-bold text-white dark:bg-white dark:text-[#050505]">
+        {/* Clean Structured Skill Routing Grid (Max 2 Per Task) */}
+        <div className="mt-7 rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-5 dark:border-[#27272A] dark:bg-[#111114]">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5">
+              <span className="rounded-md bg-[#09090B] px-2.5 py-0.5 font-mono text-[11px] font-bold text-white dark:bg-[#FAFAFA] dark:text-[#09090B]">
                 MAX 2 / TASK
               </span>
-              <span className="font-display text-sm font-bold text-[#0A0A0A] dark:text-white">
-                Strategist Skill Router
-              </span>
+              <h3 className="font-display text-sm font-bold text-[#09090B] dark:text-[#FAFAFA]">
+                Strategist Skill Routing Guide
+              </h3>
             </div>
-            <span className="text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">
-              Tap any routed skill pill to inspect its SKILL.md
+            <span className="text-xs text-[#52525B] dark:text-[#A1A1AA]">
+              Click any skill badge to open its SKILL.md
             </span>
           </div>
 
-          <div className="no-scrollbar snap-rail -mx-1 flex flex-nowrap gap-2 overflow-x-auto px-1 pb-0.5 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
             {SKILL_ROUTING_RULES.map((rule) => {
               const tone = TONE_STYLES[rule.tone];
               return (
                 <div
                   key={rule.task}
-                  className="snap-item inline-flex shrink-0 items-center gap-1.5 rounded-full border border-black/10 bg-white/80 px-3 py-1.5 shadow-2xs dark:border-white/14 dark:bg-white/7"
+                  className="flex items-center justify-between gap-2 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] px-3 py-2.5 dark:border-[#27272A] dark:bg-[#18181B]"
                 >
-                  <RouteIcon icon={rule.icon} className={`h-3.5 w-3.5 ${tone.tileIcon}`} />
-                  <span className="whitespace-nowrap text-xs font-semibold text-[#0A0A0A] dark:text-white">
-                    {rule.task}
-                  </span>
-                  <ArrowRight className="h-3 w-3 text-[#525252] dark:text-[#A3A3A3]" aria-hidden="true" />
-                  {rule.skills.map((slug) => (
-                    <button
-                      key={slug}
-                      type="button"
-                      onClick={() => openSkillBySlug(slug)}
-                      className="btn-tactile whitespace-nowrap rounded-full border border-black/14 bg-[#F5F5F5] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#0A0A0A] transition-colors duration-150 hover:border-[#0A0A0A] hover:bg-white dark:border-white/22 dark:bg-white/12 dark:text-white dark:hover:border-white dark:hover:bg-white/20"
-                    >
-                      {slug}
-                    </button>
-                  ))}
+                  <div className="flex min-w-0 items-center gap-2">
+                    <RouteIcon icon={rule.icon} className={`size-4 shrink-0 ${tone.tileIcon}`} />
+                    <span className="truncate text-xs font-semibold text-[#09090B] dark:text-[#FAFAFA]">
+                      {rule.task}
+                    </span>
+                  </div>
+                  <div className="flex shrink-0 flex-wrap items-center gap-1">
+                    {rule.skills.map((slug) => (
+                      <button
+                        key={slug}
+                        type="button"
+                        onClick={() => openSkillBySlug(slug)}
+                        className="btn-tactile rounded-md border border-[#E4E4E7] bg-[#FFFFFF] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#09090B] hover:border-[#09090B] dark:border-[#3F3F46] dark:bg-[#111114] dark:text-[#FAFAFA] dark:hover:border-[#FAFAFA]"
+                      >
+                        {slug}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               );
             })}
           </div>
         </div>
 
-        {/* Category Filter Tabs: Single-row snap-scroll rail on mobile */}
+        {/* Category Filter Tabs */}
         <div
-          className="no-scrollbar snap-rail -mx-4 mt-5 flex flex-nowrap gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:mt-6 sm:flex-wrap sm:overflow-visible sm:px-0 sm:py-0"
+          className="no-scrollbar snap-rail -mx-4 mt-6 flex flex-nowrap gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:py-0"
           role="tablist"
           aria-label="Filter skills by category"
         >
@@ -242,25 +245,25 @@ export function SkillsSection() {
                 aria-selected={active}
                 onClick={() => setSelectedCategory(category.id)}
                 className={[
-                  'snap-item shrink-0 whitespace-nowrap inline-flex min-h-[40px] items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors duration-150',
+                  'snap-item shrink-0 whitespace-nowrap inline-flex min-h-[38px] items-center gap-2 rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150',
                   active
-                    ? 'border-[#0A0A0A] bg-[#0A0A0A] text-white shadow-md shadow-black/20 dark:border-white dark:bg-white dark:text-[#050505]'
-                    : 'border-black/12 bg-white/80 text-[#262626] backdrop-blur-md hover:border-black/30 hover:bg-white dark:border-white/18 dark:bg-white/8 dark:text-[#D4D4D4] dark:hover:border-white/40 dark:hover:bg-white/14 dark:hover:text-white',
+                    ? 'border-[#09090B] bg-[#09090B] text-white dark:border-[#FAFAFA] dark:bg-[#FAFAFA] dark:text-[#09090B]'
+                    : 'border-[#E4E4E7] bg-[#FFFFFF] text-[#3F3F46] hover:border-[#A1A1AA] hover:text-[#09090B] dark:border-[#27272A] dark:bg-[#111114] dark:text-[#D4D4D8] dark:hover:border-[#52525B] dark:hover:text-[#FAFAFA]',
                 ].join(' ')}
               >
                 <CategoryIcon
                   icon={category.icon}
-                  className={`h-3.5 w-3.5 ${
-                    active ? 'text-white dark:text-[#050505]' : 'text-[#262626] dark:text-[#D4D4D4]'
+                  className={`size-3.5 ${
+                    active ? 'text-white dark:text-[#09090B]' : TONE_STYLES[category.tone].tileIcon
                   }`}
                 />
                 <span>{category.label}</span>
                 <span
                   className={[
-                    'rounded-full px-1.5 py-0.5 font-mono text-[10px] font-bold',
+                    'rounded px-1.5 py-0.5 font-mono text-[10px] font-bold tabular-nums',
                     active
-                      ? 'bg-white/20 text-white dark:bg-black/12 dark:text-[#050505]'
-                      : 'bg-black/8 text-[#0A0A0A] dark:bg-white/14 dark:text-white',
+                      ? 'bg-white/20 text-white dark:bg-black/15 dark:text-[#09090B]'
+                      : 'bg-[#F4F4F5] text-[#09090B] dark:bg-[#18181B] dark:text-[#FAFAFA]',
                   ].join(' ')}
                 >
                   {count}
@@ -272,9 +275,9 @@ export function SkillsSection() {
 
         {/* Skills Grid */}
         {filteredSkills.length === 0 ? (
-          <div className="glass-card mt-7 rounded-3xl p-10 text-center">
-            <p className="font-display text-base font-bold text-[#0A0A0A] dark:text-white">
-              No skills match "{query}"
+          <div className="mt-7 rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-10 text-center dark:border-[#27272A] dark:bg-[#111114]">
+            <p className="font-display text-base font-bold text-[#09090B] dark:text-[#FAFAFA]">
+              No skills match &ldquo;{query}&rdquo;
             </p>
             <button
               type="button"
@@ -282,7 +285,7 @@ export function SkillsSection() {
                 setQuery('');
                 setSelectedCategory('all');
               }}
-              className="btn-tactile mt-3 inline-flex min-h-[42px] items-center rounded-full bg-[#0A0A0A] px-5 py-2 text-xs font-semibold text-white shadow-sm dark:bg-white dark:text-[#050505]"
+              className="btn-tactile mt-3 inline-flex min-h-[40px] items-center rounded-lg bg-[#09090B] px-4 py-2 text-xs font-semibold text-white dark:bg-[#FAFAFA] dark:text-[#09090B]"
             >
               Reset filters
             </button>
@@ -297,55 +300,47 @@ export function SkillsSection() {
               return (
                 <article
                   key={skill.slug}
-                  className="glass-card card-interactive flex flex-col justify-between rounded-3xl p-4.5"
+                  className="card-interactive flex flex-col justify-between rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-5 dark:border-[#27272A] dark:bg-[#111114]"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex min-w-0 items-center gap-2.5">
                         <span
-                          className={`glass-orb flex h-10 w-10 shrink-0 items-center justify-center rounded-full border ${tone.tileBg} ${tone.tileBorder}`}
+                          className={`flex size-9 shrink-0 items-center justify-center rounded-xl border ${tone.tileBg} ${tone.tileBorder}`}
                         >
-                          <CategoryIcon
-                            icon={catMeta.icon}
-                            className={`h-4 w-4 ${tone.tileIcon}`}
-                          />
+                          <CategoryIcon icon={catMeta.icon} className={`size-4 ${tone.tileIcon}`} />
                         </span>
-                        <h3 className="truncate font-mono text-sm font-bold text-[#0A0A0A] dark:text-white">
+                        <h3 className="truncate font-mono text-sm font-bold text-[#09090B] dark:text-[#FAFAFA]">
                           {skill.slug}
                         </h3>
                       </div>
 
-                      <span
-                        className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${tone.pillBg} ${tone.pillBorder} ${tone.pillText}`}
-                      >
+                      <span className="shrink-0 rounded-md border border-[#E4E4E7] bg-[#FAFAFA] px-2 py-0.5 text-[11px] font-semibold text-[#52525B] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#A1A1AA]">
                         {catMeta.label}
                       </span>
                     </div>
 
-                    <p className="mt-3 line-clamp-2 text-xs leading-relaxed font-medium text-[#525252] dark:text-[#D4D4D4]">
+                    <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-[#3F3F46] dark:text-[#D4D4D8]">
                       {skill.summary}
                     </p>
                   </div>
 
-                  <div className="mt-4 space-y-2.5 border-t border-black/8 pt-3 dark:border-white/10">
-                    <div className="flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1.5 font-mono text-[11px] text-[#525252] dark:bg-white/8 dark:text-[#D4D4D4]">
-                      <FolderOpen
-                        className="h-3.5 w-3.5 shrink-0 text-[#0A0A0A] dark:text-white"
-                        aria-hidden="true"
-                      />
+                  <div className="mt-4 space-y-2.5 border-t border-[#E4E4E7] pt-3.5 dark:border-[#27272A]">
+                    <div className="flex items-center gap-1.5 rounded-lg bg-[#FAFAFA] px-2.5 py-1.5 font-mono text-[11px] text-[#52525B] dark:bg-[#18181B] dark:text-[#A1A1AA]">
+                      <FolderOpen className="size-3.5 shrink-0 text-[#09090B] dark:text-[#FAFAFA]" aria-hidden="true" />
                       <span className="truncate">{skill.installPath}</span>
                     </div>
 
                     <button
                       type="button"
                       onClick={() => setActiveSkill(skill)}
-                      className="btn-tactile flex min-h-[42px] w-full items-center justify-between rounded-full border border-black/14 bg-white/88 px-4 py-2 text-xs font-semibold text-[#0A0A0A] shadow-2xs hover:border-[#0A0A0A] hover:bg-white dark:border-white/18 dark:bg-white/10 dark:text-white dark:hover:border-white/50 dark:hover:bg-white/16"
+                      className="btn-tactile flex min-h-[40px] w-full items-center justify-between rounded-lg border border-[#E4E4E7] bg-[#FFFFFF] px-3.5 py-2 text-xs font-semibold text-[#09090B] hover:border-[#09090B] hover:bg-[#FAFAFA] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA] dark:hover:border-[#FAFAFA]"
                     >
                       <span className="inline-flex items-center gap-1.5">
-                        <FileText className="h-3.5 w-3.5 text-[#0A0A0A] dark:text-white" aria-hidden="true" />
+                        <FileText className="size-3.5" aria-hidden="true" />
                         <span>Open SKILL.md</span>
                       </span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <ArrowRight className="size-3.5" aria-hidden="true" />
                     </button>
                   </div>
                 </article>

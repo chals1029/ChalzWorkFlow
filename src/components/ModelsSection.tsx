@@ -4,7 +4,6 @@ import {
   Compass,
   Cpu,
   Crown,
-  Layers,
   LifeBuoy,
   Lock,
   Palette,
@@ -72,7 +71,7 @@ function ProviderIcon({
 }
 
 const HARNESS_FILTERS: Array<{ id: HarnessFilter; label: string }> = [
-  { id: 'all', label: 'All Tasks (10)' },
+  { id: 'all', label: 'All Roles (10)' },
   { id: 'antigravity', label: 'Antigravity' },
   { id: 'codex', label: 'Codex' },
   { id: 'cursor', label: 'Cursor' },
@@ -95,31 +94,26 @@ export function ModelsSection() {
   return (
     <section
       id="models"
-      className="mono-band-alt border-t border-black/8 py-14 dark:border-white/10 sm:py-20"
+      className="border-t border-[#E4E4E7] bg-[#FAFAFA] py-16 dark:border-[#27272A] dark:bg-[#0D0D10] sm:py-20"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 font-mono text-xs font-semibold text-[#0A0A0A] dark:text-white">
-                <Cpu className="h-3.5 w-3.5 text-[#2563EB] dark:text-[#60A5FA]" aria-hidden="true" />
-                <span>Model Matrix</span>
-              </span>
-              <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-xs font-semibold text-[#525252] dark:text-[#D4D4D4]">
-                <Layers className="h-3.5 w-3.5 text-[#7C3AED] dark:text-[#A78BFA]" aria-hidden="true" />
-                <span>4× Gemini · 1× GPT · 1× Cursor</span>
-              </span>
-            </div>
-            <h2 className="mt-2.5 font-display text-3xl font-bold tracking-tight text-[#0A0A0A] dark:text-white sm:text-4xl">
-              Models by Specific Task
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-[#E4E4E7] bg-[#FFFFFF] px-2.5 py-1 font-mono text-xs font-semibold text-[#09090B] dark:border-[#27272A] dark:bg-[#111114] dark:text-[#FAFAFA]">
+              <Cpu className="size-3.5 text-[#2563EB] dark:text-[#60A5FA]" aria-hidden="true" />
+              <span>Model Matrix</span>
+            </span>
+            <h2 className="text-balance mt-3 font-display text-3xl font-bold tracking-tight text-[#09090B] dark:text-[#FAFAFA] sm:text-4xl">
+              Which Model Handles Each Task
             </h2>
-            <p className="mt-1.5 text-sm font-medium text-[#525252] dark:text-[#D4D4D4] sm:text-base">
-              Exact harness, model, reasoning level, and guardrail for every role.
+            <p className="text-pretty mt-2 max-w-2xl text-sm leading-relaxed text-[#3F3F46] dark:text-[#D4D4D8] sm:text-base">
+              Every role has a dedicated harness, model, reasoning level, and safety rule so no
+              single model does everything.
             </p>
           </div>
 
           <div
-            className="glass-pill no-scrollbar snap-rail -mx-1 flex flex-nowrap gap-1.5 overflow-x-auto rounded-full p-1.5 sm:mx-0 sm:overflow-visible"
+            className="no-scrollbar snap-rail inline-flex flex-nowrap gap-1 overflow-x-auto rounded-xl border border-[#E4E4E7] bg-[#FFFFFF] p-1 dark:border-[#27272A] dark:bg-[#111114]"
             role="tablist"
             aria-label="Filter models by harness"
           >
@@ -133,10 +127,10 @@ export function ModelsSection() {
                   aria-selected={active}
                   onClick={() => setFilter(item.id)}
                   className={[
-                    'snap-item shrink-0 whitespace-nowrap min-h-[38px] rounded-full px-4 py-1.5 text-xs font-semibold transition-colors duration-150',
+                    'snap-item shrink-0 whitespace-nowrap min-h-[36px] rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150',
                     active
-                      ? 'bg-[#0A0A0A] text-white shadow-sm dark:bg-white dark:text-[#050505]'
-                      : 'text-[#262626] hover:bg-black/6 hover:text-[#0A0A0A] dark:text-[#D4D4D4] dark:hover:bg-white/12 dark:hover:text-white',
+                      ? 'bg-[#09090B] text-white dark:bg-[#FAFAFA] dark:text-[#09090B]'
+                      : 'text-[#3F3F46] hover:bg-[#F4F4F5] hover:text-[#09090B] dark:text-[#D4D4D8] dark:hover:bg-[#18181B] dark:hover:text-[#FAFAFA]',
                   ].join(' ')}
                 >
                   {item.label}
@@ -146,18 +140,18 @@ export function ModelsSection() {
           </div>
         </div>
 
-        {/* Active AI Subscriptions Strip (6 Seats) — clickable to toggle harness filter */}
-        <div className="mt-7">
+        {/* Active Subscriptions Strip */}
+        <div className="mt-8">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono text-xs font-bold tracking-wider text-[#262626] uppercase dark:text-[#D4D4D4]">
+            <span className="font-mono text-xs font-bold uppercase text-[#3F3F46] dark:text-[#D4D4D8]">
               Active Subscriptions ({TOTAL_SEATS} Seats)
             </span>
-            <span className="font-mono text-[11px] font-medium text-[#525252] dark:text-[#A3A3A3]">
-              Click a subscription to filter roles below
+            <span className="text-xs text-[#52525B] dark:text-[#A1A1AA]">
+              Click a provider to filter roles below
             </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {SUBSCRIPTIONS.map((sub) => {
               const selected = filter === sub.filterKey;
               return (
@@ -167,28 +161,28 @@ export function ModelsSection() {
                   onClick={() => handleToggleSubFilter(sub.filterKey)}
                   aria-pressed={selected}
                   className={[
-                    'glass-card card-interactive group flex w-full flex-col justify-between rounded-3xl p-4.5 text-left',
+                    'card-interactive flex w-full flex-col justify-between rounded-2xl border bg-[#FFFFFF] p-5 text-left dark:bg-[#111114]',
                     selected
-                      ? 'border-[#0A0A0A] ring-2 ring-black/25 dark:border-white/80 dark:ring-white/35'
-                      : '',
+                      ? 'border-[#09090B] ring-1 ring-[#09090B] dark:border-[#FAFAFA] dark:ring-[#FAFAFA]'
+                      : 'border-[#E4E4E7] dark:border-[#27272A]',
                   ].join(' ')}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
-                        <span className="glass-orb flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/14 bg-white text-[#0A0A0A] dark:border-white/25 dark:bg-white/14 dark:text-white">
-                          <ProviderIcon provider={sub.provider} className="h-5 w-5" />
+                        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] dark:border-[#27272A] dark:bg-[#18181B]">
+                          <ProviderIcon provider={sub.provider} className="size-5" />
                         </span>
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="rounded-full bg-[#0A0A0A] px-2.5 py-0.5 font-mono text-xs font-bold text-white dark:bg-white dark:text-[#050505]">
+                            <span className="rounded-md bg-[#09090B] px-2 py-0.5 font-mono text-xs font-bold tabular-nums text-white dark:bg-[#FAFAFA] dark:text-[#09090B]">
                               {sub.seatsLabel}
                             </span>
-                            <h3 className="font-display text-base font-bold text-[#0A0A0A] dark:text-white">
+                            <h3 className="font-display text-base font-bold text-[#09090B] dark:text-[#FAFAFA]">
                               {sub.planName}
                             </h3>
                           </div>
-                          <span className="mt-0.5 block font-mono text-[11px] font-medium text-[#525252] dark:text-[#A3A3A3]">
+                          <span className="mt-0.5 block font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">
                             Harness: {sub.harnessLabel}
                           </span>
                         </div>
@@ -196,17 +190,17 @@ export function ModelsSection() {
 
                       <span
                         className={[
-                          'shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[10.5px] font-semibold',
+                          'shrink-0 rounded-md border px-2 py-0.5 font-mono text-[11px] font-semibold',
                           selected
-                            ? 'border-[#0A0A0A] bg-[#0A0A0A] text-white dark:border-white dark:bg-white dark:text-[#050505]'
-                            : 'border-black/14 bg-white/80 text-[#525252] dark:border-white/20 dark:bg-white/10 dark:text-[#D4D4D4]',
+                            ? 'border-[#09090B] bg-[#09090B] text-white dark:border-[#FAFAFA] dark:bg-[#FAFAFA] dark:text-[#09090B]'
+                            : 'border-[#E4E4E7] bg-[#FAFAFA] text-[#52525B] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#A1A1AA]',
                         ].join(' ')}
                       >
                         {selected ? 'Active' : 'Filter'}
                       </span>
                     </div>
 
-                    <p className="mt-3 text-xs leading-relaxed font-medium text-[#262626] dark:text-[#D4D4D4]">
+                    <p className="mt-3 text-sm leading-relaxed text-[#3F3F46] dark:text-[#D4D4D8]">
                       {sub.summary}
                     </p>
                   </div>
@@ -216,57 +210,64 @@ export function ModelsSection() {
           </div>
         </div>
 
-        {/* 10-Card Model Matrix */}
-        <div className="mt-7 grid grid-cols-1 gap-4 sm:mt-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        {/* Spacious, Scannable Role Grid (max 3 columns so every label & value is effortless to read) */}
+        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {visibleItems.map((item) => {
             const tone = TONE_STYLES[item.tone];
             return (
               <article
                 key={item.id}
-                className="glass-card card-interactive flex flex-col justify-between rounded-3xl p-4.5"
+                className="card-interactive flex flex-col justify-between rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-5 dark:border-[#27272A] dark:bg-[#111114]"
               >
                 <div>
-                  <div className="flex items-start justify-between gap-2">
-                    <span
-                      className={`glass-orb flex h-11 w-11 shrink-0 items-center justify-center rounded-full border ${tone.tileBg} ${tone.tileBorder}`}
-                    >
-                      <TaskIcon icon={item.icon} className={`h-5 w-5 ${tone.tileIcon}`} />
-                    </span>
-                    <span
-                      className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold ${tone.pillBg} ${tone.pillBorder} ${tone.pillText}`}
-                    >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <span
+                        className={`flex size-10 shrink-0 items-center justify-center rounded-xl border ${tone.tileBg} ${tone.tileBorder}`}
+                      >
+                        <TaskIcon icon={item.icon} className={`size-5 ${tone.tileIcon}`} />
+                      </span>
+                      <div>
+                        <h3 className="font-display text-base font-bold leading-snug text-[#09090B] dark:text-[#FAFAFA]">
+                          {item.task}
+                        </h3>
+                        <p className="text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
+                          Role: {item.role}
+                        </p>
+                      </div>
+                    </div>
+
+                    <span className="shrink-0 rounded-md border border-[#E4E4E7] bg-[#FAFAFA] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#3F3F46] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#D4D4D8]">
                       {item.harness}
                     </span>
                   </div>
 
-                  <h3 className="mt-3.5 font-display text-[15px] font-bold leading-snug text-[#0A0A0A] dark:text-[#FAFAFA]">
-                    {item.task}
-                  </h3>
-                  <p className="mt-0.5 text-xs font-medium text-[#525252] dark:text-[#A3A3A3]">
-                    {item.role}
-                  </p>
-
-                  <div className="mt-3 rounded-2xl border border-black/10 bg-white/80 px-3 py-2 font-mono text-xs font-semibold text-[#0A0A0A] shadow-2xs dark:border-white/14 dark:bg-white/8 dark:text-white">
-                    {item.model}
-                  </div>
+                  {/* Clear Key-Value Spec Table */}
+                  <dl className="mt-4 space-y-2 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-3.5 text-xs dark:border-[#27272A] dark:bg-[#18181B]">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <dt className="font-medium text-[#52525B] dark:text-[#A1A1AA]">Model</dt>
+                      <dd className="text-right font-mono font-semibold text-[#09090B] dark:text-[#FAFAFA]">
+                        {item.model}
+                      </dd>
+                    </div>
+                    <div className="flex items-baseline justify-between gap-2 border-t border-[#E4E4E7] pt-2 dark:border-[#27272A]">
+                      <dt className="font-medium text-[#52525B] dark:text-[#A1A1AA]">Reasoning</dt>
+                      <dd className="text-right font-mono font-semibold text-[#09090B] dark:text-[#FAFAFA]">
+                        {item.reasoning}
+                      </dd>
+                    </div>
+                    <div className="flex items-baseline justify-between gap-2 border-t border-[#E4E4E7] pt-2 dark:border-[#27272A]">
+                      <dt className="font-medium text-[#52525B] dark:text-[#A1A1AA]">Access</dt>
+                      <dd className="text-right font-mono font-medium text-[#3F3F46] dark:text-[#D4D4D8]">
+                        {item.permission}
+                      </dd>
+                    </div>
+                  </dl>
                 </div>
 
-                <div className="mt-3.5 space-y-2 border-t border-black/8 pt-3 dark:border-white/10">
-                  <div className="flex flex-wrap gap-1.5">
-                    <span className="rounded-full bg-[#0A0A0A]/8 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#0A0A0A] dark:bg-white/14 dark:text-white">
-                      {item.reasoning}
-                    </span>
-                    <span className="rounded-full bg-white/85 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#262626] dark:bg-white/8 dark:text-[#D4D4D4]">
-                      {item.permission}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#262626] dark:text-[#D4D4D4]">
-                    <ShieldAlert
-                      className="h-3.5 w-3.5 shrink-0 text-[#0A0A0A] dark:text-white"
-                      aria-hidden="true"
-                    />
-                    <span className="truncate">{item.guardrail}</span>
-                  </div>
+                <div className="mt-4 flex items-start gap-2 border-t border-[#E4E4E7] pt-3 text-xs font-semibold text-[#09090B] dark:border-[#27272A] dark:text-[#FAFAFA]">
+                  <ShieldAlert className="mt-0.5 size-4 shrink-0 text-[#52525B] dark:text-[#A1A1AA]" aria-hidden="true" />
+                  <span className="leading-snug">{item.guardrail}</span>
                 </div>
               </article>
             );

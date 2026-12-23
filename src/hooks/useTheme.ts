@@ -2,14 +2,14 @@ import { useCallback, useEffect, useState } from 'react';
 
 export type ThemeMode = 'dark' | 'light';
 
-const STORAGE_KEY = 'chalzworkflow-theme';
+const STORAGE_KEY = 'chalzworkflow-theme-v2';
 const THEME_EVENT = 'chalzworkflow-theme-change';
 
 function readInitialTheme(): ThemeMode {
   if (typeof document !== 'undefined') {
     return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
   }
-  return 'dark';
+  return 'light';
 }
 
 function applyThemeToDom(mode: ThemeMode) {
@@ -19,7 +19,7 @@ function applyThemeToDom(mode: ThemeMode) {
   document.documentElement.style.colorScheme = mode;
   const meta = document.getElementById('theme-color-meta');
   if (meta) {
-    meta.setAttribute('content', isDark ? '#050505' : '#F5F5F5');
+    meta.setAttribute('content', isDark ? '#09090B' : '#FFFFFF');
   }
 }
 
@@ -50,8 +50,13 @@ export function useTheme() {
     }
 
     function handleStorage(event: StorageEvent) {
+      if (event.key === null) {
+        setThemeState('light');
+        applyThemeToDom('light');
+        return;
+      }
       if (event.key === STORAGE_KEY) {
-        const next: ThemeMode = event.newValue === 'light' ? 'light' : 'dark';
+        const next: ThemeMode = event.newValue === 'dark' ? 'dark' : 'light';
         setThemeState(next);
         applyThemeToDom(next);
       }
