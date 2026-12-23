@@ -5,7 +5,7 @@
 <p align="center">A multi agent AI operating model, 6 gate delivery pipeline, and 38 skill library built for shipping production software.</p>
 
 <p align="center">
-  <a href="https://chalzworkflow.vercel.app"><img src="https://img.shields.io/badge/website-chalzworkflow.vercel.app-09090b.svg" alt="Website: chalzworkflow.vercel.app" /></a>
+  <a href="https://chalz.xyz/workflow"><img src="https://img.shields.io/badge/website-chalz.xyz%2Fworkflow-09090b.svg" alt="Website: chalz.xyz/workflow" /></a>
   <img src="https://img.shields.io/badge/ADE-Zeron-18181b.svg" alt="ADE: Zeron" />
   <img src="https://img.shields.io/badge/skills-38%20curated-2563eb.svg" alt="38 Curated Skills" />
   <img src="https://img.shields.io/badge/react-19-0284c7.svg" alt="React 19" />
@@ -26,7 +26,7 @@
 
 ## Quick Start & Usage
 
-1. Browse the live interactive showcase at **[chalzworkflow.vercel.app](https://chalzworkflow.vercel.app)** to trace scenarios, inspect role handoffs, and copy any of the 38 `SKILL.md` files.
+1. Browse the live interactive showcase at **[chalz.xyz/workflow](https://chalz.xyz/workflow)** to trace scenarios, inspect role handoffs, and copy any of the 38 `SKILL.md` files.
 2. Copy the starter `GEMINI.md` (global rules at `~/.gemini/GEMINI.md`) and `AGENTS.md` (per repo rules at `<repo-root>/AGENTS.md`) directly from the **Templates** section.
 
 | Capability | Runtime / Requirement |
