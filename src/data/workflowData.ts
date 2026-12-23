@@ -189,7 +189,7 @@ export const ARCHITECTURE_NODES: ArchNode[] = [
     stage: 'build',
     role: 'UI Builder',
     shortTag: 'Frontend & Motion',
-    model: 'gemini-4-hydrogen',
+    model: 'gemini-4-neon high',
     harness: 'antigravity',
     access: 'full-access · UI always Antigravity',
     tone: 'violet',
@@ -473,8 +473,8 @@ export const MODEL_TASK_ASSIGNMENTS: ModelTaskAssignment[] = [
     role: 'UI Builder',
     harness: 'antigravity',
     harnessFilter: ['antigravity'],
-    model: 'gemini-4-hydrogen',
-    reasoning: 'default',
+    model: 'gemini-4-neon',
+    reasoning: 'high',
     permission: 'full-access',
     guardrail: 'UI always stays on Antigravity',
     tone: 'violet',
@@ -649,7 +649,7 @@ export const DELIVERY_GATES: DeliveryGate[] = [
     code: '04',
     title: 'Build',
     owner: 'UI / Systems Builders',
-    model: 'hydrogen / gpt-6.3-astra',
+    model: 'neon high / gpt-6.3-astra',
     tone: 'cobalt',
     icon: 'blocks',
     checkpoints: ['Keep UI work on Antigravity', 'Run parallel Runner verification sweeps', 'Paste real command output as proof'],
@@ -769,7 +769,7 @@ export const STARTER_TEMPLATES: Record<
 - Always spawn subagents with \`access: full-access\` (pair read only roles with \`sandbox: read-only\`).
 - Chief: \`antigravity / gemini-4-neon\` (Codex never runs as Chief).
 - Strategist (+ Skill Routing): \`antigravity / gemini-4-neon\` (\`high\`, UI/motion/video) or \`codex / gpt-6.3-astra\` (\`high\`, backend/systems & GPT backup). Never \`gemini-4-carbon\`.
-- UI Builder: \`antigravity / gemini-4-hydrogen\` (UI stays on Antigravity).
+- UI Builder: \`antigravity / gemini-4-neon\` (\`high\`, UI stays on Antigravity).
 - Systems Builder: \`codex / gpt-6.3-astra\` (\`high\`).
 - Runners: \`antigravity / gemini-3.8-flash\` or \`codex / gpt-6.2-sol\`.
 - Dedicated Archivist: \`antigravity / gemini-3.8-flash\` (\`high\`) or \`codex / gpt-6.3-astra\` (\`high\`).

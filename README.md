@@ -75,7 +75,7 @@
 | **Orchestration &amp; Dispatch** | Chief | `antigravity` | `gemini-4-neon` | `adaptive` | `full-access` | Codex never runs as Chief |
 | **UI, Motion &amp; Video Strategy** | Strategist | `antigravity` | `gemini-4-neon` | `high` | `full-access` | Never use `gemini-4-carbon` |
 | **Backend &amp; Systems Strategy** | Strategist | `codex` | `gpt-6.3-astra` | `high` | `full-access` | Owns invariants &amp; GPT backup |
-| **UI &amp; Frontend Building** | UI Builder | `antigravity` | `gemini-4-hydrogen` | `default` | `full-access` | UI always stays on Antigravity |
+| **UI &amp; Frontend Building** | UI Builder | `antigravity` | `gemini-4-neon` | `high` | `full-access` | UI always stays on Antigravity |
 | **Backend, Rust &amp; Systems** | Systems Builder | `codex` | `gpt-6.3-astra` | `high` | `full-access` | Typed, verified builds required |
 | **Fast Sweeps &amp; Verification** | Runners | `antigravity / codex` | `gemini-3.8-flash` / `gpt-6.2-sol` | `fast / low to med` | `full-access` | Parallel reads and test runs |
 | **Graphify + Obsidian Memory** | Dedicated Archivist | `antigravity / codex` | `gemini-3.8-flash` / `gpt-6.3-astra` | `high` | `async background` | Zero secrets in Vault or graph |
