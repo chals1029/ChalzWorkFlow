@@ -1,5 +1,5 @@
 import { FULL_SKILLS } from '../data/realSkillsRaw';
-import { GitHubLogo, InstagramLogo, ZeronLogo } from './BrandIcons';
+import { GitHubLogo, XLogo, ZeronLogo } from './BrandIcons';
 
 const FOOTER_LINKS = [
   { href: '#architecture', label: 'Architecture' },
@@ -74,13 +74,13 @@ export function Footer() {
               <span>GitHub</span>
             </a>
             <a
-              href="https://instagram.com/imnotchalz"
+              href="https://x.com/xhallsssss"
               target="_blank"
               rel="noopener noreferrer"
               className="btn-tactile inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] px-3 py-1.5 text-xs font-semibold text-[#09090B] hover:border-[#A1A1AA] dark:border-[#27272A] dark:bg-[#111114] dark:text-[#FAFAFA]"
             >
-              <InstagramLogo className="size-3.5" />
-              <span>@imnotchalz</span>
+              <XLogo className="size-3" />
+              <span>@xhallsssss</span>
             </a>
           </div>
         </div>

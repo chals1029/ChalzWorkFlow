@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ArrowDownRight, Menu, Moon, Sun, X } from 'lucide-react';
 import { FULL_SKILLS } from '../data/realSkillsRaw';
 import { useTheme } from '../hooks/useTheme';
-import { GitHubLogo, InstagramLogo } from './BrandIcons';
+import { GitHubLogo, XLogo } from './BrandIcons';
 
 const NAV_LINKS = [
   { href: '#architecture', label: 'Architecture' },
@@ -81,14 +81,14 @@ export function Navbar() {
           </a>
 
           <a
-            href="https://instagram.com/imnotchalz"
+            href="https://x.com/xhallsssss"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Instagram @imnotchalz"
-            title="Instagram @imnotchalz"
-            className="btn-tactile inline-flex size-9 items-center justify-center rounded-lg border border-[#E4E4E7] bg-[#FFFFFF] hover:border-[#A1A1AA] hover:bg-[#FAFAFA] dark:border-[#27272A] dark:bg-[#111114] dark:hover:border-[#52525B]"
+            aria-label="X @xhallsssss"
+            title="X @xhallsssss"
+            className="btn-tactile inline-flex size-9 items-center justify-center rounded-lg border border-[#E4E4E7] bg-[#FFFFFF] text-[#09090B] hover:border-[#A1A1AA] hover:bg-[#FAFAFA] dark:border-[#27272A] dark:bg-[#111114] dark:text-[#FAFAFA] dark:hover:border-[#52525B]"
           >
-            <InstagramLogo className="size-4" />
+            <XLogo className="size-3.5" />
           </a>
 
           <button
@@ -177,13 +177,13 @@ export function Navbar() {
                 <span>GitHub Repo</span>
               </a>
               <a
-                href="https://instagram.com/imnotchalz"
+                href="https://x.com/xhallsssss"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-tactile flex min-h-[42px] items-center justify-center gap-2 rounded-lg border border-[#E4E4E7] bg-[#FAFAFA] px-3 py-2 text-xs font-semibold text-[#09090B] dark:border-[#27272A] dark:bg-[#111114] dark:text-[#FAFAFA]"
               >
-                <InstagramLogo className="size-4" />
-                <span>@imnotchalz</span>
+                <XLogo className="size-3.5" />
+                <span>@xhallsssss</span>
               </a>
             </div>
 
